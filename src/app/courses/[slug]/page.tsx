@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation'
 import Accordion from '@/components/ui/Accordion'
 import EnrollButton from '@/components/courses/EnrollButton'
 import MobileEnrollBar from '@/components/courses/MobileEnrollBar'
+import Button from '@/components/ui/Button'
+import { LAB_URL } from '@/lib/lab'
 
 // Course Data Store
 const COURSES: Record<string, any> = {
@@ -244,6 +246,20 @@ export default async function CoursePage({ params }: Props) {
                 ))}
               </div>
             </div>
+
+            {/* Free practice in the virtual lab, for the PLC & automation course */}
+            {slug === 'plc-industrial-automation' && (
+              <div className="mt-12 border border-orange/40 bg-orange-dim rounded-lg p-5">
+                <h3 className="font-mono text-orange text-sm mb-2 tracking-widest uppercase">PRACTISE FOR FREE</h3>
+                <p className="font-body text-white text-[14px] leading-relaxed mb-4">
+                  Before the first session, wire DOL, star-delta and forward-reverse starters and set up a VFD in the
+                  DeltaV virtual lab. Simulate each panel and fault-find it with the multimeter, right in your browser.
+                </p>
+                <Button variant="ghost" size="sm" href={LAB_URL}>
+                  Open the virtual lab →
+                </Button>
+              </div>
+            )}
 
             {/* Syllabus */}
             <div className="mt-12">

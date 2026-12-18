@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
 import Image from 'next/image'
+import { LAB_URL } from '@/lib/lab'
 
 const Instagram = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -104,6 +105,11 @@ export default function Footer() {
                 </Link>
               </li>
 
+              <li>
+                <a href={LAB_URL} className="hover:text-white transition-colors">
+                  Virtual Lab
+                </a>
+              </li>
               <li>
                 <Link href="/workshops#book" className="hover:text-white transition-colors">
                   Book a Workshop

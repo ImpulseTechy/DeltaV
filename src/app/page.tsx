@@ -4,6 +4,8 @@ import CourseCard from '@/components/ui/CourseCard'
 import SectionHeading from '@/components/ui/SectionHeading'
 import { Wifi, Cpu, Settings, Zap, Video, Plane, Satellite } from 'lucide-react'
 import { Metadata } from 'next'
+import Image from 'next/image'
+import { LAB_URL } from '@/lib/lab'
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Hands-on Engineering Courses & Workshops"
@@ -283,6 +285,51 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SECTION 4B: FREE VIRTUAL LAB */}
+      <section className="py-20 md:py-28 bg-[#121212] border-b border-border" id="virtual-lab">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div>
+              <SectionHeading
+                label="FREE VIRTUAL LAB"
+                title="Wire real panels in your browser."
+                subtitle="Practise what we teach between sessions. Build a star-delta starter, set a VFD, trip a breaker, find a fault with the multimeter — then simulate it and see the motor run."
+                className="mb-6"
+              />
+              <ul className="space-y-3 mb-8">
+                {[
+                  '6 labs: Motor Control, Switchgear & Protection, Electrical Machines, Wiring & Distribution, Measurements and VFD',
+                  '140 hands-on missions with level quizzes and interview questions',
+                  'Auto-generated IEC circuit diagram, parts list and wire list for every panel',
+                  'Indian R-Y-B colour code. Motor Control Lab is free without sign-in',
+                ].map((t) => (
+                  <li key={t} className="flex items-start gap-3">
+                    <Zap className="w-4 h-4 text-orange shrink-0 mt-0.5" />
+                    <span className="font-body text-[14px] text-white leading-relaxed">{t}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap items-center gap-4">
+                <Button variant="primary" size="lg" href={LAB_URL} className="px-8">
+                  Try the lab free →
+                </Button>
+                <span className="font-body text-[12px] text-text-muted">No install. Works on laptop and phone.</span>
+              </div>
+            </div>
+            <a href={LAB_URL} className="block rounded-xl overflow-hidden border border-border shadow-2xl hover:border-orange/60 transition-colors">
+              <Image
+                src="/lab/lab-bench.jpg"
+                alt="A star-delta starter wired and running in the DeltaV virtual lab: supply, breakers, push buttons, timer, three contactors and a motor"
+                width={1400}
+                height={1191}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className="w-full h-auto"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 5: HOW IT WORKS */}
       <section className="py-20 md:py-28 bg-[#121212] border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -357,6 +404,7 @@ export default function Home() {
               </h2>
               <p className="font-body text-[#A1A1AA] text-sm leading-relaxed">
                 Get a hands-on workshop for your students. Free for eligible colleges. We handle everything.
+                After the workshop, your students can keep practising in our free virtual electrical lab.
               </p>
             </div>
             <div className="flex-shrink-0">

@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase/client'
 import Button from '../ui/Button'
 import { clsx } from 'clsx'
 import Image from 'next/image'
+import { LAB_URL } from '@/lib/lab'
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -43,6 +44,7 @@ export default function Navbar() {
     { name: 'Courses', href: '/courses' },
     { name: 'Workshops', href: '/#workshop-topics' },
     { name: 'Roadmaps', href: '/roadmaps' },
+    { name: 'Virtual Lab', href: LAB_URL },
     { name: 'About', href: '/about' },
   ]
 
