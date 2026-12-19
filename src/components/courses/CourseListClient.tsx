@@ -76,7 +76,7 @@ export default function CourseListClient({ courses }: CourseListClientProps) {
           </div>
         ) : (
           <div className="text-center py-20 text-text-muted font-body">
-            No courses found for "{activeFilter}". Check back later!
+            No courses found for &quot;{activeFilter}&quot;. Check back later!
           </div>
         )}
 

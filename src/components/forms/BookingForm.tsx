@@ -1,13 +1,14 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type FieldErrors } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CheckCircle2, Info } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import { bookingSchema, BookingFormData, STATES, TOPICS } from '@/lib/validations/booking'
 import { useSearchParams } from 'next/navigation'
 import { fireBookingRequestSubmitted } from '@/components/analytics/Analytics'
+import { errorMessage } from '@/lib/errors'
 
 export default function BookingForm() {
   const searchParams = useSearchParams()
@@ -20,7 +21,6 @@ export default function BookingForm() {
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors, isSubmitting },
     setValue
   } = useForm<BookingFormData>({
@@ -41,8 +41,6 @@ export default function BookingForm() {
       }
     }
   }, [initialTopic, setValue])
-
-  const preferredDateStr = watch('preferredDate')
 
   const onSubmit = async (data: BookingFormData) => {
     setSubmitError(null)
@@ -77,12 +75,12 @@ export default function BookingForm() {
       fireBookingRequestSubmitted(data.workshopTopic, data.collegeName)
       
       window.scrollTo({ top: 0, behavior: 'smooth' })
-    } catch (err: any) {
-      setSubmitError(err.message)
+    } catch (err) {
+      setSubmitError(errorMessage(err))
     }
   }
 
-  const onError = (formErrors: any) => {
+  const onError = (formErrors: FieldErrors<BookingFormData>) => {
     console.warn('Form validation failed:', formErrors)
     const errorKeys = Object.keys(formErrors)
     if (errorKeys.length > 0) {
@@ -103,7 +101,7 @@ export default function BookingForm() {
         <CheckCircle2 className="w-16 h-16 text-[#22c55e] mb-6" />
         <h2 className="font-display font-bold text-white text-4xl mb-4">Request Received!</h2>
         <p className="font-body text-text-secondary text-lg max-w-md mx-auto mb-8 leading-relaxed">
-          We've sent a confirmation to <span className="text-white">{submittedEmail}</span>. Our team will contact you within 48 hours with next steps.
+          We&apos;ve sent a confirmation to <span className="text-white">{submittedEmail}</span>. Our team will contact you within 48 hours with next steps.
         </p>
         <Button 
           variant="ghost" 

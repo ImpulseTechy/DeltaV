@@ -1,24 +1,29 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { createAdminClient } from '@/lib/supabase/admin'
+import { rateLimit } from '@/lib/rateLimit'
 
 export async function POST(req: Request) {
   try {
+    const limited = await rateLimit(req, 'roadmap-suggest', { limit: 5, windowSeconds: 3600 })
+    if (limited) return limited
+
     const { branchName, email } = await req.json()
 
-    if (!branchName || !email) {
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (
+      typeof branchName !== 'string' || !branchName.trim() || branchName.length > 100 ||
+      typeof email !== 'string' || email.length > 254 || !EMAIL_RE.test(email)
+    ) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
       )
     }
 
-    // Initialize admin client to bypass RLS for inserting suggestions
-    const adminUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder-url.supabase.co'
-    const adminKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 'placeholder-service-key'
-    const supabase = createClient(adminUrl, adminKey)
+    const supabase = createAdminClient()
 
     const { error } = await supabase.from('roadmap_suggestions').insert([
-      { branch_name: branchName, email: email }
+      { branch_name: branchName.trim(), email: email.trim().toLowerCase() }
     ])
 
     if (error) {
@@ -30,7 +35,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ success: true })
-  } catch (err: any) {
+  } catch (err) {
     console.error('Suggest API error:', err)
     return NextResponse.json(
       { error: 'Internal server error' },

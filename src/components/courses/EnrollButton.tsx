@@ -7,37 +7,49 @@ import { createClient } from '@/lib/supabase/client'
 
 import EnrollModal from '@/components/enrollment/EnrollModal'
 
+export type EnrollCohort = {
+  id: string
+  price: number
+  dates: string
+}
+
 interface EnrollButtonProps {
   slug: string
-  price: number
+  /** The cohort open for enrollment, or null when enrollment is closed. */
+  cohort: EnrollCohort | null
   isCompact?: boolean
   courseTitle?: string
   duration?: string
 }
 
-const COHORT_MAP: Record<string, string> = {
-  'esp32-iot-fundamentals': 'esp32-july-2026',
-  'embedded-systems-rtos': 'rtos-august-2026',
-  'plc-industrial-automation': 'plc-august-2026'
-}
-
-export default function EnrollButton({ slug, price, isCompact = false, courseTitle = 'Course', duration = 'Self-paced' }: EnrollButtonProps) {
+export default function EnrollButton({ slug, cohort, isCompact = false, courseTitle = 'Course', duration = 'Self-paced' }: EnrollButtonProps) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
-
   const [showModal, setShowModal] = useState(false)
+
+  if (!cohort) {
+    return (
+      <Button
+        variant="ghost"
+        size={isCompact ? 'md' : 'lg'}
+        className={isCompact ? '' : 'w-full py-3'}
+        disabled
+      >
+        {isCompact ? 'Opening soon' : 'Enrollment opens soon'}
+      </Button>
+    )
+  }
 
   const handleEnrollClick = async () => {
     setLoading(true)
     try {
       const supabase = createClient()
-      const { data: { session } } = await supabase.auth.getSession()
+      const { data: { user } } = await supabase.auth.getUser()
 
-      if (session) {
+      if (user) {
         setShowModal(true)
       } else {
-        // Not logged in, redirect to auth with next param
-        router.push(`/auth?next=/courses/${slug}`)
+        router.push(`/auth?next=${encodeURIComponent(`/courses/${slug}`)}`)
       }
     } catch (error) {
       console.error('Error checking session:', error)
@@ -50,15 +62,13 @@ export default function EnrollButton({ slug, price, isCompact = false, courseTit
     style: 'currency',
     currency: 'INR',
     maximumFractionDigits: 0,
-  }).format(price)
-
-  const cohortId = COHORT_MAP[slug] || 'esp32-july-2026'
+  }).format(cohort.price)
 
   return (
     <>
-      <Button 
-        variant="primary" 
-        size={isCompact ? 'md' : 'lg'} 
+      <Button
+        variant="primary"
+        size={isCompact ? 'md' : 'lg'}
         className={isCompact ? '' : 'w-full py-3'}
         onClick={handleEnrollClick}
         loading={loading}
@@ -69,10 +79,10 @@ export default function EnrollButton({ slug, price, isCompact = false, courseTit
       {showModal && (
         <EnrollModal
           courseTitle={courseTitle}
-          cohortDates="Starts Next Week" // Hardcoded mock
+          cohortDates={cohort.dates}
           duration={duration}
-          price={price}
-          cohortId={cohortId}
+          price={cohort.price}
+          cohortId={cohort.id}
           slug={slug}
           onClose={() => setShowModal(false)}
         />

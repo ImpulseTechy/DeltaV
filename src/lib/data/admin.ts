@@ -12,7 +12,7 @@ async function profileNames(admin: Admin, ids: (string | null)[]) {
 async function courseTitles(admin: Admin) {
   const { data } = await admin.from('cohorts').select('id, courses ( title )')
   return new Map(
-    (data ?? []).map((c: any) => [c.id as string, (c.courses?.title as string) || (c.id as string)])
+    ((data ?? []) as unknown as { id: string; courses: { title: string } | null }[]).map((c) => [c.id, c.courses?.title || c.id])
   )
 }
 
@@ -81,31 +81,95 @@ export async function adminBookings() {
   return data
 }
 
-export async function adminCourses() {
+export type AdminCohort = {
+  id: string
+  course_id: string
+  start_date: string
+  end_date: string
+  price: number
+  seats: number | null
+  schedule_text: string | null
+  status: 'enrolling' | 'active' | 'completed'
+  enrolled: number
+}
+
+export type AdminCourse = {
+  id: string
+  title: string
+  badge: string | null
+  description: string | null
+  instructor_name: string | null
+  is_featured: boolean
+  price: number
+  original_price: number | null
+  status: 'published' | 'draft'
+  enrollments: number
+  cohorts: AdminCohort[]
+}
+
+export async function adminCourses(): Promise<AdminCourse[]> {
   const admin = createAdminClient()
   const [{ data: courses, error }, { data: cohorts }, { data: enrollments }] = await Promise.all([
-    admin.from('courses').select('id, title, description, badge, price').order('created_at'),
-    admin.from('cohorts').select('id, course_id'),
-    admin.from('enrollments').select('cohort_id'),
+    admin.from('courses').select('*').order('created_at'),
+    admin.from('cohorts').select('*').order('start_date', { ascending: false }),
+    admin.from('enrollments').select('cohort_id, status'),
   ])
   if (error) throw error
-  const courseOfCohort = new Map((cohorts ?? []).map((c) => [c.id, c.course_id]))
-  const counts = new Map<string, number>()
+
+  const perCohort = new Map<string, number>()
   for (const e of enrollments ?? []) {
-    const courseId = courseOfCohort.get(e.cohort_id)
-    if (courseId) counts.set(courseId, (counts.get(courseId) ?? 0) + 1)
+    if (e.status !== 'suspended') perCohort.set(e.cohort_id, (perCohort.get(e.cohort_id) ?? 0) + 1)
   }
-  return (courses ?? []).map((c) => ({
-    id: c.id,
-    title: c.title,
-    slug: c.id,
-    topic_tag: c.badge ?? '',
-    description: c.description ?? '',
-    instructor_name: '',
-    is_featured: false,
-    status: 'published' as const,
-    enrollments: counts.get(c.id) ?? 0,
-  }))
+
+  type CourseRow = Omit<AdminCourse, 'enrollments' | 'cohorts'>
+  type CohortRow = Omit<AdminCohort, 'enrolled'>
+  return ((courses ?? []) as CourseRow[]).map((c) => {
+    const own = ((cohorts ?? []) as CohortRow[])
+      .filter((h) => h.course_id === c.id)
+      .map((h) => ({
+        id: h.id,
+        course_id: h.course_id,
+        start_date: h.start_date,
+        end_date: h.end_date,
+        price: h.price,
+        seats: h.seats ?? null,
+        schedule_text: h.schedule_text ?? null,
+        status: h.status ?? 'enrolling',
+        enrolled: perCohort.get(h.id) ?? 0,
+      }))
+    return {
+      id: c.id,
+      title: c.title,
+      badge: c.badge ?? null,
+      description: c.description ?? null,
+      instructor_name: c.instructor_name ?? null,
+      is_featured: !!c.is_featured,
+      price: c.price,
+      original_price: c.original_price ?? null,
+      status: c.status ?? 'published',
+      enrollments: own.reduce((sum, h) => sum + h.enrolled, 0),
+      cohorts: own,
+    }
+  })
+}
+
+export async function adminCohortDetail(cohortId: string) {
+  const admin = createAdminClient()
+  const [cohort, sessions, materials, announcements] = await Promise.all([
+    admin.from('cohorts').select('*, courses ( title )').eq('id', cohortId).maybeSingle(),
+    admin.from('course_sessions').select('*').eq('cohort_id', cohortId).order('start_time'),
+    admin.from('course_materials').select('*').eq('cohort_id', cohortId).order('week_number').order('created_at'),
+    admin.from('course_announcements').select('*').eq('cohort_id', cohortId).order('created_at', { ascending: false }),
+  ])
+  if (cohort.error) throw cohort.error
+  if (!cohort.data) return null
+  for (const r of [sessions, materials, announcements]) if (r.error) throw r.error
+  return {
+    cohort: cohort.data,
+    sessions: sessions.data ?? [],
+    materials: materials.data ?? [],
+    announcements: announcements.data ?? [],
+  }
 }
 
 export async function adminOverview() {
@@ -137,13 +201,16 @@ export async function adminOverview() {
       pendingWorkshops: pendingWorkshops.count ?? 0,
       activeCohorts: activeCohorts.count ?? 0,
     },
-    recentEnrollments: rows.map((r: any) => ({
-      id: r.id as string,
+    recentEnrollments: (rows as unknown as {
+      id: string; user_id: string; cohort_id: string; status: string; created_at: string
+      payments: { amount: number } | null
+    }[]).map((r) => ({
+      id: r.id,
       student: names.get(r.user_id) ?? 'Unknown',
       course: titles.get(r.cohort_id) ?? r.cohort_id,
-      amount: (r.payments?.amount as number) ?? 0,
-      date: r.created_at as string,
-      status: r.status as string,
+      amount: r.payments?.amount ?? 0,
+      date: r.created_at,
+      status: r.status,
     })),
   }
 }

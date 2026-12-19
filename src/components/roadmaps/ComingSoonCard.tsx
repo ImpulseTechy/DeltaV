@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState, ReactNode } from 'react'
-import { LucideIcon } from 'lucide-react'
 import Button from '@/components/ui/Button'
 
 interface ComingSoonCardProps {
@@ -33,7 +32,7 @@ export default function ComingSoonCard({ id, title, description, icon }: ComingS
       } else {
         setStatus('error')
       }
-    } catch (err) {
+    } catch {
       setStatus('error')
     }
   }
@@ -54,7 +53,7 @@ export default function ComingSoonCard({ id, title, description, icon }: ComingS
 
       {status === 'success' ? (
         <div className="text-[#A1A1AA] text-sm font-body text-center py-2 bg-[#1A1A1A] rounded-md border border-[#2A2A2A]">
-          We'll notify you!
+          We&apos;ll notify you!
         </div>
       ) : showInput ? (
         <form onSubmit={handleSubscribe} className="flex flex-col gap-2">

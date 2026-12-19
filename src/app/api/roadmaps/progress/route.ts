@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ success: true, updated: { nodeId, status } })
-  } catch (err: any) {
+  } catch (err) {
     console.error('Error in progress POST:', err)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }

@@ -137,7 +137,7 @@ export default function CourseCard({
           <div className="w-full">
             {submitted ? (
               <div className="text-[13px] text-[#22c55e] font-body text-center py-2 bg-[#22c55e]/10 rounded border border-[#22c55e]/30">
-                You're on the list! We'll notify you.
+                You&apos;re on the list! We&apos;ll notify you.
               </div>
             ) : (
               <form onSubmit={handleNotifySubmit} className="flex gap-2 w-full">

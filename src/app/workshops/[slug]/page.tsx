@@ -4,9 +4,25 @@ import { CheckCircle2 } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import Accordion from '@/components/ui/Accordion'
 import Button from '@/components/ui/Button'
+import { isPlaceholder, publishable } from '@/lib/content/placeholder'
 
 // Hardcoded Workshop Data
-const WORKSHOPS: Record<string, any> = {
+type WorkshopContent = {
+  title: string
+  heading: string
+  tagline: string
+  topicTag: string
+  duration: string
+  stats: { workshopsDone: string; avgStudents: string; rating: string }
+  learningOutcomes: string[]
+  challenge?: string[]
+  agenda: { time: string; task: string; duration: string }[]
+  whoShouldAttend?: string
+  equipment?: { type: string; desc: string }[]
+  certificateMsg?: string
+}
+
+const WORKSHOPS: Record<string, WorkshopContent> = {
   'iot-esp32': {
     title: 'IoT with ESP32',
     heading: 'IoT with ESP32 — Hands-On College Workshop',
@@ -280,14 +296,15 @@ export default async function WorkshopPage({ params }: Props) {
 
   const workshop = WORKSHOPS[slug] || { ...DEFAULT_WORKSHOP_DATA, title: slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '), heading: `${slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} — Hands-On College Workshop` }
 
-  const renderText = (text: string) => {
-    if (typeof text === 'string' && text.includes('[PLACEHOLDER')) {
-      return <span className="italic text-text-muted opacity-80">{text}</span>
-    }
-    return text
-  }
+  const renderText = (text: string) => publishable(text)
 
-  const renderedFAQS = FAQS.map(faq => ({
+  // Placeholder copy stays in the source until confirmed, but is never shown to visitors.
+  const statValues = [workshop.stats.workshopsDone, workshop.stats.avgStudents, workshop.stats.rating]
+    .filter((v: string | undefined) => v && !isPlaceholder(v))
+  const challengeParagraphs = (workshop.challenge ?? []).filter((p: string) => !isPlaceholder(p))
+  const whoShouldAttend = publishable(workshop.whoShouldAttend)
+
+  const renderedFAQS = FAQS.filter(faq => !isPlaceholder(faq.content)).map(faq => ({
     title: faq.title,
     content: renderText(faq.content)
   }))
@@ -321,20 +338,17 @@ export default async function WorkshopPage({ params }: Props) {
           {renderText(workshop.tagline)}
         </p>
 
-        {/* 5. 3-Stat Row */}
-        <div className="flex flex-wrap items-center gap-y-4 gap-x-8 border-y border-border py-5 mb-16">
-          <div className="flex flex-col">
-            <span className="text-white font-medium font-body text-lg">{renderText(workshop.stats.workshopsDone)}</span>
+        {/* 5. Stat Row (only confirmed numbers) */}
+        {statValues.length > 0 && (
+          <div className="flex flex-wrap items-center gap-y-4 gap-x-8 border-y border-border py-5 mb-16">
+            {statValues.map((value: string, idx: number) => (
+              <div key={idx} className="flex items-center gap-x-8">
+                {idx > 0 && <div className="w-[1px] h-8 bg-border hidden sm:block"></div>}
+                <span className="text-white font-medium font-body text-lg">{value}</span>
+              </div>
+            ))}
           </div>
-          <div className="w-[1px] h-8 bg-border hidden sm:block"></div>
-          <div className="flex flex-col">
-            <span className="text-white font-medium font-body text-lg">{renderText(workshop.stats.avgStudents)}</span>
-          </div>
-          <div className="w-[1px] h-8 bg-border hidden sm:block"></div>
-          <div className="flex flex-col">
-            <span className="text-white font-medium font-body text-lg">{renderText(workshop.stats.rating)}</span>
-          </div>
-        </div>
+        )}
 
         {/* 6. LEARNING OUTCOMES */}
         <div className="mb-16">
@@ -350,12 +364,12 @@ export default async function WorkshopPage({ params }: Props) {
         </div>
 
         {/* 6.5 WORKSHOP CHALLENGE */}
-        {workshop.challenge && (
+        {challengeParagraphs.length > 0 && (
           <div className="mb-16">
             <h3 className="font-mono text-orange text-sm mb-8 tracking-widest uppercase">WORKSHOP CHALLENGE</h3>
             <div className="bg-bg-secondary border border-border rounded-lg p-6 sm:p-8">
               <div className="space-y-4 font-body text-base text-text-secondary leading-relaxed">
-                {workshop.challenge.map((paragraph: string, idx: number) => (
+                {challengeParagraphs.map((paragraph: string, idx: number) => (
                   <p key={idx} className={paragraph.startsWith('•') ? "pl-4 text-white" : "text-white"}>{renderText(paragraph)}</p>
                 ))}
               </div>
@@ -367,7 +381,7 @@ export default async function WorkshopPage({ params }: Props) {
         <div className="mb-16">
           <h3 className="font-mono text-orange text-sm mb-8 tracking-widest uppercase">DAY AGENDA</h3>
           <div className="space-y-0 relative before:absolute before:inset-0 before:ml-2.5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border before:to-transparent">
-            {workshop.agenda.map((item: any, idx: number) => {
+            {workshop.agenda.map((item, idx: number) => {
               const isHeader = !item.duration;
               return (
               <div key={idx} className={`relative flex items-center ${isHeader ? 'justify-start md:justify-center my-8' : 'justify-between md:justify-normal md:odd:flex-row-reverse'} group is-active`}>
@@ -393,7 +407,7 @@ export default async function WorkshopPage({ params }: Props) {
         <div className="mb-16 bg-bg-secondary border border-border rounded-lg p-6 sm:p-8">
           <h3 className="font-mono text-orange text-sm mb-4 tracking-widest uppercase">WHO SHOULD ATTEND</h3>
           <p className="font-body text-white text-base leading-relaxed">
-            {renderText(workshop.whoShouldAttend || 'ECE/EEE students Year 2–4 | Robotics/IoT club members | Students preparing for core ECE internships')}
+            {(whoShouldAttend || 'ECE/EEE students Year 2–4 | Robotics/IoT club members | Students preparing for core ECE internships')}
           </p>
         </div>
 
@@ -401,7 +415,7 @@ export default async function WorkshopPage({ params }: Props) {
         <div className="mb-16">
           <h3 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">EQUIPMENT & REQUIREMENTS</h3>
           <div className="space-y-4 font-body text-base text-text-secondary leading-relaxed">
-            {workshop.equipment ? workshop.equipment.map((eq: any, idx: number) => (
+            {workshop.equipment ? workshop.equipment.map((eq, idx: number) => (
               <p key={idx}><strong className="text-white">{eq.type}:</strong> {eq.desc}</p>
             )) : (
               <>

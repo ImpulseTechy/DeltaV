@@ -32,7 +32,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ 
       enrolled: true, 
-      courseSlug: (enrollment as any).cohorts?.course_id || null 
+      courseSlug: (enrollment as unknown as { cohorts?: { course_id?: string } | null }).cohorts?.course_id || null 
     })
 
   } catch (error) {

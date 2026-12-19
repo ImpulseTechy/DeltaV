@@ -2,7 +2,6 @@ import React from 'react'
 import { EdgeProps, getBezierPath, BaseEdge } from '@xyflow/react'
 
 export default function AnimatedCircuitEdge({
-  id,
   sourceX,
   sourceY,
   targetX,

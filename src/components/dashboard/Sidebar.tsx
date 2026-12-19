@@ -42,7 +42,8 @@ export default function Sidebar({ role }: SidebarProps) {
     links.push({ name: 'Admin', href: '/dashboard/admin', icon: ShieldCheck })
   }
 
-  const SidebarContent = () => (
+  // Rendered twice (mobile drawer + desktop); a JSX value, not a nested component, so it never remounts.
+  const sidebarContent = (
     <div className="flex flex-col h-full bg-[#0D0D0D] border-r border-[#3F3F46]">
       <div className="h-16 flex items-center px-6 border-b border-[#3F3F46]">
         <Link href="/" className="flex items-center gap-3 group" onClick={() => setIsOpen(false)}>
@@ -125,14 +126,14 @@ export default function Sidebar({ role }: SidebarProps) {
           )}
         >
           <div className="pt-16 h-full">
-            <SidebarContent />
+            {sidebarContent}
           </div>
         </div>
       </div>
 
       {/* Desktop Sidebar */}
       <div className="hidden lg:block fixed inset-y-0 left-0 w-[240px] z-30">
-        <SidebarContent />
+        {sidebarContent}
       </div>
     </>
   )

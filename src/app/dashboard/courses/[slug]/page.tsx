@@ -2,6 +2,10 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import CourseTabs from '@/components/dashboard/CourseTabs'
 import { getMyEnrollments, titleFromSlug } from '@/lib/data/enrollments'
+import { getClassroom } from '@/lib/data/classroom'
+
+// Session status and join links depend on the current time.
+export const dynamic = 'force-dynamic'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -39,10 +43,7 @@ export default async function ClassroomPage({ params }: Props) {
     )
   }
 
-  // Sessions, materials and announcements have no database tables yet; the tabs show empty states.
-  const sessions: any[] = []
-  const materials: any[] = []
-  const announcements: any[] = []
+  const { sessions, materials, announcements } = await getClassroom(supabase, enrollments.map((e) => e.cohort_id))
 
   const title = enrollments[0].cohorts?.courses?.title || titleFromSlug(slug)
 

@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { 
-  X, CheckCircle, ExternalLink, BookOpen, Video, Code, FileText, Zap, 
+  X, CheckCircle, ExternalLink, BookOpen, Video, Code, FileText, 
   ChevronRight, Lock, ChevronDown, PlayCircle, Book, Lightbulb, PenTool,
   MessageSquare, Award, Clock
 } from 'lucide-react'
-import { Skill, SkillDifficulty, BaseResource, VideoResource, BookResource, DocResource, ArticleResource, SimulationResource, PracticeResource, ProjectResource, InterviewQuestion, QuizResource } from '@/types/skills'
+import { Skill, SkillDifficulty } from '@/types/skills'
 
 interface SkillPanelProps {
   skill: Skill | null

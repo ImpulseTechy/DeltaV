@@ -13,10 +13,10 @@ const isMetaValid = META_PIXEL_ID && META_PIXEL_ID !== 'your_meta_pixel_id' && M
 // Type declarations for window object
 declare global {
   interface Window {
-    gtag: (...args: any[]) => void
-    fbq: (...args: any[]) => void
-    dataLayer: any[]
-    _fbq: any
+    gtag: (...args: unknown[]) => void
+    fbq: (...args: unknown[]) => void
+    dataLayer: unknown[]
+    _fbq: unknown
   }
 }
 

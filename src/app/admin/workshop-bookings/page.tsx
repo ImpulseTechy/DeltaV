@@ -6,6 +6,7 @@ import { clsx } from 'clsx'
 import { useToast } from '@/components/ui/Toast'
 import { useAdminData } from '@/lib/data/useAdminData'
 import Badge from '@/components/ui/Badge'
+import { errorMessage } from '@/lib/errors'
 
 type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'rejected'
 
@@ -49,8 +50,8 @@ export default function WorkshopBookingsPage() {
       setBookings(prev => prev.map(b => b.id === id ? { ...b, status: 'confirmed' } : b))
       toast('Workshop confirmed successfully. Email sent to coordinator.', 'success')
       setConfirmApproveId(null)
-    } catch (err: any) {
-      toast(err.message || 'Error approving booking', 'error')
+    } catch (err) {
+      toast(errorMessage(err, 'Error approving booking'), 'error')
     } finally {
       setIsLoading(false)
     }
@@ -75,8 +76,8 @@ export default function WorkshopBookingsPage() {
       toast('Workshop rejected. Email sent to coordinator.', 'success')
       setRejectId(null)
       setRejectReason('')
-    } catch (err: any) {
-      toast(err.message || 'Error rejecting booking', 'error')
+    } catch (err) {
+      toast(errorMessage(err, 'Error rejecting booking'), 'error')
     } finally {
       setIsLoading(false)
     }
@@ -94,7 +95,7 @@ export default function WorkshopBookingsPage() {
         {['all', 'pending', 'confirmed', 'completed', 'rejected'].map((tab) => (
           <button
             key={tab}
-            onClick={() => setFilter(tab as any)}
+            onClick={() => setFilter(tab as BookingStatus | 'all')}
             className={clsx(
               "px-4 py-2 text-sm font-medium rounded-full capitalize transition-colors",
               filter === tab 

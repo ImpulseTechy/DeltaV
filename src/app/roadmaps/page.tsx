@@ -1,6 +1,5 @@
 import React from 'react'
 import { Metadata } from 'next'
-import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { Cpu, Wifi, Settings, Bot, Microchip, Gauge } from 'lucide-react'
 import Button from '@/components/ui/Button'
@@ -284,7 +283,7 @@ export default async function RoadmapsPage() {
             <span className="hidden md:inline">•</span>
             <span>6 career paths</span>
             <span className="hidden md:inline">•</span>
-            <span>Built for India's hardware engineers</span>
+            <span>Built for India&apos;s hardware engineers</span>
           </div>
         </div>
       </section>

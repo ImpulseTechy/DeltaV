@@ -5,9 +5,26 @@ import { notFound } from 'next/navigation'
 import Accordion from '@/components/ui/Accordion'
 import EnrollButton from '@/components/courses/EnrollButton'
 import MobileEnrollBar from '@/components/courses/MobileEnrollBar'
+import { createPublicClient } from '@/lib/supabase/public'
+import { getOpenCohort, formatCohortDates, isDraftCourse } from '@/lib/data/cohorts'
+
+// Cohorts, prices and seats come from the database; refresh the cached page every minute.
+export const revalidate = 60
 
 // Course Data Store
-const COURSES: Record<string, any> = {
+type CourseContent = {
+  title: string
+  tagline: string
+  badge: string
+  price: number
+  originalPrice: number
+  seatsLeft?: number
+  stats: { sessions: string; duration: string; projects: string }
+  learnItems: string[]
+  syllabus: { title: string; content: string }[]
+}
+
+const COURSES: Record<string, CourseContent> = {
   'esp32-iot-fundamentals': {
     title: 'IoT with ESP32 — From Zero to Deployed Product',
     tagline: 'Build 3 real IoT projects. Understand every line of code. Deploy to cloud.',
@@ -133,11 +150,22 @@ export default async function CoursePage({ params }: Props) {
 
   const course = COURSES[slug] || { ...DEFAULT_COURSE_DATA, title: slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') }
 
+  if (await isDraftCourse(slug)) {
+    notFound()
+  }
+
+  const openCohort = await getOpenCohort(createPublicClient(), slug)
+  const cohort = openCohort
+    ? { id: openCohort.id, price: openCohort.price, dates: formatCohortDates(openCohort.start_date, openCohort.end_date) }
+    : null
+  // The price shown and charged is the cohort's; the course record is only a fallback for display.
+  const price: number = openCohort?.price ?? course.price
+
   const formattedPrice = new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
     maximumFractionDigits: 0,
-  }).format(course.price)
+  }).format(price)
 
   const formattedOriginalPrice = new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -157,9 +185,9 @@ export default async function CoursePage({ params }: Props) {
     },
     "offers": {
       "@type": "Offer",
-      "price": course.price.toString(),
+      "price": price.toString(),
       "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock"
+      "availability": cohort ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
     }
   }
 
@@ -234,7 +262,7 @@ export default async function CoursePage({ params }: Props) {
 
             {/* What You'll Learn */}
             <div className="mt-12">
-              <h3 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">WHAT YOU'LL LEARN</h3>
+              <h3 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">WHAT YOU&apos;LL LEARN</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {course.learnItems.map((item: string, idx: number) => (
                   <div key={idx} className="flex items-start gap-3">
@@ -270,11 +298,18 @@ export default async function CoursePage({ params }: Props) {
               {/* Status Row */}
               <div className="flex justify-between items-center mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-orange animate-pulse"></span>
-                  <span className="font-body text-white text-sm">Enrollment Open</span>
+                  <span className={`w-2 h-2 rounded-full ${cohort ? 'bg-orange animate-pulse' : 'bg-text-muted'}`}></span>
+                  <span className="font-body text-white text-sm">{cohort ? 'Enrollment Open' : 'Enrollment Closed'}</span>
                 </div>
-                <span className="font-body text-orange font-medium text-[13px]">{course.seatsLeft} seats remaining</span>
+                {openCohort?.seatsLeft != null && (
+                  <span className="font-body text-orange font-medium text-[13px]">{openCohort.seatsLeft} seats remaining</span>
+                )}
               </div>
+              {cohort && (
+                <p className="font-body text-text-secondary text-[13px] -mt-2 mb-2">
+                  Next batch: {cohort.dates}{openCohort?.schedule_text ? ` · ${openCohort.schedule_text}` : ''}
+                </p>
+              )}
 
               <div className="w-full h-[1px] bg-border my-4"></div>
 
@@ -285,7 +320,7 @@ export default async function CoursePage({ params }: Props) {
               </div>
 
               {/* Enroll Button */}
-              <EnrollButton slug={slug} price={course.price} courseTitle={course.title} duration={course.stats.duration} />
+              <EnrollButton slug={slug} cohort={cohort} courseTitle={course.title} duration={course.stats.duration} />
 
               <div className="mt-4 flex items-center justify-center gap-1.5 text-text-muted font-body text-[12px]">
                 <Lock className="w-3.5 h-3.5" />
@@ -317,7 +352,7 @@ export default async function CoursePage({ params }: Props) {
       </div>
 
       {/* Mobile Fixed Bottom Bar */}
-      <MobileEnrollBar slug={slug} price={course.price} seatsLeft={course.seatsLeft} courseTitle={course.title} duration={course.stats.duration} />
+      <MobileEnrollBar slug={slug} cohort={cohort} seatsLeft={openCohort?.seatsLeft ?? null} displayPrice={price} courseTitle={course.title} duration={course.stats.duration} />
     </>
   )
 }

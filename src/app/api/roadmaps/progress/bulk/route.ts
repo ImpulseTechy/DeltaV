@@ -36,7 +36,7 @@ export async function GET(req: Request) {
     }
 
     return NextResponse.json({ progress: progressMap })
-  } catch (err: any) {
+  } catch (err) {
     console.error('Error in progress bulk GET:', err)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }

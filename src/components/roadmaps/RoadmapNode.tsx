@@ -2,6 +2,21 @@ import React from 'react'
 import { Handle, Position, NodeProps, Node } from '@xyflow/react'
 import { Check } from 'lucide-react'
 
+export type RoadmapResource = {
+  type?: string
+  title: string
+  url: string
+  source?: string
+  duration?: string
+}
+
+export type IndiaContext = {
+  gateRelevant?: boolean
+  gateWeightage?: string
+  companiesTestThis?: string[]
+  bestFreeResource?: string
+}
+
 export type RoadmapNodeData = {
   label: string
   type: 'required' | 'recommended' | 'optional' | 'group_label'
@@ -11,8 +26,8 @@ export type RoadmapNodeData = {
   isDimmed?: boolean
   placementRelevance?: string[]
   description?: string
-  indiaContext?: any
-  resources?: any[]
+  indiaContext?: IndiaContext
+  resources?: RoadmapResource[]
   projectIdea?: string
   prerequisites?: string[]
   leadsTo?: string[]

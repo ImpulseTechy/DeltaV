@@ -8,11 +8,12 @@ import { createClient } from '@/lib/supabase/client'
 import Button from '../ui/Button'
 import { clsx } from 'clsx'
 import Image from 'next/image'
+import type { User as AuthUser } from '@supabase/supabase-js'
 
 export default function Navbar() {
   const pathname = usePathname()
   const supabase = createClient()
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<AuthUser | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
 

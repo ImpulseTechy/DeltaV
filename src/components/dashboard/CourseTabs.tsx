@@ -3,11 +3,12 @@
 import React, { useState } from 'react'
 import { clsx } from 'clsx'
 import { FileText, FileCode, ExternalLink, PlayCircle } from 'lucide-react'
+import type { ClassroomSession, ClassroomMaterial, ClassroomAnnouncement } from '@/lib/data/classroom'
 
 type CourseTabsProps = {
-  sessions: any[]
-  materials: any[]
-  announcements: any[]
+  sessions: ClassroomSession[]
+  materials: ClassroomMaterial[]
+  announcements: ClassroomAnnouncement[]
 }
 
 const TABS = ['Live Sessions', 'Recordings', 'Materials', 'Announcements']
@@ -16,7 +17,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
   const [activeTab, setActiveTab] = useState(TABS[0])
 
   // Group materials by week
-  const materialsByWeek = materials.reduce((acc: any, mat: any) => {
+  const materialsByWeek = materials.reduce<Record<number, ClassroomMaterial[]>>((acc, mat) => {
     if (!acc[mat.week_number]) acc[mat.week_number] = []
     acc[mat.week_number].push(mat)
     return acc
@@ -47,7 +48,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
               const now = new Date()
               const diffMinutes = (sessionTime.getTime() - now.getTime()) / 1000 / 60
               
-              let statusLabel = session.status
+              let statusLabel: string = session.status
               let statusColor = 'text-[#A1A1AA] bg-[#242424] border-[#3F3F46]'
               
               if (session.status === 'upcoming') {
@@ -74,18 +75,21 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
                   </td>
                   <td className="py-4 whitespace-nowrap">
                     {session.status === 'completed' && (
-                      <span className="text-[#52525B]">Recording available</span>
+                      <span className="text-[#52525B]">{session.recording_url ? 'Recording available' : 'Recording coming soon'}</span>
                     )}
-                    {session.status === 'upcoming' && diffMinutes > 30 && (
-                      <span className="text-[#52525B]">Available 30 min before</span>
+                    {session.status === 'upcoming' && !session.join_link && (
+                      <span className="text-[#52525B]">{diffMinutes > 30 ? 'Available 30 min before' : 'Link not added yet'}</span>
                     )}
-                    {session.status === 'upcoming' && diffMinutes <= 30 && diffMinutes >= -120 && (
-                      <a href={session.join_link || '#'} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-green-600 hover:bg-green-500 text-white font-medium px-4 py-1.5 rounded text-[13px] transition-colors">
+                    {session.status === 'upcoming' && session.join_link && (
+                      <a href={session.join_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-green-600 hover:bg-green-500 text-white font-medium px-4 py-1.5 rounded text-[13px] transition-colors">
                         Join →
                       </a>
                     )}
-                    {session.status === 'live' && (
-                      <a href={session.join_link || '#'} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-green-500 hover:bg-green-400 text-white font-medium px-4 py-1.5 rounded text-[13px] transition-colors animate-pulse">
+                    {session.status === 'live' && !session.join_link && (
+                      <span className="text-[#52525B]">Link not added yet</span>
+                    )}
+                    {session.status === 'live' && session.join_link && (
+                      <a href={session.join_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-green-500 hover:bg-green-400 text-white font-medium px-4 py-1.5 rounded text-[13px] transition-colors animate-pulse">
                         JOIN NOW →
                       </a>
                     )}
@@ -100,14 +104,14 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
   )
 
   const renderRecordings = () => {
-    const completedSessions = sessions.filter(s => s.status === 'completed' || s.recording_url)
+    const completedSessions = sessions.filter(s => s.status !== 'cancelled' && (s.status === 'completed' || s.recording_url))
     if (completedSessions.length === 0) {
       return <div className="py-12 text-center text-[#52525B] font-body">Recordings are posted within 24 hours after each session.</div>
     }
 
     return (
       <div className="space-y-8">
-        {completedSessions.reverse().map((session) => (
+        {[...completedSessions].reverse().map((session) => (
           <div key={session.id} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg overflow-hidden">
             <div className="p-4 border-b border-[#3F3F46] flex items-center justify-between">
               <h3 className="font-display font-semibold text-white text-lg">{session.title}</h3>
@@ -160,7 +164,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
             </summary>
             <div className="p-4 pt-0 border-t border-[#3F3F46]/50">
               <div className="mt-4 space-y-2">
-                {materialsByWeek[week].map((mat: any) => {
+                {materialsByWeek[Number(week)].map((mat) => {
                   let Icon = FileText
                   if (mat.type === 'repo') Icon = FileCode
                   if (mat.type === 'link') Icon = ExternalLink

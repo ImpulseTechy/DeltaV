@@ -2,8 +2,11 @@ import React from 'react'
 import Button from '@/components/ui/Button'
 import CourseCard from '@/components/ui/CourseCard'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { Wifi, Cpu, Settings, Zap, Video, Plane, Satellite } from 'lucide-react'
+import { Wifi, Cpu, Plane, Satellite } from 'lucide-react'
 import { Metadata } from 'next'
+import { publishable } from '@/lib/content/placeholder'
+import { createPublicClient } from '@/lib/supabase/public'
+import { getOpenCohorts } from '@/lib/data/cohorts'
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Hands-on Engineering Courses & Workshops"
@@ -26,7 +29,31 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function Home() {
+const FEATURED = [
+  { title: 'IoT with ESP32', topicTag: 'ECE / IoT', duration: '6 weeks · 18 sessions', price: '₹1,999', slug: 'esp32-iot-fundamentals' },
+  { title: 'Embedded Systems & RTOS', topicTag: 'ECE / Embedded', duration: '8 weeks · 24 sessions', price: '₹2,499', slug: 'embedded-systems-rtos' },
+  { title: 'PLC & Industrial Automation', topicTag: 'EEE / PLC', duration: '5 weeks · 15 sessions', price: '₹1,999', slug: 'plc-industrial-automation' },
+]
+
+// Featured batch dates and prices come from the database.
+export const revalidate = 60
+
+export default async function Home() {
+  const open = await getOpenCohorts(createPublicClient(), FEATURED.map((c) => c.slug))
+  const featuredCourses = FEATURED.map((course) => {
+    const cohort = open.get(course.slug)
+    return {
+      ...course,
+      status: (cohort ? 'open' : 'upcoming') as 'open' | 'upcoming',
+      nextBatch: cohort
+        ? new Date(cohort.start_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+        : 'To be announced',
+      price: cohort
+        ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(cohort.price)
+        : course.price,
+    }
+  })
+
   const collegeMarquee = [
     'IIIT Nagpur', 'COEP Pune', 'MIT Aurangabad', 'VIT Pune',
     'RCOEM Nagpur', 'PICT Pune', 'PCE Nagpur', 'VNIT Nagpur'
@@ -71,12 +98,7 @@ export default function Home() {
     }
   ]
 
-  const renderText = (text: string) => {
-    if (text.includes('[PLACEHOLDER')) {
-      return <span className="italic text-text-muted opacity-80">{text}</span>
-    }
-    return text
-  }
+  const renderText = (text: string) => publishable(text)
 
   const steps = [
     {
@@ -252,33 +274,9 @@ export default function Home() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <CourseCard
-              title="IoT with ESP32"
-              topicTag="ECE / IoT"
-              duration="6 weeks · 18 sessions"
-              nextBatch="July 14 2026"
-              price="₹1,999"
-              status="open"
-              slug="esp32-iot-fundamentals"
-            />
-            <CourseCard
-              title="Embedded Systems & RTOS"
-              topicTag="ECE / Embedded"
-              duration="8 weeks · 24 sessions"
-              nextBatch="August 4 2026"
-              price="₹2,499"
-              status="upcoming"
-              slug="embedded-systems-rtos"
-            />
-            <CourseCard
-              title="PLC & Industrial Automation"
-              topicTag="EEE / PLC"
-              duration="5 weeks · 15 sessions"
-              nextBatch="August 18 2026"
-              price="₹1,999"
-              status="upcoming"
-              slug="plc-industrial-automation"
-            />
+            {featuredCourses.map((course) => (
+              <CourseCard key={course.slug} {...course} />
+            ))}
           </div>
         </div>
       </section>
