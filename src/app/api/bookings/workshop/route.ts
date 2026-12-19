@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { bookingSchema } from '@/lib/validations/booking'
+import { escapeHtml } from '@/lib/auth/requireAdmin'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder_key_1234')
 
@@ -17,6 +19,31 @@ export async function POST(req: NextRequest) {
     }
 
     const data = result.data
+
+    // --- Save to database (source of truth for the admin panel) ---
+    try {
+      const { error: dbError } = await createAdminClient().from('workshop_bookings').insert({
+        contact_name: data.contactName,
+        designation: data.designation,
+        college_name: data.collegeName,
+        college_city: data.collegeCity,
+        college_state: data.collegeState,
+        official_email: data.officialEmail,
+        whatsapp_number: data.whatsappNumber,
+        workshop_topic: data.workshopTopic,
+        preferred_date: data.preferredDate,
+        alternate_date: data.alternateDate || null,
+        expected_students: data.expectedStudents,
+        venue: data.venue,
+        additional_notes: data.additionalNotes || null,
+        referral_source: data.referralSource,
+        ip_address: ip.split(',')[0].trim(),
+        status: 'pending',
+      })
+      if (dbError) console.error('Failed to save booking to database:', dbError)
+    } catch (e) {
+      console.error('Database booking insert error:', e)
+    }
 
     // --- Google Sheets Insertion ---
     const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL
@@ -69,8 +96,8 @@ export async function POST(req: NextRequest) {
           html: `
             <div style="font-family: 'DM Sans', sans-serif; color: #1a1a1a;">
               <h2 style="color: #FF6B00;">Workshop Request Received</h2>
-              <p>Dear ${data.contactName},</p>
-              <p>Thank you for requesting the <strong>${data.workshopTopic}</strong> workshop for <strong>${data.collegeName}</strong>.</p>
+              <p>Dear ${escapeHtml(data.contactName)},</p>
+              <p>Thank you for requesting the <strong>${escapeHtml(data.workshopTopic)}</strong> workshop for <strong>${escapeHtml(data.collegeName)}</strong>.</p>
               <p>We have noted your preferred date of <strong>${new Date(data.preferredDate).toLocaleDateString()}</strong>.</p>
               <p>We'll contact you within 48 hours to confirm the date, finalize the agenda, and arrange the logistics.</p>
               <br/>

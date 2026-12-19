@@ -1,40 +1,53 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { safeNextPath } from '@/lib/auth/redirect'
+
+function authError(origin: string, message: string) {
+  return NextResponse.redirect(`${origin}/auth?error=${encodeURIComponent(message)}`)
+}
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
-  const next = searchParams.get('next')
+  const rawNext = searchParams.get('next')
+  const next = rawNext ? safeNextPath(rawNext) : null
 
-  if (code) {
-    const supabase = await createClient()
-    const { error } = await supabase.auth.exchangeCodeForSession(code)
-    if (!error) {
-      // Check if user has a profile
-      const { data: { user } } = await supabase.auth.getUser()
-      if (user) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('id, role')
-          .eq('id', user.id)
-          .single()
+  // Supabase/Google send errors back as query params (e.g. access_denied, redirect mismatch)
+  const providerError = searchParams.get('error_description') || searchParams.get('error')
+  if (providerError) {
+    console.error('[auth/callback] Provider error:', providerError)
+    return authError(origin, providerError)
+  }
 
-        if (!profile) {
-          const redirectUrl = next ? `/onboarding?next=${encodeURIComponent(next)}` : '/onboarding'
-          return NextResponse.redirect(`${origin}${redirectUrl}`)
-        }
+  if (!code) {
+    return authError(origin, 'Sign-in link is missing its code. Please try again.')
+  }
 
-        // If user is admin and no next path is requested, redirect directly to /admin
-        if (profile.role === 'admin' && !next) {
-          return NextResponse.redirect(`${origin}/admin`)
-        }
-      }
+  const supabase = await createClient()
+  const { error } = await supabase.auth.exchangeCodeForSession(code)
+  if (error) {
+    console.error('[auth/callback] exchangeCodeForSession failed:', error.message)
+    return authError(origin, 'Could not complete sign-in. Please try again from the same browser.')
+  }
 
-      const redirectUrl = next ? (next.startsWith('/') ? next : `/${next}`) : '/dashboard'
+  const { data: { user } } = await supabase.auth.getUser()
+  if (user) {
+    // A DB trigger creates the profile row on sign-up, so check `onboarded`, not existence.
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('id, role, onboarded')
+      .eq('id', user.id)
+      .maybeSingle()
+
+    if (!profile || !profile.onboarded) {
+      const redirectUrl = next ? `/onboarding?next=${encodeURIComponent(next)}` : '/onboarding'
       return NextResponse.redirect(`${origin}${redirectUrl}`)
+    }
+
+    if (profile.role === 'admin' && !next) {
+      return NextResponse.redirect(`${origin}/admin`)
     }
   }
 
-  // return the user to an error page with instructions
-  return NextResponse.redirect(`${origin}/auth?error=Could not authenticate user`)
+  return NextResponse.redirect(`${origin}${next ?? '/dashboard'}`)
 }

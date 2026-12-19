@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { ArrowRight, Cpu, Wifi, Settings } from 'lucide-react'
 import GuestSync from '@/components/roadmaps/GuestSync'
+import { getMyEnrollments, titleFromSlug, cohortProgress } from '@/lib/data/enrollments'
 
 export const metadata = {
   title: 'Dashboard | Delta V',
@@ -9,9 +10,13 @@ export const metadata = {
 
 export default async function DashboardPage() {
   const supabase = await createClient()
-  // MOCK DATA FOR UI TESTING
   const { data: { user } } = await supabase.auth.getUser()
-  const firstName = 'Yogesh'
+
+  const { data: profile } = user
+    ? await supabase.from('profiles').select('name, full_name').eq('id', user.id).maybeSingle()
+    : { data: null }
+  const displayName = profile?.full_name || profile?.name || user?.user_metadata?.full_name || ''
+  const firstName = displayName.split(' ')[0] || 'there'
 
   let roadmapStats: any[] = []
   if (user) {
@@ -40,30 +45,18 @@ export default async function DashboardPage() {
     }
   }
 
-  const enrollments = [
-    {
-      id: 'mock-1',
-      status: 'active',
-      cohort_id: 'c1',
-      cohorts: { id: 'c1', course_id: 'esp32-iot-fundamentals', start_date: '2026-06-01', end_date: '2026-07-01' }
-    },
-    {
-      id: 'mock-2',
-      status: 'active',
-      cohort_id: 'c2',
-      cohorts: { id: 'c2', course_id: 'plc-industrial-automation', start_date: '2026-06-15', end_date: '2026-07-15' }
-    }
-  ]
+  const enrollments = user ? await getMyEnrollments(supabase, user.id) : []
 
-  const enrolledCount = 2
-  const certificatesEarned = 1
-  const sessionsAttended = 4
+  const { count: certificateCount } = user
+    ? await supabase.from('certificates').select('id', { count: 'exact', head: true }).eq('user_id', user.id).eq('revoked', false)
+    : { count: 0 }
 
-  const nextSession = {
-    title: 'ESP32 WiFi Provisioning Deep Dive',
-    start_time: new Date(Date.now() + 20 * 60000).toISOString(), // 20 mins from now
-    join_link: 'https://zoom.us/test'
-  }
+  const enrolledCount = enrollments.length
+  const certificatesEarned = certificateCount ?? 0
+  const activeCohorts = enrollments.filter((e) => e.cohorts && new Date(e.cohorts.end_date).getTime() >= Date.now()).length
+
+  // Live sessions are not stored in the database yet, so nothing is scheduled here.
+  const nextSession = null as null | { title: string; start_time: string; join_link?: string }
 
   return (
     <div className="space-y-10">
@@ -81,7 +74,7 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {[
           { label: 'Courses Enrolled', value: enrolledCount },
-          { label: 'Sessions Attended', value: sessionsAttended },
+          { label: 'Active Cohorts', value: activeCohorts },
           { label: 'Certificates Earned', value: certificatesEarned },
         ].map((stat, idx) => (
           <div key={idx} className="bg-[#1A1A1A] rounded-lg p-5 border border-[#3F3F46]">
@@ -150,12 +143,12 @@ export default async function DashboardPage() {
           <div className="flex overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 hide-scrollbar">
             {enrollments.map((enrollment: any) => {
               const courseId = enrollment.cohorts?.course_id
-              const progress = 35 // Mocked progress
+              const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
               
               return (
                 <div key={enrollment.id} className="min-w-[280px] bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col">
                   <h3 className="font-display font-semibold text-white text-xl mb-4 line-clamp-1">
-                    {courseId?.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                    {enrollment.cohorts?.courses?.title || titleFromSlug(courseId)}
                   </h3>
                   
                   <div className="mt-auto">

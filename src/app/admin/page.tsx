@@ -1,46 +1,17 @@
-import { createClient } from '@/lib/supabase/server'
+import { adminOverview } from '@/lib/data/admin'
 import Link from 'next/link'
 import { ArrowRight, AlertTriangle } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'Overview | Admin | Delta V',
 }
 
 export default async function AdminOverviewPage() {
-  const supabase = createClient()
-
-  // MOCK DATA FOR UI TESTING
-  const metrics = {
-    totalEnrollments: 142,
-    revenueThisMonth: 125000,
-    pendingWorkshops: 3,
-    activeCohorts: 5
-  }
-
-  const recentEnrollments = [
-    { id: '1', student: 'Aarav Sharma', course: 'ESP32 IoT Fundamentals', amount: 4999, date: '2026-06-08', status: 'active' },
-    { id: '2', student: 'Priya Patel', course: 'PLC Industrial Automation', amount: 5999, date: '2026-06-07', status: 'active' },
-    { id: '3', student: 'Rohan Gupta', course: 'Embedded Linux', amount: 8999, date: '2026-06-06', status: 'refunded' },
-    { id: '4', student: 'Sneha Reddy', course: 'ESP32 IoT Fundamentals', amount: 4999, date: '2026-06-06', status: 'active' },
-  ]
-
-  /* REAL QUERIES TO IMPLEMENT LATER
-  // 1. Total Enrollments
-  const { count: enrollmentsCount } = await supabase.from('enrollments').select('*', { count: 'exact', head: true })
-  
-  // 2. Revenue This Month
-  // ... query payments table where status='captured' and created_at > startOfMonth ...
-  
-  // 3. Pending Workshops
-  const { count: pendingWorkshopsCount } = await supabase.from('workshop_bookings').select('*', { count: 'exact', head: true }).eq('status', 'pending')
-
-  // 4. Active Cohorts
-  const { count: activeCohortsCount } = await supabase.from('cohorts').select('*', { count: 'exact', head: true }).gte('end_date', new Date().toISOString())
-
-  // 5. Recent Enrollments
-  // ... query enrollments joined with profiles and cohorts ...
-  */
+  // AdminLayout has already verified the caller is an admin.
+  const { metrics, recentEnrollments } = await adminOverview()
 
   return (
     <div className="space-y-8">
@@ -103,6 +74,9 @@ export default async function AdminOverviewPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#3F3F46]">
+              {recentEnrollments.length === 0 && (
+                <tr><td colSpan={5} className="px-6 py-8 text-center text-[#A1A1AA]">No enrollments yet.</td></tr>
+              )}
               {recentEnrollments.map((row) => (
                 <tr key={row.id} className="hover:bg-[#121212]/50 transition-colors">
                   <td className="px-6 py-4 text-white">{row.student}</td>

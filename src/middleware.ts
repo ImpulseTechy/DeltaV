@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { supabaseUrl, supabaseAnonKey } from '@/lib/supabase/env'
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({
@@ -8,10 +9,6 @@ export async function middleware(request: NextRequest) {
     },
   })
 
-  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
-  const supabaseUrl = rawUrl.startsWith('http') ? rawUrl : 'https://placeholder-url.supabase.co'
-  const rawKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
-  const supabaseAnonKey = (rawKey && !rawKey.includes('placeholder') && !rawKey.includes('your_')) ? rawKey : 'placeholder-anon-key'
 
   // Initialize Supabase client in middleware
   const supabase = createServerClient(
@@ -51,7 +48,9 @@ export async function middleware(request: NextRequest) {
 
   // 1. Redirect to /auth if accessing dashboard or admin and not authenticated
   if ((isDashboardRoute || isAdminRoute) && !user) {
-    return NextResponse.redirect(new URL('/auth', request.url))
+    const authUrl = new URL('/auth', request.url)
+    authUrl.searchParams.set('next', path + request.nextUrl.search)
+    return NextResponse.redirect(authUrl)
   }
 
   // 2. Redirect to /dashboard if accessing admin and role is not admin in profiles table

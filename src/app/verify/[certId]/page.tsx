@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { getCertificateByCertId } from '@/lib/certificates/lookup'
 import { ShieldCheck, ShieldX } from 'lucide-react'
 import Link from 'next/link'
 
@@ -18,46 +18,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function VerifyCertificatePage({ params }: Props) {
   const { certId } = await params
-  const supabase = createClient()
-
-  // REAL DB QUERY (Commented out for mock testing)
-  /*
-  const { data: certificate, error } = await supabase
-    .from('certificates')
-    .select(`
-      cert_id,
-      issue_date,
-      revoked,
-      profiles:user_id ( full_name ),
-      cohorts (
-        start_date, end_date,
-        courses ( title )
-      )
-    `)
-    .eq('cert_id', certId)
-    .single()
-  */
-
-  // MOCK LOGIC FOR TESTING
-  let certificate: any = null
-
-  if (certId === 'DV-MISSING') {
-    certificate = null
-  } else if (certId === 'DV-REVOKED') {
-    certificate = { revoked: true }
-  } else {
-    certificate = {
-      cert_id: certId,
-      issue_date: '2026-06-08T10:00:00Z',
-      revoked: false,
-      profiles: { full_name: 'Aarav Sharma' },
-      cohorts: {
-        start_date: '2026-07-14',
-        end_date: '2026-08-25',
-        courses: { title: 'ESP32 IoT Fundamentals' }
-      }
-    }
-  }
+  const certificate = await getCertificateByCertId(certId)
 
   // State 3: Not Found
   if (!certificate) {
@@ -92,8 +53,8 @@ export default async function VerifyCertificatePage({ params }: Props) {
   }
 
   // State 1: Valid
-  const startDate = new Date(certificate.cohorts.start_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-  const endDate = new Date(certificate.cohorts.end_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  const startDate = new Date(certificate.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  const endDate = new Date(certificate.endDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
   return (
     <div className="max-w-[520px] mx-auto py-20 px-4 text-center">
@@ -105,12 +66,12 @@ export default async function VerifyCertificatePage({ params }: Props) {
       <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-8 text-left space-y-4 mb-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-[#3F3F46] pb-4">
           <span className="font-body text-sm text-[#A1A1AA] mb-1 sm:mb-0">Student Name</span>
-          <span className="font-body font-medium text-white text-right">{certificate.profiles.full_name}</span>
+          <span className="font-body font-medium text-white text-right">{certificate.studentName}</span>
         </div>
         
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-[#3F3F46] pb-4">
           <span className="font-body text-sm text-[#A1A1AA] mb-1 sm:mb-0">Course Completed</span>
-          <span className="font-body text-white text-right">{certificate.cohorts.courses.title}</span>
+          <span className="font-body text-white text-right">{certificate.courseTitle}</span>
         </div>
         
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-[#3F3F46] pb-4">

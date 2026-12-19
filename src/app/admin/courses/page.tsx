@@ -5,6 +5,7 @@ import { Plus, Edit2, Power, X, Calendar as CalendarIcon } from 'lucide-react'
 import { clsx } from 'clsx'
 import Badge from '@/components/ui/Badge'
 import { useToast } from '@/components/ui/Toast'
+import { useAdminData } from '@/lib/data/useAdminData'
 
 type Course = {
   id: string
@@ -18,43 +19,30 @@ type Course = {
   enrollments: number
 }
 
-// MOCK DATA
-const MOCK_COURSES: Course[] = [
-  { id: '1', title: 'ESP32 IoT Fundamentals', slug: 'esp32-iot-fundamentals', topic_tag: 'IoT & Edge', description: '...', instructor_name: 'Aditya', is_featured: true, status: 'published', enrollments: 45 },
-  { id: '2', title: 'Embedded Linux & RTOS', slug: 'embedded-linux', topic_tag: 'OS', description: '...', instructor_name: 'Rahul', is_featured: false, status: 'published', enrollments: 32 },
-  { id: '3', title: 'RISC-V Architecture', slug: 'riscv-architecture', topic_tag: 'VLSI', description: '...', instructor_name: 'Nisha', is_featured: false, status: 'draft', enrollments: 0 },
-]
-
 export default function CourseManagerPage() {
-  const [courses, setCourses] = useState<Course[]>(MOCK_COURSES)
+  const { data: courses, loading, error: loadError } = useAdminData<Course>('courses')
   const [showCourseDrawer, setShowCourseDrawer] = useState(false)
   const [showCohortDrawer, setShowCohortDrawer] = useState(false)
   const [activeCourseId, setActiveCourseId] = useState<string | null>(null)
   
   const { toast } = useToast()
 
-  const handleToggleStatus = (id: string) => {
-    setCourses(prev => prev.map(c => {
-      if (c.id === id) {
-        const newStatus = c.status === 'published' ? 'draft' : 'published'
-        toast(`Course ${newStatus}`, 'success')
-        return { ...c, status: newStatus }
-      }
-      return c
-    }))
+  const handleToggleStatus = (_id: string) => {
+    // Courses have no published/draft column in the database yet.
+    toast('Publishing/unpublishing is not connected yet.', 'error')
   }
 
   const handleSaveCourse = (e: React.FormEvent) => {
     e.preventDefault()
-    // Implementation for saving course
-    toast('Course created successfully', 'success')
+    // Not connected to the database yet: say so instead of faking success.
+    toast('Saving courses is not connected yet. Add courses in Supabase for now.', 'error')
     setShowCourseDrawer(false)
   }
 
   const handleSaveCohort = (e: React.FormEvent) => {
     e.preventDefault()
-    // Implementation for saving cohort
-    toast('Cohort scheduled successfully', 'success')
+    // Not connected to the database yet: say so instead of faking success.
+    toast('Scheduling cohorts is not connected yet. Add cohorts in Supabase for now.', 'error')
     setShowCohortDrawer(false)
     setActiveCourseId(null)
   }
@@ -87,6 +75,13 @@ export default function CourseManagerPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#3F3F46]">
+              {(loading || loadError) && (
+                <tr>
+                  <td colSpan={5} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-[#A1A1AA]'}`}>
+                    {loadError ? `Could not load courses: ${loadError}` : 'Loading…'}
+                  </td>
+                </tr>
+              )}
               {courses.map((course) => (
                 <tr key={course.id} className="hover:bg-[#121212]/50 transition-colors">
                   <td className="px-6 py-4">

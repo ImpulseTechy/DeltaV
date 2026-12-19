@@ -1,12 +1,9 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { supabaseUrl, supabaseAnonKey } from '@/lib/supabase/env'
 
 export async function createClient() {
   const cookieStore = await cookies()
-  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
-  const supabaseUrl = rawUrl.startsWith('http') ? rawUrl : 'https://placeholder-url.supabase.co'
-  const rawKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
-  const supabaseAnonKey = (rawKey && !rawKey.includes('placeholder') && !rawKey.includes('your_')) ? rawKey : 'placeholder-anon-key'
 
   return createServerClient(
     supabaseUrl,

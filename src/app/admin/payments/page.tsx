@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { Download } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
 import { useToast } from '@/components/ui/Toast'
+import { useAdminData } from '@/lib/data/useAdminData'
 
 type Payment = {
   id: string
@@ -11,20 +12,12 @@ type Payment = {
   course_name: string
   razorpay_order_id: string
   amount: number
-  status: 'captured' | 'failed' | 'refunded'
+  status: 'created' | 'captured' | 'failed' | 'refunded'
   created_at: string
 }
 
-// MOCK DATA
-const MOCK_PAYMENTS: Payment[] = [
-  { id: 'p1', student_name: 'Aarav Sharma', course_name: 'ESP32 IoT Fundamentals', razorpay_order_id: 'order_PL1234567890', amount: 4999, status: 'captured', created_at: '2026-06-08T10:00:00Z' },
-  { id: 'p2', student_name: 'Priya Patel', course_name: 'PLC Industrial Automation', razorpay_order_id: 'order_PL9876543210', amount: 5999, status: 'captured', created_at: '2026-06-07T14:30:00Z' },
-  { id: 'p3', student_name: 'Rohan Gupta', course_name: 'Embedded Linux', razorpay_order_id: 'order_PL1122334455', amount: 8999, status: 'refunded', created_at: '2026-06-06T09:15:00Z' },
-  { id: 'p4', student_name: 'Sneha Reddy', course_name: 'ESP32 IoT Fundamentals', razorpay_order_id: 'order_PL5544332211', amount: 4999, status: 'failed', created_at: '2026-06-05T16:45:00Z' },
-]
-
 export default function PaymentsManagerPage() {
-  const [payments, setPayments] = useState<Payment[]>(MOCK_PAYMENTS)
+  const { data: payments, loading, error: loadError } = useAdminData<Payment>('payments')
   const [filter, setFilter] = useState<'all' | 'captured' | 'failed' | 'refunded'>('all')
   const { toast } = useToast()
 
@@ -103,7 +96,14 @@ export default function PaymentsManagerPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#3F3F46]">
-              {filteredPayments.length === 0 ? (
+              {(loading || loadError) && (
+                <tr>
+                  <td colSpan={6} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-[#A1A1AA]'}`}>
+                    {loadError ? `Could not load payments: ${loadError}` : 'Loading…'}
+                  </td>
+                </tr>
+              )}
+              {loading || loadError ? null : filteredPayments.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-6 py-8 text-center text-[#A1A1AA]">
                     No payments found matching the filter.
