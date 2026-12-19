@@ -6,6 +6,13 @@ import { Lock, X } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import { createClient } from '@/lib/supabase/client'
 import { fireEnrollmentCompleted } from '@/components/analytics/Analytics'
+import { errorMessage } from '@/lib/errors'
+
+type RazorpayInstance = {
+  on: (event: 'payment.failed', handler: (response: { error: { description?: string } }) => void) => void
+  open: () => void
+}
+type RazorpayConstructor = new (options: Record<string, unknown>) => RazorpayInstance
 
 interface EnrollModalProps {
   courseTitle: string
@@ -108,7 +115,7 @@ export default function EnrollModal({
         name: 'Delta V',
         description: `Enrollment: ${courseTitle}`,
         order_id: data.orderId,
-        handler: function (response: any) {
+        handler: function () {
           // DO NOT grant access here. Webhook will do it.
           // Start polling for backend confirmation
           startPolling(data.orderId)
@@ -126,17 +133,19 @@ export default function EnrollModal({
         }
       }
 
-      const rzp = new (window as any).Razorpay(options)
-      rzp.on('payment.failed', function (response: any) {
+      const RazorpayCheckout = (window as unknown as { Razorpay?: RazorpayConstructor }).Razorpay
+      if (!RazorpayCheckout) throw new Error('Payment window failed to load. Please refresh and try again.')
+      const rzp = new RazorpayCheckout(options)
+      rzp.on('payment.failed', function (response: { error: { description?: string } }) {
         console.error(response.error)
         setError(response.error.description || 'Payment failed')
         setLoading(false)
       })
 
       rzp.open()
-    } catch (err: any) {
+    } catch (err) {
       console.error(err)
-      setError(err.message)
+      setError(errorMessage(err))
       setLoading(false)
     }
   }

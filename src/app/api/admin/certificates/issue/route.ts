@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
     }
 
     throw new Error('Could not generate a unique certificate ID')
-  } catch (error: any) {
+  } catch (error) {
     console.error('Issue Certificate Error:', error)
     return NextResponse.json({ error: 'Failed to issue certificate' }, { status: 500 })
   }

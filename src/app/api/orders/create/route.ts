@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     const body = await request.json()
     const { cohortId, courseSlug } = body
 
-    if (!cohortId || !courseSlug) {
+    if (typeof cohortId !== 'string' || typeof courseSlug !== 'string' || !cohortId || !courseSlug) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
@@ -24,21 +24,43 @@ export async function POST(request: Request) {
       .select('id')
       .eq('user_id', user.id)
       .eq('cohort_id', cohortId)
-      .single()
+      .maybeSingle()
 
     if (existingEnrollment) {
       return NextResponse.json({ error: 'You are already enrolled in this cohort.' }, { status: 400 })
     }
 
-    // 2. Fetch cohort price
+    // 2. Fetch the cohort and make sure it is open for this course
     const { data: cohort, error: cohortError } = await supabase
       .from('cohorts')
-      .select('price')
+      .select('price, course_id, status, end_date, seats')
       .eq('id', cohortId)
-      .single()
+      .maybeSingle()
 
     if (cohortError || !cohort) {
       return NextResponse.json({ error: 'Cohort not found.' }, { status: 404 })
+    }
+
+    if (cohort.course_id !== courseSlug) {
+      return NextResponse.json({ error: 'This batch does not belong to this course.' }, { status: 400 })
+    }
+
+    // RLS returns only published courses, so a draft course comes back empty.
+    const { data: course } = await supabase.from('courses').select('id').eq('id', courseSlug).maybeSingle()
+    if (!course) {
+      return NextResponse.json({ error: 'This course is not open for enrollment.' }, { status: 409 })
+    }
+
+    const today = new Date().toISOString().slice(0, 10)
+    if (cohort.status !== 'enrolling' || cohort.end_date < today) {
+      return NextResponse.json({ error: 'Enrollment for this batch is closed.' }, { status: 409 })
+    }
+
+    if (cohort.seats) {
+      const { data: taken } = await supabase.rpc('cohort_seats_taken', { p_cohort_id: cohortId })
+      if (typeof taken === 'number' && taken >= cohort.seats) {
+        return NextResponse.json({ error: 'This batch is full.' }, { status: 409 })
+      }
     }
 
     // Calculate total including 18% GST
@@ -48,6 +70,11 @@ export async function POST(request: Request) {
 
     const keyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || ''
     const keySecret = process.env.RAZORPAY_KEY_SECRET || ''
+
+    if (!keyId || !keySecret) {
+      console.error('Razorpay keys are not configured')
+      return NextResponse.json({ error: 'Payments are temporarily unavailable.' }, { status: 503 })
+    }
 
     // 3. Create Razorpay order
     const razorpay = new Razorpay({
@@ -88,8 +115,8 @@ export async function POST(request: Request) {
       keyId: keyId
     })
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('Create Order Error:', error)
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 })
+    return NextResponse.json({ error: 'Could not start payment. Please try again.' }, { status: 500 })
   }
 }

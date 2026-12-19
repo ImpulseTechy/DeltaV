@@ -27,7 +27,7 @@ export default function SuggestRoadmapForm() {
       } else {
         setStatus('error')
       }
-    } catch (err) {
+    } catch {
       setStatus('error')
     }
   }
@@ -35,7 +35,7 @@ export default function SuggestRoadmapForm() {
   if (status === 'success') {
     return (
       <div className="text-center py-4 text-orange font-body font-medium">
-        Thanks! We'll build it when enough engineers request it.
+        Thanks! We&apos;ll build it when enough engineers request it.
       </div>
     )
   }

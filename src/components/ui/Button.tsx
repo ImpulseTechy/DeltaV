@@ -70,7 +70,7 @@ export default function Button({
 
   if (href && !isButtonDisabled) {
     return (
-      <Link href={href} className={classes} onClick={onClick as any} id={id}>
+      <Link href={href} className={classes} onClick={onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>} id={id}>
         {children}
       </Link>
     )

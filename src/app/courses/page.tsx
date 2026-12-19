@@ -1,7 +1,10 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import React from 'react'
 import SectionHeading from '@/components/ui/SectionHeading'
 import CourseListClient, { CourseData } from '@/components/courses/CourseListClient'
+import { createPublicClient } from '@/lib/supabase/public'
+import { getOpenCohorts } from '@/lib/data/cohorts'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Live Courses for ECE/EEE Students"
@@ -22,6 +25,44 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [`/og?title=${encodeURIComponent(title)}&type=default`]
     }
   }
+}
+
+// Batch dates, prices and availability come from the database.
+export const revalidate = 60
+
+const inr = (n: number) =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n)
+
+/** Course ids an admin has set to draft (needs the service role: RLS hides drafts). */
+async function draftCourseIds(): Promise<Set<string>> {
+  try {
+    const { data } = await createAdminClient().from('courses').select('id').eq('status', 'draft')
+    return new Set((data ?? []).map((c) => c.id))
+  } catch {
+    return new Set()
+  }
+}
+
+/** Overlay live cohort data on the marketing copy, and hide draft courses. */
+async function withLiveCohorts(courses: CourseData[]): Promise<CourseData[]> {
+  const slugs = courses.map((c) => c.slug)
+  const [open, drafts] = await Promise.all([getOpenCohorts(createPublicClient(), slugs), draftCourseIds()])
+
+  return courses
+    .filter((course) => !drafts.has(course.slug))
+    .map((course) => {
+      const cohort = open.get(course.slug)
+      if (cohort) {
+        return {
+          ...course,
+          status: 'open' as const,
+          price: inr(cohort.price),
+          nextBatch: new Date(cohort.start_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }),
+        }
+      }
+      // No batch is taking enrollments: never advertise it as open.
+      return course.status === 'open' ? { ...course, status: 'upcoming' as const, nextBatch: 'TBA' } : course
+    })
 }
 
 // Hardcoded data for Phase 1
@@ -82,7 +123,8 @@ const COURSES: CourseData[] = [
   },
 ]
 
-export default function CoursesPage() {
+export default async function CoursesPage() {
+  const courses = await withLiveCohorts(COURSES)
   return (
     <main className="min-h-screen">
       {/* Page header section */}
@@ -97,7 +139,7 @@ export default function CoursesPage() {
       </section>
 
       {/* Filter and Grid */}
-      <CourseListClient courses={COURSES} />
+      <CourseListClient courses={courses} />
     </main>
   )
 }

@@ -5,6 +5,7 @@ import { Download, Ban, Plus, X } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
 import { useToast } from '@/components/ui/Toast'
 import { useAdminData } from '@/lib/data/useAdminData'
+import { errorMessage } from '@/lib/errors'
 
 type Certificate = {
   id: string
@@ -44,8 +45,8 @@ export default function CertificatesManagerPage() {
       toast(`Certificate ${data.certificate.cert_id} issued successfully`, 'success')
       setShowIssueModal(false)
       setSelectedEnrollment('')
-    } catch (err: any) {
-      toast(err.message || 'Error issuing certificate', 'error')
+    } catch (err) {
+      toast(errorMessage(err, 'Error issuing certificate'), 'error')
     } finally {
       setIsLoading(false)
     }
@@ -60,8 +61,8 @@ export default function CertificatesManagerPage() {
       setCertificates(prev => prev.map(c => c.id === id ? { ...c, revoked: true } : c))
       toast('Certificate revoked successfully', 'success')
       setRevokeId(null)
-    } catch (err: any) {
-      toast(err.message || 'Error revoking certificate', 'error')
+    } catch (err) {
+      toast(errorMessage(err, 'Error revoking certificate'), 'error')
     } finally {
       setIsLoading(false)
     }

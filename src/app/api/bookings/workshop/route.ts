@@ -3,12 +3,15 @@ import { Resend } from 'resend'
 import { bookingSchema } from '@/lib/validations/booking'
 import { escapeHtml } from '@/lib/auth/requireAdmin'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { rateLimit, clientIp } from '@/lib/rateLimit'
 
 const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder_key_1234')
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get('x-forwarded-for') || '127.0.0.1'
+    const limited = await rateLimit(req, 'workshop-booking', { limit: 3, windowSeconds: 3600 })
+    if (limited) return limited
+    const ip = clientIp(req)
     
     // --- Body Validation ---
     const body = await req.json()
@@ -37,7 +40,7 @@ export async function POST(req: NextRequest) {
         venue: data.venue,
         additional_notes: data.additionalNotes || null,
         referral_source: data.referralSource,
-        ip_address: ip.split(',')[0].trim(),
+        ip_address: ip,
         status: 'pending',
       })
       if (dbError) console.error('Failed to save booking to database:', dbError)
@@ -117,7 +120,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true })
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('API Route Error:', error)
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
   }

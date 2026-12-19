@@ -3,6 +3,9 @@ import Link from 'next/link'
 import { ArrowRight, Cpu, Wifi, Settings } from 'lucide-react'
 import GuestSync from '@/components/roadmaps/GuestSync'
 import { getMyEnrollments, titleFromSlug, cohortProgress } from '@/lib/data/enrollments'
+import { getNextSession, countCompletedSessions } from '@/lib/data/classroom'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'Dashboard | Delta V',
@@ -18,7 +21,8 @@ export default async function DashboardPage() {
   const displayName = profile?.full_name || profile?.name || user?.user_metadata?.full_name || ''
   const firstName = displayName.split(' ')[0] || 'there'
 
-  let roadmapStats: any[] = []
+  type RoadmapStat = { roadmap_slug: string; total: number; completed: number }
+  let roadmapStats: RoadmapStat[] = []
   if (user) {
     const { data: progressData } = await supabase
       .from('roadmap_progress')
@@ -26,7 +30,7 @@ export default async function DashboardPage() {
       .eq('user_id', user.id)
 
     if (progressData) {
-      const grouped = progressData.reduce((acc: any, row: any) => {
+      const grouped = progressData.reduce<Record<string, RoadmapStat>>((acc, row) => {
         if (!acc[row.roadmap_slug]) {
           acc[row.roadmap_slug] = { roadmap_slug: row.roadmap_slug, total: 52, completed: 0 } // Assuming 52 for core, etc.
         }
@@ -53,10 +57,15 @@ export default async function DashboardPage() {
 
   const enrolledCount = enrollments.length
   const certificatesEarned = certificateCount ?? 0
-  const activeCohorts = enrollments.filter((e) => e.cohorts && new Date(e.cohorts.end_date).getTime() >= Date.now()).length
 
-  // Live sessions are not stored in the database yet, so nothing is scheduled here.
-  const nextSession = null as null | { title: string; start_time: string; join_link?: string }
+  const cohortIds = enrollments.map((e) => e.cohort_id)
+  const [nextSession, sessionsHeld] = await Promise.all([
+    getNextSession(supabase, cohortIds),
+    countCompletedSessions(supabase, cohortIds),
+  ])
+  const nextSessionCourse = nextSession
+    ? enrollments.find((e) => e.cohort_id === nextSession.cohort_id)?.cohorts?.course_id
+    : undefined
 
   return (
     <div className="space-y-10">
@@ -66,7 +75,7 @@ export default async function DashboardPage() {
           Welcome back, {firstName}.
         </h1>
         <p className="font-body text-[#A1A1AA] text-[15px]">
-          Here's what's happening with your learning.
+          Here&apos;s what&apos;s happening with your learning.
         </p>
       </div>
 
@@ -74,7 +83,7 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {[
           { label: 'Courses Enrolled', value: enrolledCount },
-          { label: 'Active Cohorts', value: activeCohorts },
+          { label: 'Sessions Held', value: sessionsHeld },
           { label: 'Certificates Earned', value: certificatesEarned },
         ].map((stat, idx) => (
           <div key={idx} className="bg-[#1A1A1A] rounded-lg p-5 border border-[#3F3F46]">
@@ -99,32 +108,25 @@ export default async function DashboardPage() {
               </p>
             </div>
             
-            {/* Zoom Link Logic */}
-            <div>
-              {(() => {
-                const now = new Date()
-                const sessionTime = new Date(nextSession.start_time)
-                const diffMinutes = (sessionTime.getTime() - now.getTime()) / 1000 / 60
-
-                if (diffMinutes <= 30 && diffMinutes >= -120) {
-                  return (
-                    <a 
-                      href={nextSession.join_link || '#'} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-white text-sm py-2 px-6 rounded-md"
-                    >
-                      Join Live Session →
-                    </a>
-                  )
-                }
-                
-                return (
-                  <div className="font-body text-[#52525B] text-sm">
-                    Link unlocks 30 min before session
-                  </div>
-                )
-              })()}
+            {/* The join link is only sent from 30 minutes before start (decided on the server). */}
+            <div className="flex flex-col items-start sm:items-end gap-2">
+              {nextSession.join_link ? (
+                <a
+                  href={nextSession.join_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-white text-sm py-2 px-6 rounded-md"
+                >
+                  {nextSession.status === 'live' ? 'Join Now →' : 'Join Live Session →'}
+                </a>
+              ) : (
+                <div className="font-body text-[#52525B] text-sm">Link unlocks 30 min before session</div>
+              )}
+              {nextSessionCourse && (
+                <Link href={`/dashboard/courses/${nextSessionCourse}`} className="font-body text-[13px] text-[#A1A1AA] hover:text-white">
+                  Open classroom →
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -141,7 +143,7 @@ export default async function DashboardPage() {
           </div>
           
           <div className="flex overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 hide-scrollbar">
-            {enrollments.map((enrollment: any) => {
+            {enrollments.map((enrollment) => {
               const courseId = enrollment.cohorts?.course_id
               const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
               
@@ -220,7 +222,7 @@ export default async function DashboardPage() {
           </div>
         ) : (
           <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-6 flex flex-col items-center text-center">
-            <p className="font-body text-[#A1A1AA] text-[15px] mb-4">You haven't started a roadmap yet.</p>
+            <p className="font-body text-[#A1A1AA] text-[15px] mb-4">You haven&apos;t started a roadmap yet.</p>
             <Link 
               href="/roadmaps"
               className="inline-flex items-center justify-center font-body text-[14px] text-white hover:text-orange hover:bg-[#242424] bg-[#121212] border border-[#3F3F46] transition-colors py-2 px-6 rounded-md"

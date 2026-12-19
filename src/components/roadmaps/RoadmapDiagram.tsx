@@ -1,7 +1,7 @@
 'use client'
 
-import React, { useState, useEffect, useMemo, useCallback, Suspense } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import React, { useState, useEffect, useCallback, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import {
   ReactFlow,
   Background,
@@ -13,7 +13,8 @@ import {
   useReactFlow,
   BackgroundVariant,
   PanOnScrollMode,
-  MarkerType
+  type NodeTypes,
+  type EdgeTypes,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { Search, ArrowLeft, Loader2 } from 'lucide-react'
@@ -25,14 +26,14 @@ import SkillPanel from './SkillPanel'
 
 import { getLayoutedElements } from '@/lib/layout/graphLayout'
 import { CareerPath } from '@/types/skills'
-import { getSkill, getPrerequisites } from '@/data/skills/registry'
+import { getSkill } from '@/data/skills/registry'
 
-const nodeTypes = {
-  customNode: SkillNode as any
+const nodeTypes: NodeTypes = {
+  customNode: SkillNode as NodeTypes[string],
 }
 
-const edgeTypes = {
-  circuitEdge: AnimatedCircuitEdge as any
+const edgeTypes: EdgeTypes = {
+  circuitEdge: AnimatedCircuitEdge,
 }
 
 interface RoadmapDiagramProps {
@@ -42,7 +43,6 @@ interface RoadmapDiagramProps {
 }
 
 function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
-  const router = useRouter()
   const searchParams = useSearchParams()
   
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(searchParams.get('skill'))
@@ -76,7 +76,7 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
     })
 
     // Create initial edges
-    const initialEdges: Edge[] = roadmapData.connections.map((conn, idx) => ({
+    const initialEdges: Edge[] = roadmapData.connections.map((conn) => ({
       id: `e-${conn.source}-${conn.target}`,
       source: conn.source,
       target: conn.target,
@@ -108,8 +108,10 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
     const localData = localStorage.getItem(`dv_progress_${roadmapData.id}`)
     if (localData) {
       try {
+        // localStorage is only readable after mount (not during SSR), so this sync must run in an effect.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setProgress(JSON.parse(localData))
-      } catch (e) {}
+      } catch {}
     }
   }, [roadmapData, setNodes, setEdges, fitView, setCenter])
 
@@ -209,6 +211,8 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
     if (targetSearchNode) {
       setCenter((targetSearchNode as Node).position.x + 120, (targetSearchNode as Node).position.y, { zoom: 1.2, duration: 800 })
     }
+    // nodes.length only guards the first run; adding it would re-run highlighting on every node update.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchQuery, hoveredNodeId, progress, selectedNodeId, setNodes, setEdges, getAllAncestors, roadmapData.connections, isSkillLocked, setCenter])
 
   // Center on selected node when opening sidebar
@@ -221,6 +225,8 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
         setCenter(node.position.x + 350, node.position.y + 40, { zoom: 1.2, duration: 800 })
       }
     }
+    // Re-center only when the selection changes; depending on `nodes` would re-center on every hover.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedNodeId])
 
   const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => {

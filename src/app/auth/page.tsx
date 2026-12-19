@@ -27,21 +27,18 @@ function AuthContent() {
   )
   
   const [timer, setTimer] = useState(45)
-  const [canResend, setCanResend] = useState(false)
+  // Resend unlocks when the countdown reaches zero (derived, not separate state).
+  const canResend = timer === 0
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
   const supabase = createClient()
 
   useEffect(() => {
-    let interval: NodeJS.Timeout
-    if (step === 'OTP' && timer > 0) {
-      interval = setInterval(() => {
-        setTimer((prev) => prev - 1)
-      }, 1000)
-    } else if (timer === 0) {
-      setCanResend(true)
-    }
+    if (step !== 'OTP' || timer <= 0) return
+    const interval = setInterval(() => {
+      setTimer((prev) => prev - 1)
+    }, 1000)
     return () => clearInterval(interval)
   }, [step, timer])
 
@@ -72,7 +69,6 @@ function AuthContent() {
     } else {
       setStep('OTP')
       setTimer(45)
-      setCanResend(false)
       // Focus first input automatically
       setTimeout(() => inputRefs.current[0]?.focus(), 100)
     }
@@ -116,7 +112,7 @@ function AuthContent() {
     setError(null)
 
     // Try verifying as magiclink first (for existing users)
-    let { data, error } = await supabase.auth.verifyOtp({ 
+    let { error } = await supabase.auth.verifyOtp({ 
       email, 
       token, 
       type: 'magiclink' 
@@ -129,7 +125,6 @@ function AuthContent() {
         token,
         type: 'signup'
       })
-      data = signupResult.data
       error = signupResult.error
     }
 

@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ success: true, imported: updates.length })
-  } catch (err: any) {
+  } catch (err) {
     console.error('Error in bulk import:', err)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }

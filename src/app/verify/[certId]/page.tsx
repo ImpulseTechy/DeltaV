@@ -1,6 +1,5 @@
 import { getCertificateByCertId } from '@/lib/certificates/lookup'
 import { ShieldCheck, ShieldX } from 'lucide-react'
-import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
 

@@ -65,7 +65,7 @@ export default function PaymentsManagerPage() {
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <select 
             value={filter}
-            onChange={(e) => setFilter(e.target.value as any)}
+            onChange={(e) => setFilter(e.target.value as typeof filter)}
             className="bg-[#1A1A1A] border border-[#3F3F46] text-white text-sm rounded-lg focus:ring-brand-primary focus:border-brand-primary p-2.5 outline-none"
           >
             <option value="all">All Statuses</option>

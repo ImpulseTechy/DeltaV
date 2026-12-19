@@ -50,7 +50,7 @@ export default function NodeSidebar({
   // Sort resources: video -> article -> tool -> book
   const resourceOrder: Record<string, number> = { video: 1, article: 2, tool: 3, book: 4 }
   const sortedResources = [...(nodeData.resources || [])]
-    .sort((a, b) => (resourceOrder[a.type?.toLowerCase()] || 99) - (resourceOrder[b.type?.toLowerCase()] || 99))
+    .sort((a, b) => (resourceOrder[a.type?.toLowerCase() ?? ''] || 99) - (resourceOrder[b.type?.toLowerCase() ?? ''] || 99))
     .slice(0, 6)
 
   const getTypeBadge = () => {
@@ -192,7 +192,7 @@ export default function NodeSidebar({
                 FREE RESOURCES
               </h3>
               <div className="flex flex-col">
-                {sortedResources.map((res: any, idx: number) => {
+                {sortedResources.map((res, idx: number) => {
                   const type = res.type?.toUpperCase() || 'LINK'
                   let typeClass = 'bg-[#242424] text-[#A1A1AA]'
                   if (type === 'VIDEO') typeClass = 'bg-[#1A2A1A] text-[#22C55E]'

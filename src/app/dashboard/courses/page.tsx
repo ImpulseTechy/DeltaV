@@ -24,7 +24,7 @@ export default async function MyCoursesPage() {
 
       {!enrollments || enrollments.length === 0 ? (
         <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-10 text-center">
-          <p className="font-body text-[#A1A1AA] mb-6">You aren't enrolled in any courses yet.</p>
+          <p className="font-body text-[#A1A1AA] mb-6">You aren&apos;t enrolled in any courses yet.</p>
           <Link 
             href="/courses" 
             className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-white text-sm py-2 px-6 rounded-md"
@@ -34,10 +34,12 @@ export default async function MyCoursesPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {enrollments.map((enrollment: any) => {
+          {enrollments.map((enrollment) => {
             const courseId = enrollment.cohorts?.course_id
             const title = enrollment.cohorts?.courses?.title || titleFromSlug(courseId)
-            const startDate = new Date(enrollment.cohorts?.start_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            const startDate = enrollment.cohorts?.start_date
+              ? new Date(enrollment.cohorts.start_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+              : 'TBA'
             const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
             
             return (

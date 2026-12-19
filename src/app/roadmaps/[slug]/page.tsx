@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import RoadmapDiagram from '@/components/roadmaps/RoadmapDiagram'
@@ -67,7 +68,7 @@ export default async function RoadmapSlugPage({ params }: { params: { slug: stri
     console.warn('[RoadmapSlugPage] Could not fetch user:', err)
   }
 
-  let serverProgress: Record<string, string> = {}
+  const serverProgress: Record<string, string> = {}
 
   if (user) {
     try {
@@ -99,7 +100,7 @@ export default async function RoadmapSlugPage({ params }: { params: { slug: stri
         <h1 className="font-display text-3xl font-bold text-white mb-4">Roadmap Under Maintenance</h1>
         <p className="font-body text-[#A1A1AA] max-w-md">
           The <strong>{data.title}</strong> roadmap is currently being upgraded to our new scalable architecture. 
-          Please check back soon, or explore the <a href="/roadmaps/iot-engineer" className="text-orange hover:underline">IoT Engineer</a> roadmap to see the new experience!
+          Please check back soon, or explore the <Link href="/roadmaps/iot-engineer" className="text-orange hover:underline">IoT Engineer</Link> roadmap to see the new experience!
         </p>
       </div>
     )

@@ -1,3 +1,4 @@
+import type React from 'react'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { Download, CheckCircle2 } from 'lucide-react'
@@ -18,7 +19,14 @@ export default async function CertificatesPage() {
         .eq('revoked', false)
         .order('issue_date', { ascending: false })
     : { data: [] }
-  const certificates = (data ?? []) as any[]
+  type StudentCertificate = {
+    id: string
+    cert_id: string
+    issue_date: string
+    cohort_id: string
+    cohorts: { course_id: string; courses: { title: string } | null } | null
+  }
+  const certificates = (data ?? []) as unknown as StudentCertificate[]
 
   return (
     <div className="space-y-8">
@@ -41,7 +49,7 @@ export default async function CertificatesPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {certificates.map((cert: any) => {
+          {certificates.map((cert) => {
             const courseId = cert.cohorts?.course_id
             const courseName = cert.cohorts?.courses?.title || titleFromSlug(courseId)
             
@@ -93,7 +101,7 @@ export default async function CertificatesPage() {
   )
 }
 
-function AwardIcon(props: any) {
+function AwardIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}
