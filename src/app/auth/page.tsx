@@ -4,19 +4,27 @@ import React, { useState, useEffect, useRef, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Button from '@/components/ui/Button'
 import { createClient } from '@/lib/supabase/client'
+import { isSupabaseConfigured } from '@/lib/supabase/env'
+import { safeNextPath } from '@/lib/auth/redirect'
 
 type AuthStep = 'EMAIL' | 'OTP'
 
 function AuthContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const nextParam = searchParams.get('next')
+  const rawNext = searchParams.get('next')
+  const nextParam = rawNext ? safeNextPath(rawNext) : null
+  const urlError = searchParams.get('error')
 
   const [step, setStep] = useState<AuthStep>('EMAIL')
   const [email, setEmail] = useState('')
   const [otp, setOtp] = useState(['', '', '', '', '', '', '', ''])
   const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(
+    !isSupabaseConfigured
+      ? 'Sign-in is temporarily unavailable (authentication service not configured).'
+      : urlError
+  )
   
   const [timer, setTimer] = useState(45)
   const [canResend, setCanResend] = useState(false)
@@ -79,15 +87,21 @@ function AuthContent() {
       redirectUrl += `?next=${encodeURIComponent(nextParam)}`
     }
 
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: redirectUrl
-      }
-    })
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: redirectUrl,
+          queryParams: { prompt: 'select_account' }
+        }
+      })
 
-    if (error) {
-      setError(error.message)
+      if (error) {
+        setError(error.message)
+        setIsLoading(false)
+      }
+    } catch {
+      setError('Could not reach the sign-in service. Please try again in a moment.')
       setIsLoading(false)
     }
     // Note: redirect happens automatically, so loading state stays true
@@ -124,21 +138,21 @@ function AuthContent() {
       setIsLoading(false)
     } else {
       // verification successful, redirect logic handled by router
-      const nextUrl = nextParam ? (nextParam.startsWith('/') ? nextParam : `/${nextParam}`) : '/dashboard'
+      const nextUrl = nextParam ?? '/dashboard'
       // We still need to check profiles table, but the prompt says auth/callback handles OAuth
       // Actually, for OTP, verifyOtp logs the user in immediately on the client.
       // So we should check the profile right here to decide where to go.
       const { data: { user } } = await supabase.auth.getUser()
       if (user) {
-        const { data: profile } = await supabase.from('profiles').select('id, role').eq('id', user.id).single()
-        if (profile) {
+        const { data: profile } = await supabase.from('profiles').select('id, role, onboarded').eq('id', user.id).maybeSingle()
+        if (profile?.onboarded) {
           if (profile.role === 'admin' && !nextParam) {
             router.push('/admin')
           } else {
             router.push(nextUrl)
           }
         } else {
-          router.push(`/onboarding${nextParam ? `?next=${nextParam}` : ''}`)
+          router.push(`/onboarding${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ''}`)
         }
       } else {
          router.push(nextUrl)

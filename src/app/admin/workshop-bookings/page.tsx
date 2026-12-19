@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { Eye, CheckCircle2, XCircle, X } from 'lucide-react'
 import { clsx } from 'clsx'
 import { useToast } from '@/components/ui/Toast'
+import { useAdminData } from '@/lib/data/useAdminData'
 import Badge from '@/components/ui/Badge'
 
 type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'rejected'
@@ -18,47 +19,14 @@ type Booking = {
   workshop_topic: string
   preferred_date: string
   alternate_date: string | null
-  expected_students: number
+  expected_students: string
   status: BookingStatus
   created_at: string
   additional_notes?: string
 }
 
-// MOCK DATA
-const MOCK_BOOKINGS: Booking[] = [
-  {
-    id: 'b1',
-    college_name: 'VIT Vellore',
-    contact_name: 'Dr. Ramesh Kumar',
-    designation: 'HOD ECE',
-    official_email: 'ramesh@vit.ac.in',
-    whatsapp_number: '9876543210',
-    workshop_topic: 'ESP32 & IoT',
-    preferred_date: '2026-07-15',
-    alternate_date: '2026-07-20',
-    expected_students: 120,
-    status: 'pending',
-    created_at: '2026-06-08T10:00:00Z',
-    additional_notes: 'Need projector setup.'
-  },
-  {
-    id: 'b2',
-    college_name: 'SRM Institute',
-    contact_name: 'Prof. Anita Sharma',
-    designation: 'Assistant Professor',
-    official_email: 'anita@srm.edu',
-    whatsapp_number: '9876543211',
-    workshop_topic: 'PLC Automation',
-    preferred_date: '2026-06-25',
-    alternate_date: null,
-    expected_students: 80,
-    status: 'confirmed',
-    created_at: '2026-06-05T14:30:00Z',
-  }
-]
-
 export default function WorkshopBookingsPage() {
-  const [bookings, setBookings] = useState<Booking[]>(MOCK_BOOKINGS)
+  const { data: bookings, setData: setBookings, loading, error: loadError } = useAdminData<Booking>('bookings')
   const [filter, setFilter] = useState<BookingStatus | 'all'>('all')
   
   const [viewBooking, setViewBooking] = useState<Booking | null>(null)
@@ -76,7 +44,7 @@ export default function WorkshopBookingsPage() {
     setIsLoading(true)
     try {
       const res = await fetch(`/api/admin/bookings/${id}/approve`, { method: 'PATCH' })
-      if (!res.ok) throw new Error('Failed to approve')
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Failed to approve')
       
       setBookings(prev => prev.map(b => b.id === id ? { ...b, status: 'confirmed' } : b))
       toast('Workshop confirmed successfully. Email sent to coordinator.', 'success')
@@ -101,7 +69,7 @@ export default function WorkshopBookingsPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ reason: rejectReason })
       })
-      if (!res.ok) throw new Error('Failed to reject')
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Failed to reject')
       
       setBookings(prev => prev.map(b => b.id === id ? { ...b, status: 'rejected' } : b))
       toast('Workshop rejected. Email sent to coordinator.', 'success')
@@ -155,7 +123,14 @@ export default function WorkshopBookingsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#3F3F46]">
-              {filteredBookings.length === 0 ? (
+              {(loading || loadError) && (
+                <tr>
+                  <td colSpan={7} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-[#A1A1AA]'}`}>
+                    {loadError ? `Could not load bookings: ${loadError}` : 'Loading…'}
+                  </td>
+                </tr>
+              )}
+              {loading || loadError ? null : filteredBookings.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-8 text-center text-[#A1A1AA]">
                     No bookings found.

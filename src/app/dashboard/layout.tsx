@@ -1,5 +1,4 @@
 import { redirect } from 'next/navigation'
-import { headers } from 'next/headers'
 import { createClient } from '@/lib/supabase/server'
 import Sidebar from '@/components/dashboard/Sidebar'
 
@@ -8,20 +7,22 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  const supabase = createClient()
-  // TEMPORARY UI TESTING MOCK
-  const session = { user: { id: 'mock' } }
-  // if (!session) {
-  //   const headersList = await headers()
-  //   const url = headersList.get('x-url') || ''
-  //   const pathMatch = url.match(/https?:\/\/[^\/]+(\/.*)/)
-  //   const currentPath = pathMatch ? pathMatch[1] : '/dashboard'
-  //   
-  //   redirect(`/auth?next=${encodeURIComponent(currentPath)}`)
-  // }
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
 
-  // MOCK PROFILE
-  const profile = { role: 'student' }
+  if (!user) {
+    redirect('/auth?next=/dashboard')
+  }
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role, onboarded')
+    .eq('id', user.id)
+    .maybeSingle()
+
+  if (!profile?.onboarded) {
+    redirect('/onboarding?next=/dashboard')
+  }
 
   return (
     <div className="min-h-screen bg-[#121212] flex flex-col lg:flex-row">

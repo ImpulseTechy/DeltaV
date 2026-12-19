@@ -19,13 +19,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing Razorpay signature' }, { status: 400 })
     }
 
-    const secret = process.env.RAZORPAY_WEBHOOK_SECRET!
+    const secret = process.env.RAZORPAY_WEBHOOK_SECRET
+    if (!secret) {
+      console.error('RAZORPAY_WEBHOOK_SECRET is not set')
+      return NextResponse.json({ error: 'Webhook not configured' }, { status: 500 })
+    }
     const expectedSignature = crypto
       .createHmac('sha256', secret)
       .update(rawBody)
       .digest('hex')
 
-    if (expectedSignature !== signature) {
+    const expectedBuf = Buffer.from(expectedSignature, 'utf8')
+    const receivedBuf = Buffer.from(signature, 'utf8')
+    if (expectedBuf.length !== receivedBuf.length || !crypto.timingSafeEqual(expectedBuf, receivedBuf)) {
       console.error('Invalid Razorpay signature')
       return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
     }

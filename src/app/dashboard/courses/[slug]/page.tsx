@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
-import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
 import CourseTabs from '@/components/dashboard/CourseTabs'
+import { getMyEnrollments, titleFromSlug } from '@/lib/data/enrollments'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -9,21 +9,19 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
-  const title = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
   return {
-    title: `${title} | Classroom | Delta V`,
+    title: `${titleFromSlug(slug)} | Classroom | Delta V`,
   }
 }
 
 export default async function ClassroomPage({ params }: Props) {
   const { slug } = await params
-  const supabase = createClient()
-  // MOCK DATA FOR UI TESTING
-  const session = { user: { id: 'mock' } }
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  const myEnrollments = user ? await getMyEnrollments(supabase, user.id) : []
+  const enrollments = myEnrollments.filter((e) => e.cohorts?.course_id === slug && e.status !== 'suspended')
 
-  const enrollments = [{ cohort_id: 'c1' }]
-
-  if (!enrollments || enrollments.length === 0) {
+  if (enrollments.length === 0) {
     // User is not enrolled in this course
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
@@ -31,7 +29,7 @@ export default async function ClassroomPage({ params }: Props) {
         <p className="font-body text-[#A1A1AA] max-w-md mx-auto mb-8">
           You are not currently enrolled in this course. If you believe this is an error, please contact support.
         </p>
-        <Link 
+        <Link
           href="/dashboard/courses"
           className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-white text-sm py-2 px-6 rounded-md"
         >
@@ -41,22 +39,12 @@ export default async function ClassroomPage({ params }: Props) {
     )
   }
 
-  const cohortId = enrollments[0].cohort_id
+  // Sessions, materials and announcements have no database tables yet; the tabs show empty states.
+  const sessions: any[] = []
+  const materials: any[] = []
+  const announcements: any[] = []
 
-  // 2. Fetch classroom data
-  const sessions = [
-    { id: '1', title: 'Intro to Platform', start_time: new Date(Date.now() - 86400000).toISOString(), status: 'completed', recording_url: 'https://vimeo.com/76979871' },
-    { id: '2', title: 'Deep Dive', start_time: new Date(Date.now() + 15 * 60000).toISOString(), status: 'upcoming', join_link: 'https://zoom.us/test' },
-  ]
-  const materials = [
-    { id: '1', title: 'Course Syllabus', type: 'pdf', url: '#', week_number: 1 },
-    { id: '2', title: 'Code Repo', type: 'repo', url: '#', week_number: 1 }
-  ]
-  const announcements = [
-    { id: '1', title: 'Welcome to the cohort!', content: 'Please review the syllabus.', created_at: new Date().toISOString() }
-  ]
-
-  const title = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+  const title = enrollments[0].cohorts?.courses?.title || titleFromSlug(slug)
 
   return (
     <div className="space-y-8">
@@ -72,10 +60,10 @@ export default async function ClassroomPage({ params }: Props) {
       </div>
 
       <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-1 sm:p-6">
-        <CourseTabs 
-          sessions={sessions || []}
-          materials={materials || []}
-          announcements={announcements || []}
+        <CourseTabs
+          sessions={sessions}
+          materials={materials}
+          announcements={announcements}
         />
       </div>
     </div>

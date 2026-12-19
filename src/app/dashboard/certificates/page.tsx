@@ -1,25 +1,24 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { Download, CheckCircle2 } from 'lucide-react'
+import { titleFromSlug } from '@/lib/data/enrollments'
 
 export const metadata = {
   title: 'My Certificates | Delta V',
 }
 
 export default async function CertificatesPage() {
-  const supabase = createClient()
-  // MOCK DATA FOR UI TESTING
-  const session = { user: { id: 'mock' } }
-
-  const certificates = [
-    {
-      id: 'mock-cert-1',
-      cert_id: 'DV-2026-0042',
-      issue_date: '2026-05-15',
-      cohort_id: 'c1',
-      cohorts: { course_id: 'esp32-iot-fundamentals' }
-    }
-  ]
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  const { data } = user
+    ? await supabase
+        .from('certificates')
+        .select('id, cert_id, issue_date, cohort_id, revoked, cohorts ( course_id, courses ( title ) )')
+        .eq('user_id', user.id)
+        .eq('revoked', false)
+        .order('issue_date', { ascending: false })
+    : { data: [] }
+  const certificates = (data ?? []) as any[]
 
   return (
     <div className="space-y-8">
@@ -44,7 +43,7 @@ export default async function CertificatesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {certificates.map((cert: any) => {
             const courseId = cert.cohorts?.course_id
-            const courseName = courseId?.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+            const courseName = cert.cohorts?.courses?.title || titleFromSlug(courseId)
             
             return (
               <div key={cert.id} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-6 relative flex flex-col">
@@ -68,10 +67,15 @@ export default async function CertificatesPage() {
                 </div>
                 
                 <div className="mt-auto flex flex-col sm:flex-row gap-3 pt-6 border-t border-[#3F3F46]">
-                  <button className="flex-1 flex items-center justify-center gap-2 font-body font-medium transition-colors bg-transparent border border-[#3F3F46] text-white hover:bg-[#242424] text-sm py-2 px-4 rounded-md">
+                  <a
+                    href={`/api/certificates/${encodeURIComponent(cert.cert_id)}/pdf`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 flex items-center justify-center gap-2 font-body font-medium transition-colors bg-transparent border border-[#3F3F46] text-white hover:bg-[#242424] text-sm py-2 px-4 rounded-md"
+                  >
                     <Download className="w-4 h-4" />
                     Download PDF
-                  </button>
+                  </a>
                   <Link 
                     href={`/verify/${cert.cert_id}`}
                     className="flex-1 flex items-center justify-center gap-2 font-body font-medium transition-colors bg-orange hover:bg-orange-light text-white text-sm py-2 px-4 rounded-md"

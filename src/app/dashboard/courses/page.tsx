@@ -1,29 +1,15 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
+import { getMyEnrollments, titleFromSlug, cohortProgress } from '@/lib/data/enrollments'
 
 export const metadata = {
   title: 'My Courses | Delta V',
 }
 
 export default async function MyCoursesPage() {
-  const supabase = createClient()
-  // MOCK DATA FOR UI TESTING
-  const session = { user: { id: 'mock' } }
-
-  const enrollments = [
-    {
-      id: 'mock-1',
-      status: 'active',
-      cohort_id: 'c1',
-      cohorts: { id: 'c1', course_id: 'esp32-iot-fundamentals', start_date: '2026-06-01', end_date: '2026-07-01' }
-    },
-    {
-      id: 'mock-2',
-      status: 'active',
-      cohort_id: 'c2',
-      cohorts: { id: 'c2', course_id: 'plc-industrial-automation', start_date: '2026-06-15', end_date: '2026-07-15' }
-    }
-  ]
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  const enrollments = user ? await getMyEnrollments(supabase, user.id) : []
 
   return (
     <div className="space-y-8">
@@ -50,9 +36,9 @@ export default async function MyCoursesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {enrollments.map((enrollment: any) => {
             const courseId = enrollment.cohorts?.course_id
-            const title = courseId?.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+            const title = enrollment.cohorts?.courses?.title || titleFromSlug(courseId)
             const startDate = new Date(enrollment.cohorts?.start_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-            const progress = 35 // Mocked progress
+            const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
             
             return (
               <div key={enrollment.id} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col">

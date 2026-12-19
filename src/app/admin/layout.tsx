@@ -7,30 +7,23 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
-  const supabase = createClient()
-  
-  // MOCK FOR UI TESTING (since auth is bypassed locally)
-  // To enable real auth, uncomment below and comment out mock
-  /*
-  const { data: { session } } = await supabase.auth.getSession()
+  // Middleware also guards /admin; this is a second check at render time.
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
 
-  if (!session) {
+  if (!user) {
     redirect('/auth?next=/admin')
   }
 
   const { data: profile } = await supabase
     .from('profiles')
     .select('role')
-    .eq('id', session.user.id)
-    .single()
+    .eq('id', user.id)
+    .maybeSingle()
 
   if (profile?.role !== 'admin') {
     redirect('/dashboard')
   }
-  */
-  
-  // MOCK ADMIN ROLE FOR UI TESTING
-  const profile = { role: 'admin' }
 
   return (
     <div className="min-h-screen bg-[#121212] flex flex-col lg:flex-row">

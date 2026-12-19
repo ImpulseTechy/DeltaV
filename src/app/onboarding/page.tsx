@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Button from '@/components/ui/Button'
 import { createClient } from '@/lib/supabase/client'
+import { safeNextPath } from '@/lib/auth/redirect'
 
 function OnboardingContent() {
   const router = useRouter()
@@ -70,7 +71,7 @@ function OnboardingContent() {
       setError(upsertError.message)
       setIsLoading(false)
     } else {
-      const nextUrl = nextParam ? (nextParam.startsWith('/') ? nextParam : `/${nextParam}`) : '/dashboard'
+      const nextUrl = safeNextPath(nextParam)
       router.push(nextUrl)
     }
   }

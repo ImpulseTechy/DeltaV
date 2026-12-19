@@ -6,6 +6,7 @@ import { ToastProvider } from '@/components/ui/Toast'
 import Analytics from '@/components/analytics/Analytics'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://www.deltav.in'),
   title: 'Delta V | Premium ECE/EEE Engineering Education for Indian Students',
   description: 'Master VLSI, ASIC, Embedded Systems, FPGA, RTOS, and Electric Vehicle powertrains. Build systems from scratch. An Orbital Research Lab initiative.',
 }

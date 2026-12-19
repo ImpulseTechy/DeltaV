@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { Download, Ban, Plus, X } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
 import { useToast } from '@/components/ui/Toast'
+import { useAdminData } from '@/lib/data/useAdminData'
 
 type Certificate = {
   id: string
@@ -14,14 +15,9 @@ type Certificate = {
   revoked: boolean
 }
 
-const MOCK_CERTIFICATES: Certificate[] = [
-  { id: '1', student_name: 'Aarav Sharma', course_name: 'ESP32 IoT Fundamentals', issue_date: '2026-06-08', cert_id: 'DV-2026-1042', revoked: false },
-  { id: '2', student_name: 'Priya Patel', course_name: 'PLC Automation', issue_date: '2026-05-15', cert_id: 'DV-2026-0921', revoked: false },
-  { id: '3', student_name: 'Rohan Gupta', course_name: 'Embedded Linux', issue_date: '2026-04-10', cert_id: 'DV-2026-0314', revoked: true },
-]
-
 export default function CertificatesManagerPage() {
-  const [certificates, setCertificates] = useState<Certificate[]>(MOCK_CERTIFICATES)
+  const { data: certificates, setData: setCertificates, loading, error: loadError, reload } = useAdminData<Certificate>('certificates')
+  const { data: eligibleEnrollments, reload: reloadEligible } = useAdminData<{ id: string; label: string }>('eligible-enrollments')
   const [showIssueModal, setShowIssueModal] = useState(false)
   const [revokeId, setRevokeId] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -40,20 +36,11 @@ export default function CertificatesManagerPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ enrollmentId: selectedEnrollment })
       })
-      if (!res.ok) throw new Error('Failed to issue certificate')
-      
       const data = await res.json()
-      
-      // Update UI with mocked cert for demonstration
-      setCertificates([{
-        id: data.certificate.id,
-        student_name: 'Selected Student', // In reality, fetch from API
-        course_name: 'Selected Course',
-        issue_date: data.certificate.issue_date,
-        cert_id: data.certificate.cert_id,
-        revoked: false
-      }, ...certificates])
-      
+      if (!res.ok) throw new Error(data.error || 'Failed to issue certificate')
+
+      reload()
+      reloadEligible()
       toast(`Certificate ${data.certificate.cert_id} issued successfully`, 'success')
       setShowIssueModal(false)
       setSelectedEnrollment('')
@@ -67,16 +54,15 @@ export default function CertificatesManagerPage() {
   const handleRevoke = async (id: string) => {
     setIsLoading(true)
     try {
-      // In a real app, call PATCH /api/admin/certificates/[id]/revoke
-      // Mocking successful response:
-      setTimeout(() => {
-        setCertificates(prev => prev.map(c => c.id === id ? { ...c, revoked: true } : c))
-        toast('Certificate revoked successfully', 'success')
-        setRevokeId(null)
-        setIsLoading(false)
-      }, 500)
+      const res = await fetch(`/api/admin/certificates/${id}/revoke`, { method: 'PATCH' })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'Failed to revoke certificate')
+      setCertificates(prev => prev.map(c => c.id === id ? { ...c, revoked: true } : c))
+      toast('Certificate revoked successfully', 'success')
+      setRevokeId(null)
     } catch (err: any) {
-      toast('Error revoking certificate', 'error')
+      toast(err.message || 'Error revoking certificate', 'error')
+    } finally {
       setIsLoading(false)
     }
   }
@@ -110,6 +96,16 @@ export default function CertificatesManagerPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#3F3F46]">
+              {(loading || loadError) && (
+                <tr>
+                  <td colSpan={6} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-[#A1A1AA]'}`}>
+                    {loadError ? `Could not load certificates: ${loadError}` : 'Loading…'}
+                  </td>
+                </tr>
+              )}
+              {!loading && !loadError && certificates.length === 0 && (
+                <tr><td colSpan={6} className="px-6 py-8 text-center text-[#A1A1AA]">No certificates issued yet.</td></tr>
+              )}
               {certificates.map((row) => (
                 <tr key={row.id} className="hover:bg-[#121212]/50 transition-colors">
                   <td className="px-6 py-4 font-medium text-white">{row.student_name}</td>
@@ -122,13 +118,17 @@ export default function CertificatesManagerPage() {
                     </Badge>
                   </td>
                   <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
-                    <button 
-                      className="p-2 text-[#A1A1AA] hover:text-white bg-[#27272A] hover:bg-[#3F3F46] rounded transition-colors disabled:opacity-50"
-                      title="Download PDF"
-                      disabled={row.revoked}
-                    >
-                      <Download className="w-4 h-4" />
-                    </button>
+                    {!row.revoked && (
+                      <a
+                        href={`/api/certificates/${encodeURIComponent(row.cert_id)}/pdf`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block p-2 text-[#A1A1AA] hover:text-white bg-[#27272A] hover:bg-[#3F3F46] rounded transition-colors"
+                        title="Download PDF"
+                      >
+                        <Download className="w-4 h-4" />
+                      </a>
+                    )}
                     {!row.revoked && (
                       <button 
                         onClick={() => setRevokeId(row.id)}
@@ -166,8 +166,9 @@ export default function CertificatesManagerPage() {
                   className="w-full bg-[#121212] border border-[#3F3F46] rounded-lg p-3 text-white focus:outline-none focus:border-brand-primary font-body text-sm"
                 >
                   <option value="">-- Choose an enrollment --</option>
-                  <option value="e1">Aarav Sharma - ESP32 IoT (Completed)</option>
-                  <option value="e2">Sneha Reddy - Embedded Linux (Completed)</option>
+                  {eligibleEnrollments.map((e) => (
+                    <option key={e.id} value={e.id}>{e.label}</option>
+                  ))}
                 </select>
               </div>
               <div className="flex justify-end gap-3">
