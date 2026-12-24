@@ -1,9 +1,23 @@
 -- supabase_schema.sql
 -- Delta V Platform Database Schema Configuration
--- Paste this script into the Supabase SQL Editor to set up all tables, relations, triggers, and Row Level Security.
+--
+-- !! NEW, EMPTY PROJECTS ONLY. This script DROPS EVERY TABLE below and all data in them. !!
+--
+-- It is NOT secure on its own: the policies here let users make themselves admin and read
+-- other people's details. Right after it, run every file in supabase/migrations in name order.
 
 -- Enable UUID extension if not already enabled
 create extension if not exists "uuid-ossp";
+
+-- Safety stop: refuse to run on a project that already has users.
+do $$
+begin
+  if to_regclass('public.profiles') is not null then
+    if exists (select 1 from public.profiles) then
+      raise exception 'Stopped: this database already has users. This script would delete all data.';
+    end if;
+  end if;
+end $$;
 
 -- Drop existing tables (use cascade to clean up dependencies safely during testing/setup)
 drop table if exists public.rate_limits cascade;
@@ -318,11 +332,11 @@ create policy "Allow public read access for rate limit checks"
 -- 9. SEED DATA FOR TESTING (Optional)
 ---------------------------------------------------------
 -- Seed default courses
-insert into public.courses (id, title, description, badge, price, original_price)
+insert into public.courses (id, title, description, badge, price)
 values 
-('esp32-iot-fundamentals', 'IoT with ESP32 — From Zero to Deployed Product', 'Build 3 real IoT projects. Understand every line of code. Deploy to cloud.', 'ECE / IoT', 1999, 4999),
-('embedded-systems-rtos', 'Embedded Systems & RTOS', 'Master FreeRTOS and microcontrollers at scale.', 'ECE / Embedded', 2499, 5999),
-('plc-industrial-automation', 'PLC & Industrial Automation', 'Siemens TIA Portal, ladder logic, motor control.', 'EEE / PLC', 1999, 4999)
+('esp32-iot-fundamentals', 'IoT with ESP32 — From Zero to Deployed Product', 'Build 3 real IoT projects. Understand every line of code. Deploy to cloud.', 'ECE / IoT', 1999),
+('embedded-systems-rtos', 'Embedded Systems & RTOS', 'Master FreeRTOS and microcontrollers at scale.', 'ECE / Embedded', 2499),
+('plc-industrial-automation', 'PLC & Industrial Automation', 'Siemens TIA Portal, ladder logic, motor control.', 'EEE / PLC', 1999)
 on conflict (id) do nothing;
 
 -- Seed default cohorts

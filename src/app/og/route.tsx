@@ -1,7 +1,5 @@
 import { ImageResponse } from 'next/og'
 
-export const runtime = 'edge'
-
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
@@ -12,7 +10,8 @@ export async function GET(request: Request) {
       ? searchParams.get('title')?.slice(0, 100)
       : 'Learn. Build. Launch.'
       
-    const type = searchParams.get('type') || 'default'
+    const requested = searchParams.get('type') ?? ''
+    const type = ['course', 'workshop', 'roadmap'].includes(requested) ? requested : 'default'
 
     return new ImageResponse(
       (
@@ -120,7 +119,7 @@ export async function GET(request: Request) {
                   marginBottom: '16px',
                 }}
               >
-                {type === 'course' ? 'COURSE' : type === 'workshop' ? 'WORKSHOP' : type}
+                {type}
               </div>
             )}
             

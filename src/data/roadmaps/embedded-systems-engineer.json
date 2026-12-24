@@ -1,99 +1,169 @@
 {
   "id": "embedded-systems-engineer",
   "title": "Embedded Systems Engineer",
-  "description": "Learn how to build firmware and software for microcontrollers and embedded devices.",
+  "description": "Write firmware that works in real products: C, microcontroller peripherals, UART, SPI, I2C, CAN, FreeRTOS, bootloaders and embedded Linux.",
   "skills": [
     "c-programming",
+    "digital-electronics",
+    "version-control",
     "embedded-c",
     "data-structures",
     "microcontrollers",
-    "avr",
-    "stm32",
-    "esp32",
+    "gpio",
     "arm-cortex",
+    "avr",
+    "esp32",
+    "stm32",
     "timers",
     "interrupts",
-    "device-drivers",
     "uart",
     "spi",
     "i2c",
-    "can",
-    "freertos",
-    "bootloader",
     "debugging",
+    "adc-pwm",
+    "can",
+    "dma",
+    "device-drivers",
+    "freertos",
+    "low-power-design",
+    "bootloader",
     "embedded-linux-basics"
   ],
   "connections": [
     {
       "source": "c-programming",
+      "target": "version-control"
+    },
+    {
+      "source": "c-programming",
       "target": "embedded-c"
     },
     {
-      "source": "embedded-c",
+      "source": "c-programming",
       "target": "data-structures"
     },
     {
-      "source": "data-structures",
+      "source": "embedded-c",
       "target": "microcontrollers"
+    },
+    {
+      "source": "digital-electronics",
+      "target": "microcontrollers"
+    },
+    {
+      "source": "microcontrollers",
+      "target": "gpio"
+    },
+    {
+      "source": "microcontrollers",
+      "target": "arm-cortex"
     },
     {
       "source": "microcontrollers",
       "target": "avr"
     },
     {
-      "source": "avr",
-      "target": "stm32"
-    },
-    {
-      "source": "stm32",
+      "source": "microcontrollers",
       "target": "esp32"
     },
     {
-      "source": "esp32",
-      "target": "arm-cortex"
+      "source": "arm-cortex",
+      "target": "stm32"
     },
     {
-      "source": "arm-cortex",
+      "source": "gpio",
       "target": "timers"
     },
     {
-      "source": "timers",
+      "source": "gpio",
       "target": "interrupts"
+    },
+    {
+      "source": "gpio",
+      "target": "uart"
+    },
+    {
+      "source": "gpio",
+      "target": "spi"
+    },
+    {
+      "source": "gpio",
+      "target": "i2c"
+    },
+    {
+      "source": "gpio",
+      "target": "debugging"
+    },
+    {
+      "source": "timers",
+      "target": "adc-pwm"
+    },
+    {
+      "source": "uart",
+      "target": "can"
+    },
+    {
+      "source": "interrupts",
+      "target": "dma"
+    },
+    {
+      "source": "adc-pwm",
+      "target": "dma"
     },
     {
       "source": "interrupts",
       "target": "device-drivers"
     },
     {
-      "source": "device-drivers",
-      "target": "uart"
-    },
-    {
       "source": "uart",
-      "target": "spi"
+      "target": "device-drivers"
     },
     {
       "source": "spi",
-      "target": "i2c"
+      "target": "device-drivers"
     },
     {
       "source": "i2c",
-      "target": "can"
+      "target": "device-drivers"
     },
     {
-      "source": "can",
+      "source": "interrupts",
       "target": "freertos"
     },
     {
-      "source": "freertos",
+      "source": "timers",
+      "target": "freertos"
+    },
+    {
+      "source": "data-structures",
+      "target": "freertos"
+    },
+    {
+      "source": "interrupts",
+      "target": "low-power-design"
+    },
+    {
+      "source": "timers",
+      "target": "low-power-design"
+    },
+    {
+      "source": "arm-cortex",
       "target": "bootloader"
     },
     {
-      "source": "bootloader",
-      "target": "debugging"
+      "source": "debugging",
+      "target": "bootloader"
     },
     {
-      "source": "debugging",
+      "source": "uart",
+      "target": "bootloader"
+    },
+    {
+      "source": "device-drivers",
+      "target": "embedded-linux-basics"
+    },
+    {
+      "source": "version-control",
       "target": "embedded-linux-basics"
     }
   ]

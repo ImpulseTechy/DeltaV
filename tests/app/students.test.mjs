@@ -1,0 +1,113 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { before, test } from 'node:test'
+import { USERS } from '../support/database.mjs'
+import { control, request, resetServices, sql, visibleText } from '../support/app.mjs'
+
+const { admin, asha, bina, chitra } = USERS
+const get = (path, user) => request('GET', path, { user })
+const rename = (user, name) => sql(`update profiles set full_name = '${name}', name = '${name}' where id = '${user}'`)
+
+before(async () => {
+  await resetServices()
+  await sql(`update profiles set onboarded = true where id in ('${admin}', '${asha}')`)
+})
+
+test('only admins can open the admin panel', async () => {
+  assert.match((await get('/admin')).location, /\/auth/)
+  assert.match((await get('/admin', bina)).location, /\/dashboard$/)
+  const page = await get('/admin', admin)
+  assert.equal(page.status, 200)
+  for (const path of ['/admin/courses', '/admin/cohorts', '/admin/users', '/admin/waitlist', '/admin/payments', '/admin/certificates', '/admin/workshop-bookings']) {
+    assert.equal((await get(path, admin)).status, 200, path)
+  }
+  for (const resource of ['users', 'waitlist', 'certificates']) {
+    assert.equal((await get(`/api/admin/data?resource=${resource}`, asha)).status, 403, resource)
+    assert.equal((await get(`/api/admin/data?resource=${resource}`, admin)).status, 200, resource)
+  }
+})
+
+test('new students finish onboarding first', async () => {
+  assert.match((await get('/dashboard', bina)).location, /\/onboarding/)
+  await sql(`update profiles set onboarded = true where id = '${bina}'`)
+  assert.equal((await get('/dashboard', bina)).status, 200)
+  assert.equal((await get('/dashboard/profile', bina)).status, 200)
+  // Someone with no course sees roadmap progress and where to start, not course counters.
+  const dashboard = visibleText((await get('/dashboard', bina)).html)
+  assert.match(dashboard, /Roadmaps Started/)
+  assert.doesNotMatch(dashboard, /Courses Enrolled/)
+  assert.match((await get('/dashboard/courses', bina)).html, /Start a Roadmap/)
+})
+
+test('certificates keep the name they were issued with', async () => {
+  const [{ id: enrollmentId }] = await sql(`insert into enrollments (user_id, cohort_id) values ('${bina}', 'plc-august-2026') returning id`)
+  const issue = (user) => request('POST', '/api/admin/certificates/issue', { user, body: { enrollmentId } })
+  assert.equal((await issue(bina)).status, 403)
+  const issued = await issue(admin)
+  assert.equal(issued.status, 200)
+  const id = issued.json.certificate.cert_id
+
+  await rename(bina, 'Someone Else')
+  const page = await get(`/verify/${id}`)
+  assert.match(page.html, /Student Bina/)
+  assert.doesNotMatch(page.html, /Someone Else/)
+  assert.match(page.html, /<meta name="robots" content="noindex"/, 'student names stay out of search engines')
+
+  assert.match((await get('/verify/DV-2026-OLDONE')).html, /Student Asha/)
+  assert.match((await get('/verify?id=dv-2026-oldone')).location, /\/verify\/DV-2026-OLDONE$/)
+})
+
+test('certificates print long and accented names, and explain names they cannot print', async () => {
+  const [{ id: enrollmentId }] = await sql(`insert into enrollments (user_id, cohort_id) values ('${chitra}', 'plc-august-2026') returning id`)
+  const issueTo = async (name) => {
+    await sql(`delete from certificates where user_id = '${chitra}'`)
+    await rename(chitra, name)
+    return request('POST', '/api/admin/certificates/issue', { user: admin, body: { enrollmentId } })
+  }
+  for (const name of ['Venkata Naga Satya Sai Lakshmi Narasimha Subrahmanyam Chandrasekhar Rao Yadav', 'Ārjun Śarmā']) {
+    const pdf = await get(`/api/certificates/${(await issueTo(name)).json.certificate.cert_id}/pdf`)
+    assert.equal(pdf.status, 200)
+    assert.equal(pdf.bytes.subarray(0, 4).toString(), '%PDF')
+  }
+  const hindi = await issueTo('योगेश')
+  assert.equal(hindi.status, 409)
+  assert.match(hindi.json.error, /English letters/)
+
+  await sql(`update certificates set student_name = 'योगेश' where cert_id = 'DV-2026-OLDONE'`)
+  assert.equal((await get('/api/certificates/DV-2026-OLDONE/pdf')).status, 422)
+})
+
+test('class times are shown in Indian time', async () => {
+  await sql(`insert into course_sessions (cohort_id, title, start_time)
+    values ('plc-august-2026', 'Live PLC', (current_date + 3) + time '14:30' at time zone 'UTC')`)
+  for (const path of ['/dashboard', '/dashboard/courses/plc-industrial-automation']) {
+    assert.match(visibleText((await get(path, bina)).html), /8:00 pm IST/i, path)
+  }
+})
+
+test('roadmap progress is saved, imported and shown', async () => {
+  const save = (body) => request('POST', '/api/roadmaps/progress', { user: asha, body: { roadmapSlug: 'iot-engineer', status: 'done', ...body } })
+  assert.equal((await save({ nodeId: 'nope' })).status, 400)
+  assert.equal((await save({ nodeId: 'x', roadmapSlug: '__proto__' })).status, 400)
+
+  const [first, second, third] = JSON.parse(readFileSync('src/data/roadmaps/iot-engineer.json', 'utf8')).skills
+  assert.equal((await save({ nodeId: first })).status, 200)
+  const imported = await request('POST', '/api/roadmaps/progress/bulk-import', {
+    user: asha, body: { roadmapSlug: 'iot-engineer', progress: { [first]: 'in_progress', [second]: 'done', [third]: 'in_progress', junk: 'done' } },
+  })
+  assert.equal(imported.status, 200)
+  const saved = await sql(`select node_id, status from roadmap_progress where user_id = '${asha}'`)
+  assert.deepEqual(Object.fromEntries(saved.map((r) => [r.node_id, r.status])), { [first]: 'done', [second]: 'done', [third]: 'in_progress' })
+  assert.match(visibleText((await get('/dashboard', asha)).html), /IoT Engineer 2 \/ \d+ topics completed/)
+})
+
+test('the waitlist keeps one row per person and reports failures', async () => {
+  const join = (email, courseId = 'vfd-motor-drives') => request('POST', '/api/waitlist', { body: { email, courseId } })
+  assert.equal((await join(' Person@Example.test ')).status, 200)
+  assert.equal((await join('person@example.test')).status, 200)
+  assert.deepEqual(await sql('select email from course_waitlist'), [{ email: 'person@example.test' }])
+  assert.equal((await join('nope')).status, 400)
+  await control({ failing: ['POST course_waitlist'] })
+  assert.equal((await join('other@example.test')).status, 500)
+  await control({ failing: [] })
+})

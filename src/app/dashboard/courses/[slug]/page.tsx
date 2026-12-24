@@ -23,15 +23,15 @@ export default async function ClassroomPage({ params }: Props) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   const myEnrollments = user ? await getMyEnrollments(supabase, user.id) : []
-  const enrollments = myEnrollments.filter((e) => e.cohorts?.course_id === slug && e.status !== 'suspended')
+  const enrollments = myEnrollments.filter((e) => e.cohorts?.course_id === slug)
 
   if (enrollments.length === 0) {
     // User is not enrolled in this course
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-        <h1 className="font-display font-semibold text-white text-3xl mb-4">Access Denied</h1>
+        <h1 className="font-display font-semibold text-white text-3xl mb-4">You are not in this course</h1>
         <p className="font-body text-[#A1A1AA] max-w-md mx-auto mb-8">
-          You are not currently enrolled in this course. If you believe this is an error, please contact support.
+          This account has not joined this course. If you think that is a mistake, <Link href="/contact" className="text-orange underline">contact us</Link>.
         </p>
         <Link
           href="/dashboard/courses"

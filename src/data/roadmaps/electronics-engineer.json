@@ -1,46 +1,87 @@
 {
   "id": "electronics-engineer",
   "title": "Electronics Engineer",
-  "description": "The foundation roadmap for every hardware engineer. Covers electronics fundamentals, circuit design, and practical engineering concepts.",
+  "description": "The foundation for every hardware engineer: circuits, semiconductor devices, op-amps, digital logic, measurement and your first PCB.",
   "skills": [
     "engineering-mathematics",
     "basic-electrical-engineering",
+    "circuit-analysis",
+    "electronic-components",
+    "test-measurement",
     "basic-electronics",
+    "circuit-simulation",
+    "signals-and-systems",
     "analog-electronics",
     "digital-electronics",
-    "electronic-components",
-    "circuit-analysis",
-    "test-measurement",
+    "op-amps",
+    "power-supplies",
+    "microcontrollers",
     "pcb-basics"
   ],
   "connections": [
     {
       "source": "engineering-mathematics",
-      "target": "basic-electrical-engineering"
+      "target": "circuit-analysis"
     },
     {
       "source": "basic-electrical-engineering",
+      "target": "circuit-analysis"
+    },
+    {
+      "source": "basic-electrical-engineering",
+      "target": "electronic-components"
+    },
+    {
+      "source": "basic-electrical-engineering",
+      "target": "test-measurement"
+    },
+    {
+      "source": "circuit-analysis",
       "target": "basic-electronics"
+    },
+    {
+      "source": "electronic-components",
+      "target": "basic-electronics"
+    },
+    {
+      "source": "circuit-analysis",
+      "target": "circuit-simulation"
+    },
+    {
+      "source": "circuit-analysis",
+      "target": "signals-and-systems"
     },
     {
       "source": "basic-electronics",
       "target": "analog-electronics"
     },
     {
-      "source": "analog-electronics",
+      "source": "circuit-simulation",
+      "target": "analog-electronics"
+    },
+    {
+      "source": "basic-electronics",
       "target": "digital-electronics"
     },
     {
+      "source": "analog-electronics",
+      "target": "op-amps"
+    },
+    {
+      "source": "analog-electronics",
+      "target": "power-supplies"
+    },
+    {
       "source": "digital-electronics",
-      "target": "electronic-components"
+      "target": "microcontrollers"
     },
     {
-      "source": "electronic-components",
-      "target": "circuit-analysis"
+      "source": "power-supplies",
+      "target": "pcb-basics"
     },
     {
-      "source": "circuit-analysis",
-      "target": "test-measurement"
+      "source": "digital-electronics",
+      "target": "pcb-basics"
     },
     {
       "source": "test-measurement",

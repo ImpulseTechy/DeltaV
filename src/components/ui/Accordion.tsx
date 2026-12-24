@@ -33,8 +33,9 @@ function AccordionItem({ title, content, isOpen, onClick }: AccordionItemProps) 
     <div className="border-b border-border last:border-b-0">
       <button
         type="button"
-        className="w-full flex items-center justify-between py-4 px-2 text-left hover:bg-bg-secondary transition-colors focus:outline-none"
+        className="w-full flex items-center justify-between py-4 px-2 text-left hover:bg-bg-secondary transition-colors focus-visible:-outline-offset-2"
         onClick={onClick}
+        aria-expanded={isOpen}
       >
         <span className="font-body font-medium text-white text-base">{title}</span>
         <ChevronDown 
@@ -49,7 +50,7 @@ function AccordionItem({ title, content, isOpen, onClick }: AccordionItemProps) 
       <div 
         className={clsx(
           "overflow-hidden transition-all duration-300 ease-in-out px-2",
-          isOpen ? "max-h-96 opacity-100 pb-4" : "max-h-0 opacity-0"
+          isOpen ? "max-h-96 opacity-100 pb-4" : "max-h-0 opacity-0 invisible"
         )}
       >
         <div className="text-text-secondary font-body text-sm leading-relaxed">

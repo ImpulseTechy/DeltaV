@@ -1,5 +1,7 @@
+import { CONTACT_EMAIL } from '@/lib/site'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import Razorpay from 'razorpay'
 
 export async function POST(request: Request) {
@@ -21,11 +23,17 @@ export async function POST(request: Request) {
     // 1. Check if already enrolled
     const { data: existingEnrollment } = await supabase
       .from('enrollments')
-      .select('id')
+      .select('id, status')
       .eq('user_id', user.id)
       .eq('cohort_id', cohortId)
       .maybeSingle()
 
+    if (existingEnrollment?.status === 'suspended') {
+      return NextResponse.json(
+        { error: `Your enrollment in this batch was cancelled. Please email ${CONTACT_EMAIL} to join again.` },
+        { status: 409 }
+      )
+    }
     if (existingEnrollment) {
       return NextResponse.json({ error: 'You are already enrolled in this cohort.' }, { status: 400 })
     }
@@ -82,6 +90,34 @@ export async function POST(request: Request) {
       key_secret: keySecret
     })
 
+    // Reuse the student's unpaid order for this batch. Razorpay accepts only one payment per
+    // order, so a second tab or a retry cannot charge them twice.
+    const admin = createAdminClient()
+    const { data: previous } = await admin
+      .from('payments')
+      .select('razorpay_order_id')
+      .eq('user_id', user.id)
+      .eq('cohort_id', cohortId)
+      .eq('amount', total)
+      .eq('status', 'created')
+      .order('created_at', { ascending: false })
+      .limit(1)
+    if (previous?.length) {
+      try {
+        const order = await razorpay.orders.fetch(previous[0].razorpay_order_id)
+        if (order.status === 'paid') {
+          return NextResponse.json(
+            { error: 'We already received your payment and are confirming it. Please check your dashboard in a few minutes.' },
+            { status: 409 }
+          )
+        }
+        return NextResponse.json({ orderId: order.id, amount: order.amount, currency: order.currency, keyId })
+      } catch (error) {
+        // For example an order made with old API keys: start a new one.
+        console.error('Could not reuse order, creating a new one:', error)
+      }
+    }
+
     const rzpOrder = await razorpay.orders.create({
       amount: total * 100, // Amount in paise
       currency: 'INR',
@@ -93,7 +129,7 @@ export async function POST(request: Request) {
     }
 
     // 4. Save pending order to Supabase
-    const { error: paymentError } = await supabase
+    const { error: paymentError } = await admin
       .from('payments')
       .insert({
         user_id: user.id,

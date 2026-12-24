@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation'
 import { Trash2, Video, Ban, Plus } from 'lucide-react'
 import { useToast } from '@/components/ui/Toast'
 import { errorMessage } from '@/lib/errors'
+import { formatDateTime } from '@/lib/dates'
 
 type Session = {
   id: string
@@ -26,13 +27,13 @@ type Detail = {
 }
 
 const inputCls =
-  'w-full bg-[#121212] border border-[#3F3F46] rounded p-2.5 text-white text-sm focus:border-brand-primary outline-none'
+  'w-full bg-[#121212] border border-[#3F3F46] rounded p-2.5 text-white text-sm focus:border-orange outline-none'
 const cardCls = 'bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-6'
 const btnCls =
-  'bg-brand-primary text-white px-4 py-2 rounded-lg font-body text-sm font-bold inline-flex items-center gap-2 hover:bg-[#E66000] transition-colors disabled:opacity-50'
+  'bg-orange text-white px-4 py-2 rounded-lg font-body text-sm font-bold inline-flex items-center gap-2 hover:bg-[#E66000] transition-colors disabled:opacity-50'
 
 const fmtDateTime = (iso: string) =>
-  new Date(iso).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
+  formatDateTime(iso)
 
 export default function CohortClassroomAdminPage() {
   const { id } = useParams<{ id: string }>()
@@ -102,7 +103,7 @@ export default function CohortClassroomAdminPage() {
     const ok = await call('POST', '', {
       kind: 'session',
       title: session.title,
-      start_time: new Date(session.start).toISOString(),
+      start_time: new Date(`${session.start}:00+05:30`).toISOString(),
       duration_minutes: session.duration_minutes,
       join_link: session.join_link,
     }, 'Session scheduled')
@@ -151,42 +152,42 @@ export default function CohortClassroomAdminPage() {
     <div className="space-y-8 font-body">
       <div>
         <Link href="/admin/courses" className="text-[#A1A1AA] hover:text-white text-sm">← Course Manager</Link>
-        <h1 className="font-heading font-semibold text-3xl text-white mt-2">{cohort.courses?.title ?? cohort.course_id}</h1>
+        <h1 className="font-display font-semibold text-3xl text-white mt-2">{cohort.courses?.title ?? cohort.course_id}</h1>
         <p className="text-[#A1A1AA] mt-1 font-mono text-xs">{cohort.id}</p>
         <p className="text-[#A1A1AA] mt-2 text-sm">Only students enrolled in this cohort can see what you add here.</p>
       </div>
 
       {/* Sessions */}
       <section className={cardCls}>
-        <h2 className="font-heading text-xl text-white mb-4">Live sessions</h2>
-        <form onSubmit={addSession} className="grid grid-cols-1 md:grid-cols-[2fr_1.4fr_0.7fr_2fr_auto] gap-3 mb-6 items-end">
-          <div>
-            <label className="block text-[#A1A1AA] text-xs mb-1">Topic</label>
+        <h2 className="font-display text-xl text-white mb-4">Live sessions</h2>
+        <form onSubmit={addSession} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[2fr_1.4fr_0.7fr_2fr_auto] gap-3 mb-6 items-end">
+          <label className="block">
+            <span className="block text-[#A1A1AA] text-xs mb-1">Topic</span>
             <input required value={session.title} onChange={(e) => setSession({ ...session, title: e.target.value })} className={inputCls} />
-          </div>
-          <div>
-            <label className="block text-[#A1A1AA] text-xs mb-1">Starts (your time)</label>
+          </label>
+          <label className="block">
+            <span className="block text-[#A1A1AA] text-xs mb-1">Starts (Indian time)</span>
             <input required type="datetime-local" value={session.start} onChange={(e) => setSession({ ...session, start: e.target.value })} className={inputCls} />
-          </div>
-          <div>
-            <label className="block text-[#A1A1AA] text-xs mb-1">Minutes</label>
+          </label>
+          <label className="block">
+            <span className="block text-[#A1A1AA] text-xs mb-1">Minutes</span>
             <input required type="number" min="5" value={session.duration_minutes} onChange={(e) => setSession({ ...session, duration_minutes: e.target.value })} className={inputCls} />
-          </div>
-          <div>
-            <label className="block text-[#A1A1AA] text-xs mb-1">Zoom / Meet link</label>
+          </label>
+          <label className="block">
+            <span className="block text-[#A1A1AA] text-xs mb-1">Zoom / Meet link</span>
             <input type="url" value={session.join_link} onChange={(e) => setSession({ ...session, join_link: e.target.value })} placeholder="https://…" className={inputCls} />
-          </div>
+          </label>
           <button disabled={busy} className={btnCls}><Plus className="w-4 h-4" /> Add</button>
         </form>
 
         {sessions.length === 0 ? (
-          <p className="text-[#71717A] text-sm">No sessions scheduled.</p>
+          <p className="text-text-muted text-sm">No sessions scheduled.</p>
         ) : (
           <ul className="divide-y divide-[#27272A]">
             {sessions.map((s) => (
               <li key={s.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <p className={s.cancelled ? 'text-[#71717A] line-through' : 'text-white'}>{s.title}</p>
+                  <p className={s.cancelled ? 'text-text-muted line-through' : 'text-white'}>{s.title}</p>
                   <p className="text-xs text-[#A1A1AA]">
                     {fmtDateTime(s.start_time)} · {s.duration_minutes} min
                     {s.join_link ? ' · link set' : ' · no link'}
@@ -213,34 +214,34 @@ export default function CohortClassroomAdminPage() {
 
       {/* Materials */}
       <section className={cardCls}>
-        <h2 className="font-heading text-xl text-white mb-4">Materials</h2>
-        <form onSubmit={addMaterial} className="grid grid-cols-1 md:grid-cols-[2fr_1fr_2fr_0.6fr_auto] gap-3 mb-6 items-end">
-          <div>
-            <label className="block text-[#A1A1AA] text-xs mb-1">Title</label>
+        <h2 className="font-display text-xl text-white mb-4">Materials</h2>
+        <form onSubmit={addMaterial} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[2fr_1fr_2fr_0.6fr_auto] gap-3 mb-6 items-end">
+          <label className="block">
+            <span className="block text-[#A1A1AA] text-xs mb-1">Title</span>
             <input required value={material.title} onChange={(e) => setMaterial({ ...material, title: e.target.value })} className={inputCls} />
-          </div>
-          <div>
-            <label className="block text-[#A1A1AA] text-xs mb-1">Type</label>
+          </label>
+          <label className="block">
+            <span className="block text-[#A1A1AA] text-xs mb-1">Type</span>
             <select value={material.type} onChange={(e) => setMaterial({ ...material, type: e.target.value })} className={inputCls}>
               <option value="pdf">PDF</option>
               <option value="repo">Code repo</option>
               <option value="video">Video</option>
               <option value="link">Link</option>
             </select>
-          </div>
-          <div>
-            <label className="block text-[#A1A1AA] text-xs mb-1">URL</label>
+          </label>
+          <label className="block">
+            <span className="block text-[#A1A1AA] text-xs mb-1">URL</span>
             <input required type="url" value={material.url} onChange={(e) => setMaterial({ ...material, url: e.target.value })} placeholder="https://…" className={inputCls} />
-          </div>
-          <div>
-            <label className="block text-[#A1A1AA] text-xs mb-1">Week</label>
+          </label>
+          <label className="block">
+            <span className="block text-[#A1A1AA] text-xs mb-1">Week</span>
             <input required type="number" min="1" value={material.week_number} onChange={(e) => setMaterial({ ...material, week_number: e.target.value })} className={inputCls} />
-          </div>
+          </label>
           <button disabled={busy} className={btnCls}><Plus className="w-4 h-4" /> Add</button>
         </form>
 
         {materials.length === 0 ? (
-          <p className="text-[#71717A] text-sm">No materials yet.</p>
+          <p className="text-text-muted text-sm">No materials yet.</p>
         ) : (
           <ul className="divide-y divide-[#27272A]">
             {materials.map((m) => (
@@ -260,15 +261,15 @@ export default function CohortClassroomAdminPage() {
 
       {/* Announcements */}
       <section className={cardCls}>
-        <h2 className="font-heading text-xl text-white mb-4">Announcements</h2>
+        <h2 className="font-display text-xl text-white mb-4">Announcements</h2>
         <form onSubmit={addAnnouncement} className="space-y-3 mb-6">
-          <input required value={announcement.title} onChange={(e) => setAnnouncement({ ...announcement, title: e.target.value })} placeholder="Title" className={inputCls} />
-          <textarea required rows={3} value={announcement.content} onChange={(e) => setAnnouncement({ ...announcement, content: e.target.value })} placeholder="Message to the cohort" className={inputCls} />
+          <input required value={announcement.title} onChange={(e) => setAnnouncement({ ...announcement, title: e.target.value })} aria-label="Announcement title" placeholder="Title" className={inputCls} />
+          <textarea required rows={3} value={announcement.content} onChange={(e) => setAnnouncement({ ...announcement, content: e.target.value })} aria-label="Announcement message" placeholder="Message to the cohort" className={inputCls} />
           <button disabled={busy} className={btnCls}><Plus className="w-4 h-4" /> Post</button>
         </form>
 
         {announcements.length === 0 ? (
-          <p className="text-[#71717A] text-sm">No announcements yet.</p>
+          <p className="text-text-muted text-sm">No announcements yet.</p>
         ) : (
           <ul className="divide-y divide-[#27272A]">
             {announcements.map((a) => (
@@ -276,7 +277,7 @@ export default function CohortClassroomAdminPage() {
                 <div>
                   <p className="text-white">{a.title}</p>
                   <p className="text-sm text-[#D4D4D8] whitespace-pre-line">{a.content}</p>
-                  <p className="text-xs text-[#71717A] mt-1">{new Date(a.created_at).toLocaleString('en-IN')}</p>
+                  <p className="text-xs text-text-muted mt-1">{formatDateTime(a.created_at)}</p>
                 </div>
                 <button onClick={() => remove('announcement', a.id, 'announcement')} disabled={busy} title="Delete" className="p-2 rounded bg-red-500/10 text-red-500 hover:text-white">
                   <Trash2 className="w-4 h-4" />

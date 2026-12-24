@@ -1,6 +1,6 @@
 import React from 'react'
 import { Handle, Position, NodeProps, Node } from '@xyflow/react'
-import { Check, Lock, Star, Clock, Zap, Code, Cpu, Wifi, MessageSquare, Cloud, BookOpen, AlertCircle } from 'lucide-react'
+import { Check, Lock, Star, Clock, Zap, Code, Cpu, Wifi, MessageSquare, Cloud, BookOpen, Microchip, Activity, Gauge, Bot, Settings, Shield, Wrench } from 'lucide-react'
 import { Skill } from '@/types/skills'
 
 export type SkillProgressState = 'locked' | 'available' | 'in_progress' | 'completed' | 'mastered'
@@ -17,18 +17,24 @@ const iconMap: Record<string, React.ReactNode> = {
   'zap': <Zap className="w-4 h-4" />,
   'code': <Code className="w-4 h-4" />,
   'cpu': <Cpu className="w-4 h-4" />,
-  'microchip': <Cpu className="w-4 h-4" />, // Fallback to Cpu
+  'microchip': <Microchip className="w-4 h-4" />,
   'wifi': <Wifi className="w-4 h-4" />,
   'message-square': <MessageSquare className="w-4 h-4" />,
   'cloud': <Cloud className="w-4 h-4" />,
   'book': <BookOpen className="w-4 h-4" />,
+  'activity': <Activity className="w-4 h-4" />,
+  'gauge': <Gauge className="w-4 h-4" />,
+  'bot': <Bot className="w-4 h-4" />,
+  'settings': <Settings className="w-4 h-4" />,
+  'shield': <Shield className="w-4 h-4" />,
+  'wrench': <Wrench className="w-4 h-4" />,
 }
 
 export default function SkillNode({ data, selected }: NodeProps<Node<SkillNodeData>>) {
   const { skill, status, isHighlighted, isDimmed, isPathHovered } = data
 
   // Base styling for the sleek pill/compact card
-  let baseClasses = 'relative flex items-center gap-3 rounded-full px-5 py-3 font-body text-[14px] font-medium w-auto min-w-[200px] cursor-pointer transition-all duration-300 border border-solid bg-[#121212] text-white '
+  let baseClasses = 'relative flex items-center gap-3 rounded-[28px] px-4 py-3 font-body text-[14px] font-medium w-[240px] cursor-pointer transition-all duration-300 border border-solid bg-[#121212] text-white '
 
   // Status-based styling
   let statusIcon = null
@@ -36,7 +42,7 @@ export default function SkillNode({ data, selected }: NodeProps<Node<SkillNodeDa
 
   switch (status) {
     case 'locked':
-      baseClasses += 'border-[#3F3F46] opacity-60 grayscale '
+      baseClasses += 'border-[#3F3F46] opacity-75 grayscale '
       statusIcon = <Lock className="w-3.5 h-3.5 text-[#A1A1AA]" />
       statusColor = 'bg-[#27272A]'
       break
@@ -73,7 +79,7 @@ export default function SkillNode({ data, selected }: NodeProps<Node<SkillNodeDa
     baseClasses += 'opacity-20 blur-[1px] '
   }
 
-  const Icon = skill.icon && iconMap[skill.icon] ? iconMap[skill.icon] : <AlertCircle className="w-4 h-4" />
+  const Icon = iconMap[skill.icon] ?? <Cpu className="w-4 h-4" />
 
   return (
     <>
@@ -87,11 +93,11 @@ export default function SkillNode({ data, selected }: NodeProps<Node<SkillNodeDa
           </div>
         )}
 
-        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#1A1A1A] text-[#A1A1AA]">
+        <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#1A1A1A] text-[#A1A1AA]">
           {Icon}
         </div>
 
-        <div className="flex flex-col flex-grow text-left">
+        <div className="flex flex-col flex-grow min-w-0 text-left">
           <span className="font-semibold leading-tight">{skill.title}</span>
           <div className="flex items-center gap-2 text-[10px] text-[#A1A1AA] mt-0.5 font-mono uppercase tracking-wider">
             <span className={
@@ -102,7 +108,7 @@ export default function SkillNode({ data, selected }: NodeProps<Node<SkillNodeDa
             </span>
             <span>•</span>
             <span className="flex items-center gap-1">
-              <Clock className="w-3 h-3" /> {skill.estimatedTime}
+              <Clock className="w-3 h-3" /> {skill.hours} h
             </span>
           </div>
         </div>

@@ -43,11 +43,11 @@ export default function ComingSoonCard({ id, title, description, icon }: ComingS
         {icon}
       </div>
       
-      <h3 className="font-display font-semibold text-xl text-[#52525B] mb-2 leading-tight">
+      <h3 className="font-display font-semibold text-xl text-text-muted mb-2 leading-tight">
         {title}
       </h3>
       
-      <p className="font-body text-sm text-[#52525B] line-clamp-2 mb-6 flex-grow">
+      <p className="font-body text-sm text-text-muted line-clamp-2 mb-6 flex-grow">
         {description}
       </p>
 
@@ -81,7 +81,7 @@ export default function ComingSoonCard({ id, title, description, icon }: ComingS
           type="button" 
           variant="ghost" 
           onClick={() => setShowInput(true)}
-          className="w-full border-[#2A2A2A] text-[#52525B] hover:text-[#A1A1AA] hover:border-[#3F3F46]"
+          className="w-full border-[#2A2A2A] text-text-muted hover:text-[#A1A1AA] hover:border-[#3F3F46]"
         >
           Notify Me
         </Button>

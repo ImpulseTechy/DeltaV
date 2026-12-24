@@ -1,4 +1,24 @@
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib'
+import { PDFDocument, rgb, StandardFonts, type PDFFont } from 'pdf-lib'
+import { formatDate } from '@/lib/dates'
+
+/** The largest size, up to `max`, at which the text fits the width. */
+function fitSize(font: PDFFont, text: string, max: number, maxWidth: number) {
+  return Math.min(max, (max * maxWidth) / font.widthOfTextAtSize(text, max))
+}
+
+/**
+ * The built-in PDF fonts only cover Western European letters. Other accented letters lose
+ * their accent (Ā becomes A); anything else, such as Hindi script, cannot be printed.
+ */
+function printable(font: PDFFont, text: string) {
+  const supported = new Set(font.getCharacterSet())
+  const ok = (s: string) => [...s].every((c) => supported.has(c.codePointAt(0)!))
+  return [...text.normalize('NFC')]
+    .map((c) => (ok(c) ? c : c.normalize('NFD').replace(/\p{M}/gu, '')))
+    .filter(ok)
+    .join('')
+    .trim()
+}
 
 export type CertificatePdfData = {
   certId: string
@@ -7,6 +27,8 @@ export type CertificatePdfData = {
   startDate: string
   endDate: string
 }
+
+export class UnprintableNameError extends Error {}
 
 /** Renders a Delta V certificate of completion as PDF bytes. */
 export async function generateCertificatePdf(data: CertificatePdfData): Promise<Uint8Array> {
@@ -102,12 +124,15 @@ export async function generateCertificatePdf(data: CertificatePdfData): Promise<
     color: rgb(0.63, 0.63, 0.66),
   })
 
-  const studentName = data.studentName
-  const nameWidth = helveticaBold.widthOfTextAtSize(studentName, 52)
+  const studentName = printable(helveticaBold, data.studentName)
+  if (!studentName) throw new UnprintableNameError()
+  const textWidth = width - 200
+  const nameSize = fitSize(helveticaBold, studentName, 52, textWidth)
+  const nameWidth = helveticaBold.widthOfTextAtSize(studentName, nameSize)
   page.drawText(studentName, {
     x: width / 2 - nameWidth / 2,
     y: height - 310,
-    size: 52,
+    size: nameSize,
     font: helveticaBold,
     color: rgb(1, 1, 1),
   })
@@ -122,18 +147,19 @@ export async function generateCertificatePdf(data: CertificatePdfData): Promise<
     color: rgb(0.63, 0.63, 0.66),
   })
 
-  const courseName = data.courseTitle
-  const courseWidth = helveticaBold.widthOfTextAtSize(courseName, 28)
+  const courseName = printable(helveticaBold, data.courseTitle) || 'Delta V Course'
+  const courseSize = fitSize(helveticaBold, courseName, 28, textWidth)
+  const courseWidth = helveticaBold.widthOfTextAtSize(courseName, courseSize)
   page.drawText(courseName, {
     x: width / 2 - courseWidth / 2,
     y: height - 415,
-    size: 28,
+    size: courseSize,
     font: helveticaBold,
     color: rgb(1.0, 0.420, 0.0),
   })
 
-  const startDate = new Date(data.startDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
-  const endDate = new Date(data.endDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+  const startDate = formatDate(data.startDate, { day: 'numeric', month: 'long' })
+  const endDate = formatDate(data.endDate, { day: 'numeric', month: 'long', year: 'numeric' })
   const datesText = `${startDate} – ${endDate}`
   const datesWidth = helvetica.widthOfTextAtSize(datesText, 13)
   page.drawText(datesText, {

@@ -1,5 +1,7 @@
+import { CONTACT_EMAIL } from '@/lib/site'
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { formatDate } from '@/lib/dates'
 import { bookingSchema } from '@/lib/validations/booking'
 import { escapeHtml } from '@/lib/auth/requireAdmin'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -23,6 +25,9 @@ export async function POST(req: NextRequest) {
 
     const data = result.data
 
+    // Success is only reported once the request is stored in at least one place.
+    let saved = false
+
     // --- Save to database (source of truth for the admin panel) ---
     try {
       const { error: dbError } = await createAdminClient().from('workshop_bookings').insert({
@@ -44,6 +49,7 @@ export async function POST(req: NextRequest) {
         status: 'pending',
       })
       if (dbError) console.error('Failed to save booking to database:', dbError)
+      else saved = true
     } catch (e) {
       console.error('Database booking insert error:', e)
     }
@@ -76,11 +82,11 @@ export async function POST(req: NextRequest) {
             venue: data.venue,
             additional_notes: data.additionalNotes || '',
             referral_source: data.referralSource || ''
-          })
+          }),
+          signal: AbortSignal.timeout(10_000),
         })
-        if (!response.ok) {
-          console.error('Failed to save to Google Sheets:', await response.text())
-        }
+        if (response.ok) saved = true
+        else console.error('Failed to save to Google Sheets:', response.status)
       } catch (e) {
         console.error('Error sending to Google Sheets Webhook:', e)
       }
@@ -88,12 +94,21 @@ export async function POST(req: NextRequest) {
       console.warn('GOOGLE_SHEET_WEBHOOK_URL is not set. Skipping Google Sheets insertion.')
     }
 
+    if (!saved) {
+      return NextResponse.json(
+        { error: `We could not save your request. Please try again, or email ${CONTACT_EMAIL}.` },
+        { status: 503 }
+      )
+    }
+
     // --- Email Sending via Resend ---
+    let emailSent = false
     try {
       // Only attempt to send if RESEND_API_KEY is actually configured
       if (process.env.RESEND_API_KEY) {
-        await resend.emails.send({
+        const { error: emailError } = await resend.emails.send({
           from: 'Delta V Workshops <bookings@deltav.in>', // Note: domain must be verified in Resend
+          replyTo: CONTACT_EMAIL,
           to: data.officialEmail,
           subject: 'Your Delta V workshop request has been received',
           html: `
@@ -101,7 +116,7 @@ export async function POST(req: NextRequest) {
               <h2 style="color: #FF6B00;">Workshop Request Received</h2>
               <p>Dear ${escapeHtml(data.contactName)},</p>
               <p>Thank you for requesting the <strong>${escapeHtml(data.workshopTopic)}</strong> workshop for <strong>${escapeHtml(data.collegeName)}</strong>.</p>
-              <p>We have noted your preferred date of <strong>${new Date(data.preferredDate).toLocaleDateString()}</strong>.</p>
+              <p>We have noted your preferred date of <strong>${formatDate(data.preferredDate)}</strong>.</p>
               <p>We'll contact you within 48 hours to confirm the date, finalize the agenda, and arrange the logistics.</p>
               <br/>
               <p>Best regards,</p>
@@ -110,6 +125,9 @@ export async function POST(req: NextRequest) {
             </div>
           `
         })
+        // Resend reports most failures in the result instead of throwing.
+        if (emailError) console.error('Resend email error:', emailError)
+        else emailSent = true
       } else {
         console.log('Skipping actual email send: RESEND_API_KEY not configured.')
       }
@@ -118,7 +136,7 @@ export async function POST(req: NextRequest) {
       // Continue, as returning error might break UI if Resend isn't configured
     }
 
-    return NextResponse.json({ success: true })
+    return NextResponse.json({ success: true, emailSent })
 
   } catch (error) {
     console.error('API Route Error:', error)

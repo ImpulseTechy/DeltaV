@@ -1,23 +1,50 @@
 {
   "id": "automation-engineer",
   "title": "Automation Engineer (PLC & SCADA)",
-  "description": "Learn industrial automation using PLCs, SCADA systems, HMIs, and industrial communication.",
+  "description": "The direct path to PLC and SCADA work: starters, sensors, ladder logic, HMI, drives, industrial networks and safety.",
   "skills": [
+    "basic-electrical-engineering",
+    "electrical-safety",
     "industrial-electronics",
+    "motor-starters",
+    "industrial-sensors",
     "plc-programming",
     "ladder-logic",
-    "hmi",
-    "scada",
     "vfd",
-    "industrial-sensors",
+    "structured-text",
+    "hmi",
+    "machine-safety",
+    "pid-control",
     "modbus",
-    "opc-ua",
+    "scada",
     "ethercat",
+    "opc-ua",
+    "industrial-cybersecurity",
     "industry-40"
   ],
   "connections": [
     {
+      "source": "basic-electrical-engineering",
+      "target": "electrical-safety"
+    },
+    {
+      "source": "basic-electrical-engineering",
+      "target": "industrial-electronics"
+    },
+    {
+      "source": "electrical-safety",
+      "target": "motor-starters"
+    },
+    {
       "source": "industrial-electronics",
+      "target": "industrial-sensors"
+    },
+    {
+      "source": "motor-starters",
+      "target": "plc-programming"
+    },
+    {
+      "source": "industrial-sensors",
       "target": "plc-programming"
     },
     {
@@ -25,35 +52,59 @@
       "target": "ladder-logic"
     },
     {
+      "source": "motor-starters",
+      "target": "vfd"
+    },
+    {
+      "source": "industrial-electronics",
+      "target": "vfd"
+    },
+    {
+      "source": "ladder-logic",
+      "target": "structured-text"
+    },
+    {
       "source": "ladder-logic",
       "target": "hmi"
+    },
+    {
+      "source": "ladder-logic",
+      "target": "machine-safety"
+    },
+    {
+      "source": "ladder-logic",
+      "target": "pid-control"
+    },
+    {
+      "source": "ladder-logic",
+      "target": "modbus"
     },
     {
       "source": "hmi",
       "target": "scada"
     },
     {
-      "source": "scada",
-      "target": "vfd"
-    },
-    {
-      "source": "vfd",
-      "target": "industrial-sensors"
-    },
-    {
-      "source": "industrial-sensors",
-      "target": "modbus"
+      "source": "modbus",
+      "target": "scada"
     },
     {
       "source": "modbus",
-      "target": "opc-ua"
-    },
-    {
-      "source": "opc-ua",
       "target": "ethercat"
     },
     {
-      "source": "ethercat",
+      "source": "vfd",
+      "target": "ethercat"
+    },
+    {
+      "source": "scada",
+      "target": "opc-ua"
+    },
+    {
+      "source": "scada",
+      "target": "industrial-cybersecurity"
+    },
+    {
+      "source": "opc-ua",
       "target": "industry-40"
     }
   ]

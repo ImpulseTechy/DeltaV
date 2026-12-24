@@ -13,12 +13,13 @@ export type StudentEnrollment = {
   } | null
 }
 
-/** Enrollments of the signed-in user, newest first (RLS limits rows to their own). */
+/** Enrollments of the signed-in user, newest first (RLS limits rows to their own). Refunded ones are left out. */
 export async function getMyEnrollments(supabase: SupabaseClient, userId: string) {
   const { data, error } = await supabase
     .from('enrollments')
     .select('id, status, cohort_id, cohorts ( id, course_id, start_date, end_date, courses ( title ) )')
     .eq('user_id', userId)
+    .neq('status', 'suspended')
     .order('created_at', { ascending: false })
 
   if (error) console.error('[enrollments] query failed:', error.message)

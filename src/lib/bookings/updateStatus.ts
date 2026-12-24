@@ -1,7 +1,9 @@
+import { CONTACT_EMAIL } from '@/lib/site'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { requireAdmin, escapeHtml } from '@/lib/auth/requireAdmin'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { formatDate } from '@/lib/dates'
 
 type Decision = { status: 'confirmed' } | { status: 'rejected'; reason: string }
 
@@ -33,7 +35,7 @@ export async function updateBookingStatus(id: string, decision: Decision) {
           <h2 style="color: #10B981;">Workshop Confirmed</h2>
           <p>Dear ${name},</p>
           <p>We are excited to confirm the <strong>${topic}</strong> workshop for <strong>${college}</strong>.</p>
-          <p><strong>Date:</strong> ${escapeHtml(new Date(booking.preferred_date).toLocaleDateString('en-IN'))}</p>
+          <p><strong>Date:</strong> ${escapeHtml(formatDate(booking.preferred_date))}</p>
           <p>Our team will reach out shortly to finalize the agenda and logistics.</p>
           <br/><p>Best regards,</p>
           <p><strong>The Delta V Team</strong><br/><a href="https://www.deltav.in">deltav.in</a></p>
@@ -51,8 +53,9 @@ export async function updateBookingStatus(id: string, decision: Decision) {
   let emailSent = false
   if (process.env.RESEND_API_KEY) {
     try {
-      await new Resend(process.env.RESEND_API_KEY).emails.send({
+      const { error: emailError } = await new Resend(process.env.RESEND_API_KEY).emails.send({
         from: 'Delta V Workshops <bookings@deltav.in>',
+        replyTo: CONTACT_EMAIL,
         to: booking.official_email,
         subject:
           decision.status === 'confirmed'
@@ -60,7 +63,9 @@ export async function updateBookingStatus(id: string, decision: Decision) {
             : 'Update on Delta V Workshop Request',
         html,
       })
-      emailSent = true
+      // Resend reports most failures in the result instead of throwing.
+      if (emailError) console.error('Booking email failed:', emailError)
+      else emailSent = true
     } catch (e) {
       console.error('Booking email failed:', e)
     }

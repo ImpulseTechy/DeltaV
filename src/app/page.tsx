@@ -2,62 +2,26 @@ import React from 'react'
 import Button from '@/components/ui/Button'
 import CourseCard from '@/components/ui/CourseCard'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { Wifi, Cpu, Plane, Satellite } from 'lucide-react'
-import { Metadata } from 'next'
+import Link from 'next/link'
+import { Wifi, Cpu, Plane, Satellite, FlaskConical } from 'lucide-react'
 import { publishable } from '@/lib/content/placeholder'
-import { createPublicClient } from '@/lib/supabase/public'
-import { getOpenCohorts } from '@/lib/data/cohorts'
+import { FEATURED_SLUGS } from '@/lib/data/catalog'
+import { getCourseCards } from '@/lib/data/courseCards'
+import { ROADMAPS } from '@/lib/roadmaps/data'
+import { LAB_URL, pageMetadata } from '@/lib/site'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const title = "Hands-on Engineering Courses & Workshops"
-  const description = "Stop studying theory. Start building systems. Live IoT, Robotics, and PLC courses for ECE and EEE engineering students in India."
-  return {
-    title: `${title} | Delta V`,
-    description,
-    openGraph: {
-      title,
-      description,
-      images: [{ url: `/og?title=${encodeURIComponent(title)}&type=default` }],
-      type: 'website'
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [`/og?title=${encodeURIComponent(title)}&type=default`]
-    }
-  }
-}
-
-const FEATURED = [
-  { title: 'IoT with ESP32', topicTag: 'ECE / IoT', duration: '6 weeks · 18 sessions', price: '₹1,999', slug: 'esp32-iot-fundamentals' },
-  { title: 'Embedded Systems & RTOS', topicTag: 'ECE / Embedded', duration: '8 weeks · 24 sessions', price: '₹2,499', slug: 'embedded-systems-rtos' },
-  { title: 'PLC & Industrial Automation', topicTag: 'EEE / PLC', duration: '5 weeks · 15 sessions', price: '₹1,999', slug: 'plc-industrial-automation' },
-]
+export const metadata = pageMetadata({
+  title: 'Free ECE/EEE Roadmaps, Virtual Lab & Workshops',
+  description: 'Free career roadmaps, a virtual electrical lab and hands-on college workshops for ECE and EEE students in India. Live courses are coming soon.',
+  path: '/',
+})
 
 // Featured batch dates and prices come from the database.
 export const revalidate = 60
 
 export default async function Home() {
-  const open = await getOpenCohorts(createPublicClient(), FEATURED.map((c) => c.slug))
-  const featuredCourses = FEATURED.map((course) => {
-    const cohort = open.get(course.slug)
-    return {
-      ...course,
-      status: (cohort ? 'open' : 'upcoming') as 'open' | 'upcoming',
-      nextBatch: cohort
-        ? new Date(cohort.start_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
-        : 'To be announced',
-      price: cohort
-        ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(cohort.price)
-        : course.price,
-    }
-  })
-
-  const collegeMarquee = [
-    'IIIT Nagpur', 'COEP Pune', 'MIT Aurangabad', 'VIT Pune',
-    'RCOEM Nagpur', 'PICT Pune', 'PCE Nagpur', 'VNIT Nagpur'
-  ]
+  const courses = await getCourseCards()
+  const featuredCourses = courses.filter((c) => FEATURED_SLUGS.includes(c.slug))
 
   const topics = [
     {
@@ -103,42 +67,24 @@ export default async function Home() {
   const steps = [
     {
       num: '01',
-      title: 'Discover',
-      desc: 'Browse courses or workshop topics. Find what matches your semester plan.'
+      title: 'Pick a roadmap',
+      desc: 'Choose the career you want. The roadmap shows what to learn first and what comes next.'
     },
     {
       num: '02',
-      title: 'Enroll or Book',
-      desc: 'Pay online for live cohort courses. Or request a free college workshop.'
+      title: 'Learn and practise',
+      desc: 'Every topic has key points, a project, interview questions and links. Wire real circuits in DeltaV Lab.'
     },
     {
       num: '03',
-      title: 'Build & Certify',
-      desc: 'Attend live sessions. Complete projects. Download your verified certificate.'
-    }
-  ]
-
-  const testimonials = [
-    {
-      quote: 'Finally understood how I2C and UART actually work — not just pin diagrams, but actual data frames. The ESP32 project is live on my GitHub and on my resume.',
-      author: 'Arjun M.',
-      meta: '3rd Year ECE, MIT Aurangabad'
-    },
-    {
-      quote: "Our robotics club booked the workshop and 40 students built a line-following robot in one day. The instructor knew the hardware inside out.",
-      author: 'Priya K.',
-      meta: 'Club Secretary, PICT Pune'
-    },
-    {
-      quote: 'The PLC course is the only reason I got shortlisted for the core EEE role at Havells. The certificate has a verifiable ID — HR actually checked it.',
-      author: 'Rahul D.',
-      meta: 'Final Year EEE, COEP Pune'
+      title: 'Track your progress',
+      desc: 'Mark topics complete to unlock the next ones. Sign in for free to keep your progress on every device.'
     }
   ]
 
   return (
     <div className="flex flex-col w-full bg-bg-primary">
-      {/* SECTION 1: HERO */}
+      {/* HERO */}
       <section 
         className="relative w-full min-h-[90vh] flex items-center py-20 border-b border-border bg-[#121212]"
         style={{
@@ -168,65 +114,117 @@ export default async function Home() {
 
             {/* Subheading */}
             <p className="font-body text-[#A1A1AA] text-base sm:text-lg max-w-[600px] leading-[1.7] mb-8">
-              Hands-on live courses and college workshops in IoT, Robotics, PLC Automation, and Embedded AI — built for ECE and EEE engineers who want real skills.
+              Free career roadmaps and a virtual electrical lab for ECE and EEE students. Live courses are coming soon.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mb-16">
-              <Button variant="primary" size="lg" href="#courses" className="px-8">
-                Browse Courses →
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+              <Button variant="primary" size="lg" href="/roadmaps" className="px-8">
+                Start a Free Roadmap →
               </Button>
-              <Button variant="ghost" size="lg" href="#workshop-topics" className="px-8">
-                Book a Workshop for Your College
+              <Button variant="ghost" size="lg" href={LAB_URL} className="px-8">
+                Open DeltaV Lab
               </Button>
-            </div>
-
-            {/* Social Proof Stats */}
-            <div className="grid grid-cols-3 w-full max-w-2xl border-t border-border/50 pt-8 divide-x divide-border/50">
-              <div className="px-2">
-                <span className="font-body font-bold text-white text-base sm:text-lg block">1,200+</span>
-                <span className="font-body text-[#A1A1AA] text-[12px] sm:text-[13px]">students trained</span>
-              </div>
-              <div className="px-2">
-                <span className="font-body font-bold text-white text-base sm:text-lg block">40+</span>
-                <span className="font-body text-[#A1A1AA] text-[12px] sm:text-[13px]">college workshops</span>
-              </div>
-              <div className="px-2">
-                <span className="font-body font-bold text-white text-base sm:text-lg block">6</span>
-                <span className="font-body text-[#A1A1AA] text-[12px] sm:text-[13px]">live course topics</span>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: SCROLLING MARQUEE */}
-      <section className="w-full bg-[#0D0D0D] py-4 border-b border-border overflow-hidden select-none">
-        <div className="flex whitespace-nowrap overflow-hidden">
-          <div className="flex animate-marquee shrink-0 gap-8 min-w-full items-center justify-around font-body text-[13px] text-[#52525B]">
-            {collegeMarquee.map((college, idx) => (
-              <span key={idx} className="inline-flex items-center gap-4">
-                {college} <span className="text-orange font-bold text-xs">Δ</span>
-              </span>
+      {/* FREE TO USE NOW */}
+      <section className="py-20 md:py-28 bg-[#121212] border-b border-border" id="roadmaps">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="FREE, OPEN NOW"
+            title="Pick the engineer you want to become."
+            subtitle="Each roadmap shows what to learn, in what order, with projects and interview questions."
+          />
+
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {Object.entries(ROADMAPS).map(([slug, roadmap]) => (
+              <li key={slug}>
+                <Link
+                  href={`/roadmaps/${slug}`}
+                  className="group flex items-center justify-between gap-4 h-full bg-[#1A1A1A] border border-border rounded-lg px-5 py-4 transition-colors hover:border-orange/60 hover:bg-[#1E1E1E]"
+                >
+                  <span className="font-display text-white text-lg font-semibold leading-snug group-hover:text-orange-light transition-colors">{roadmap.title}</span>
+                  <span className="shrink-0 font-mono text-xs text-[#A1A1AA]">{roadmap.skills.length} topics</span>
+                </Link>
+              </li>
             ))}
+          </ul>
+
+          <div className="mt-6 bg-[#1A1A1A] border border-orange/40 rounded-lg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="flex items-start gap-4 max-w-2xl">
+              <FlaskConical className="w-7 h-7 text-orange shrink-0 mt-1" />
+              <div>
+                <h3 className="font-display text-white text-2xl font-semibold mb-2">DeltaV Lab</h3>
+                <p className="font-body text-[#A1A1AA] text-sm leading-relaxed">
+                  Wire motor starters, switchgear, drives and PLC panels in your browser, then press Simulate to see if they work. Free with Google sign-in.
+                </p>
+              </div>
+            </div>
+            <Button variant="ghost" size="lg" href={LAB_URL} className="shrink-0">Open DeltaV Lab →</Button>
           </div>
-          <div className="flex animate-marquee shrink-0 gap-8 min-w-full items-center justify-around font-body text-[13px] text-[#52525B]" aria-hidden="true">
-            {collegeMarquee.map((college, idx) => (
-              <span key={`dup-${idx}`} className="inline-flex items-center gap-4">
-                {college} <span className="text-orange font-bold text-xs">Δ</span>
-              </span>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="py-20 md:py-28 bg-[#121212] border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="HOW IT WORKS"
+            title="How to use Delta V"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pt-6">
+            {steps.map((step, idx) => (
+              <div key={idx} className="relative pl-6 pt-20 border-l border-border/30">
+                {/* Watermark Number */}
+                <div aria-hidden="true" className="absolute top-0 left-4 font-display text-7xl font-bold text-orange opacity-25 leading-none select-none z-0">
+                  {step.num}
+                </div>
+                {/* Content */}
+                <div className="relative z-10">
+                  <h3 className="font-body font-bold text-white text-lg mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="font-body text-[13px] text-[#A1A1AA] leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: WORKSHOP TOPICS STRIP */}
+      {/* FEATURED COURSES */}
+      <section className="py-20 md:py-28 bg-[#121212] border-b border-border" id="courses">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="COURSES"
+            title={featuredCourses.some((course) => course.batch) ? 'Learn live with us.' : 'Live courses are coming.'}
+            subtitle="Leave your email on a course and we will tell you when it opens."
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredCourses.map((course) => (
+              <CourseCard key={course.slug} {...course} />
+            ))}
+          </div>
+          <div className="mt-8">
+            <Button variant="text" href="/courses">See all courses →</Button>
+          </div>
+        </div>
+      </section>
+
+      {/* WORKSHOP TOPICS STRIP */}
       <section className="py-20 md:py-28 bg-[#121212] border-b border-border" id="workshop-topics">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="FOR COLLEGES"
             title="We come to your college. Your students build real things."
-            subtitle="Book a free workshop. We handle equipment, delivery, and instruction."
+            subtitle="Book a workshop. We handle equipment, delivery, and instruction."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -240,7 +238,7 @@ export default async function Home() {
                   }`}
                 >
                   <div className="flex items-start justify-between mb-4">
-                    <span className="font-mono text-[10px] text-[#52525B] tracking-wider flex items-center gap-2">
+                    <span className="font-mono text-[10px] text-text-muted tracking-wider flex items-center gap-2">
                       [{topic.id}]
                       {topic.isFlagship && <span className="text-orange bg-orange/10 px-1.5 py-0.5 rounded">[FLAGSHIP]</span>}
                     </span>
@@ -264,88 +262,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* SECTION 4: FEATURED COURSES */}
-      <section className="py-20 md:py-28 bg-[#121212] border-b border-border" id="courses">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="LIVE COHORT COURSES"
-            title="Real instructors. Real projects. Real certificates."
-            subtitle="Enroll in a live cohort. Build 2–3 projects. Graduate with a certificate that means something."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredCourses.map((course) => (
-              <CourseCard key={course.slug} {...course} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: HOW IT WORKS */}
-      <section className="py-20 md:py-28 bg-[#121212] border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="THE PROCESS"
-            title="Simple. No fluff."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pt-6">
-            {steps.map((step, idx) => (
-              <div key={idx} className="relative pl-6 pt-12 border-l border-border/30">
-                {/* Watermark Number */}
-                <div className="absolute top-0 left-4 font-display text-7xl font-bold text-orange opacity-25 leading-none select-none z-0">
-                  {step.num}
-                </div>
-                {/* Content */}
-                <div className="relative z-10">
-                  <h4 className="font-body font-bold text-white text-lg mb-2">
-                    {step.title}
-                  </h4>
-                  <p className="font-body text-[13px] text-[#A1A1AA] leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: TESTIMONIALS */}
-      <section className="py-20 md:py-28 bg-[#121212] border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="STUDENT VOICES"
-            title="From students who've been through it."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-            {testimonials.map((test, idx) => (
-              <div key={idx} className="bg-[#1A1A1A] border border-border rounded-lg p-6 flex flex-col min-h-[200px]">
-                {/* Quote Mark */}
-                <span className="font-display text-4xl text-orange opacity-40 font-bold leading-none mb-2 select-none">
-                  &ldquo;
-                </span>
-                {/* Quote */}
-                <p className="font-body italic text-sm text-white leading-relaxed mb-6">
-                  {test.quote}
-                </p>
-                {/* Author Info */}
-                <div className="mt-auto">
-                  <h5 className="font-body font-medium text-white text-[13px]">
-                    {test.author}
-                  </h5>
-                  <p className="font-body text-[#52525B] text-[12px] mt-0.5">
-                    {test.meta}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7: BOTTOM CTA BANNER */}
+      {/* BOTTOM CTA BANNER */}
       <section className="w-full bg-[#1A1A1A] border-t-4 border-orange py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
@@ -359,7 +276,7 @@ export default async function Home() {
             </div>
             <div className="flex-shrink-0">
               <Button variant="primary" size="lg" href="/book-workshop" className="px-8">
-                Book a Free Workshop →
+                Book a Workshop →
               </Button>
             </div>
           </div>

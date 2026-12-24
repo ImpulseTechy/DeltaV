@@ -1,22 +1,25 @@
 {
   "id": "robotics-engineer",
   "title": "Robotics Engineer",
-  "description": "Design intelligent robotic systems using electronics, embedded systems, AI, and ROS2.",
+  "description": "Make machines that move by themselves: motors, sensors, kinematics, control, ROS 2, SLAM and navigation.",
   "skills": [
+    "engineering-mathematics",
     "electronics",
+    "python",
     "embedded-systems",
-    "motors",
     "sensors",
     "actuators",
+    "motors",
     "kinematics",
     "dynamics",
     "control-systems",
     "ros2",
-    "gazebo",
-    "slam",
     "computer-vision",
-    "ai-for-robotics",
+    "gazebo",
+    "state-estimation",
+    "slam",
     "navigation",
+    "ai-for-robotics",
     "autonomous-systems"
   ],
   "connections": [
@@ -26,18 +29,18 @@
     },
     {
       "source": "embedded-systems",
-      "target": "motors"
-    },
-    {
-      "source": "motors",
       "target": "sensors"
     },
     {
-      "source": "sensors",
+      "source": "embedded-systems",
       "target": "actuators"
     },
     {
       "source": "actuators",
+      "target": "motors"
+    },
+    {
+      "source": "engineering-mathematics",
       "target": "kinematics"
     },
     {
@@ -45,35 +48,75 @@
       "target": "dynamics"
     },
     {
-      "source": "dynamics",
+      "source": "motors",
       "target": "control-systems"
     },
     {
-      "source": "control-systems",
+      "source": "sensors",
+      "target": "control-systems"
+    },
+    {
+      "source": "engineering-mathematics",
+      "target": "control-systems"
+    },
+    {
+      "source": "python",
       "target": "ros2"
+    },
+    {
+      "source": "embedded-systems",
+      "target": "ros2"
+    },
+    {
+      "source": "python",
+      "target": "computer-vision"
     },
     {
       "source": "ros2",
       "target": "gazebo"
     },
     {
-      "source": "gazebo",
+      "source": "kinematics",
+      "target": "gazebo"
+    },
+    {
+      "source": "sensors",
+      "target": "state-estimation"
+    },
+    {
+      "source": "kinematics",
+      "target": "state-estimation"
+    },
+    {
+      "source": "state-estimation",
+      "target": "slam"
+    },
+    {
+      "source": "ros2",
       "target": "slam"
     },
     {
       "source": "slam",
-      "target": "computer-vision"
+      "target": "navigation"
+    },
+    {
+      "source": "gazebo",
+      "target": "navigation"
+    },
+    {
+      "source": "control-systems",
+      "target": "navigation"
     },
     {
       "source": "computer-vision",
       "target": "ai-for-robotics"
     },
     {
-      "source": "ai-for-robotics",
-      "target": "navigation"
+      "source": "navigation",
+      "target": "autonomous-systems"
     },
     {
-      "source": "navigation",
+      "source": "ai-for-robotics",
       "target": "autonomous-systems"
     }
   ]

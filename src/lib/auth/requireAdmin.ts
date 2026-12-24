@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 
 /**
@@ -23,6 +24,15 @@ export async function requireAdmin() {
   }
 
   return { supabase, user } as const
+}
+
+/**
+ * Same check for admin pages that load data on the server. Call it in the page itself:
+ * a layout does not protect the page inside it.
+ */
+export async function requireAdminPage() {
+  const auth = await requireAdmin()
+  if (auth.response) redirect(auth.response.status === 401 ? '/auth?next=/admin' : '/dashboard')
 }
 
 const HTML_ESCAPES: Record<string, string> = {

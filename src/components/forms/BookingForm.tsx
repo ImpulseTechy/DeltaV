@@ -17,6 +17,7 @@ export default function BookingForm() {
   const [isSuccess, setIsSuccess] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [submittedEmail, setSubmittedEmail] = useState('')
+  const [emailSent, setEmailSent] = useState(false)
 
   const {
     register,
@@ -29,6 +30,14 @@ export default function BookingForm() {
       workshopTopic: initialTopic,
       venue: 'On-Campus',
     }
+  })
+
+  /** Registers a field and ties it to its label and error message for screen readers. */
+  const field = (name: keyof BookingFormData) => ({
+    ...register(name),
+    id: name,
+    'aria-invalid': !!errors[name],
+    'aria-describedby': errors[name] ? `${name}-error` : undefined,
   })
 
   // Set topic if it comes from URL
@@ -69,6 +78,7 @@ export default function BookingForm() {
       }
 
       setSubmittedEmail(data.officialEmail)
+      setEmailSent(!!result.emailSent)
       setIsSuccess(true)
       
       // Fire analytics event
@@ -101,7 +111,12 @@ export default function BookingForm() {
         <CheckCircle2 className="w-16 h-16 text-[#22c55e] mb-6" />
         <h2 className="font-display font-bold text-white text-4xl mb-4">Request Received!</h2>
         <p className="font-body text-text-secondary text-lg max-w-md mx-auto mb-8 leading-relaxed">
-          We&apos;ve sent a confirmation to <span className="text-white">{submittedEmail}</span>. Our team will contact you within 48 hours with next steps.
+          {emailSent ? (
+            <>We&apos;ve emailed you a confirmation. </>
+          ) : (
+            <>Your request is saved. </>
+          )}
+          Our team will contact you at <span className="text-white">{submittedEmail}</span> within 48 hours with next steps.
         </p>
         <Button 
           variant="ghost" 
@@ -123,7 +138,7 @@ export default function BookingForm() {
       <form onSubmit={handleSubmit(onSubmit, onError)} className="space-y-6">
         
         {submitError && (
-          <div className="p-4 rounded border border-red-500/50 bg-red-500/10 text-red-200 font-body text-sm">
+          <div role="alert" className="p-4 rounded border border-red-500/50 bg-red-500/10 text-red-200 font-body text-sm">
             {submitError}
           </div>
         )}
@@ -131,21 +146,21 @@ export default function BookingForm() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Contact Name */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">Contact Name*</label>
+            <label htmlFor="contactName" className="text-sm font-body text-text-secondary">Contact Name*</label>
             <input 
-              {...register('contactName')} 
+              {...field('contactName')} 
               placeholder="Prof. Meena Sharma"
               className={`w-full bg-bg-secondary border ${errors.contactName ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             />
-            {errors.contactName && <p className="text-red-500 text-xs font-body">{errors.contactName.message}</p>}
+            {errors.contactName && <p id="contactName-error" className="text-red-500 text-xs font-body">{errors.contactName.message}</p>}
           </div>
 
           {/* Designation */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">Designation*</label>
+            <label htmlFor="designation" className="text-sm font-body text-text-secondary">Designation*</label>
             <select 
-              {...register('designation')}
-              className={`w-full bg-bg-secondary border ${errors.designation ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange appearance-none`}
+              {...field('designation')}
+              className={`w-full bg-bg-secondary border ${errors.designation ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             >
               <option value="">Select Designation</option>
               <option value="TPO">TPO</option>
@@ -154,114 +169,114 @@ export default function BookingForm() {
               <option value="HOD">HOD</option>
               <option value="Other">Other</option>
             </select>
-            {errors.designation && <p className="text-red-500 text-xs font-body">{errors.designation.message}</p>}
+            {errors.designation && <p id="designation-error" className="text-red-500 text-xs font-body">{errors.designation.message}</p>}
           </div>
 
           {/* College Name */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">College Name*</label>
+            <label htmlFor="collegeName" className="text-sm font-body text-text-secondary">College Name*</label>
             <input 
-              {...register('collegeName')} 
+              {...field('collegeName')} 
               placeholder="Full college name"
               className={`w-full bg-bg-secondary border ${errors.collegeName ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             />
-            {errors.collegeName && <p className="text-red-500 text-xs font-body">{errors.collegeName.message}</p>}
+            {errors.collegeName && <p id="collegeName-error" className="text-red-500 text-xs font-body">{errors.collegeName.message}</p>}
           </div>
 
           {/* College City */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">College City*</label>
+            <label htmlFor="collegeCity" className="text-sm font-body text-text-secondary">College City*</label>
             <input 
-              {...register('collegeCity')} 
+              {...field('collegeCity')} 
               placeholder="City"
               className={`w-full bg-bg-secondary border ${errors.collegeCity ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             />
-            {errors.collegeCity && <p className="text-red-500 text-xs font-body">{errors.collegeCity.message}</p>}
+            {errors.collegeCity && <p id="collegeCity-error" className="text-red-500 text-xs font-body">{errors.collegeCity.message}</p>}
           </div>
 
           {/* State */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">State*</label>
+            <label htmlFor="collegeState" className="text-sm font-body text-text-secondary">State*</label>
             <select 
-              {...register('collegeState')}
-              className={`w-full bg-bg-secondary border ${errors.collegeState ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange appearance-none`}
+              {...field('collegeState')}
+              className={`w-full bg-bg-secondary border ${errors.collegeState ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             >
               <option value="">Select State</option>
               {STATES.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
-            {errors.collegeState && <p className="text-red-500 text-xs font-body">{errors.collegeState.message}</p>}
+            {errors.collegeState && <p id="collegeState-error" className="text-red-500 text-xs font-body">{errors.collegeState.message}</p>}
           </div>
 
           {/* Topic */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">Workshop Topic*</label>
+            <label htmlFor="workshopTopic" className="text-sm font-body text-text-secondary">Workshop Topic*</label>
             <select 
-              {...register('workshopTopic')}
-              className={`w-full bg-bg-secondary border ${errors.workshopTopic ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange appearance-none`}
+              {...field('workshopTopic')}
+              className={`w-full bg-bg-secondary border ${errors.workshopTopic ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             >
               <option value="">Select Topic</option>
               {TOPICS.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
             </select>
-            {errors.workshopTopic && <p className="text-red-500 text-xs font-body">{errors.workshopTopic.message}</p>}
+            {errors.workshopTopic && <p id="workshopTopic-error" className="text-red-500 text-xs font-body">{errors.workshopTopic.message}</p>}
           </div>
 
           {/* Official Email */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">Official Email*</label>
+            <label htmlFor="officialEmail" className="text-sm font-body text-text-secondary">Official Email*</label>
             <input 
               type="email"
-              {...register('officialEmail')} 
+              {...field('officialEmail')} 
               placeholder="yourname@college.edu.in"
               className={`w-full bg-bg-secondary border ${errors.officialEmail ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             />
-            {errors.officialEmail && <p className="text-red-500 text-xs font-body">{errors.officialEmail.message}</p>}
+            {errors.officialEmail && <p id="officialEmail-error" className="text-red-500 text-xs font-body">{errors.officialEmail.message}</p>}
           </div>
 
           {/* WhatsApp */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">WhatsApp Number*</label>
+            <label htmlFor="whatsappNumber" className="text-sm font-body text-text-secondary">WhatsApp Number*</label>
             <div className="flex">
               <span className="inline-flex items-center px-3 bg-bg-tertiary border border-r-0 border-border text-text-secondary text-sm rounded-l">
                 +91
               </span>
               <input 
                 type="tel"
-                {...register('whatsappNumber')} 
+                {...field('whatsappNumber')} 
                 placeholder="10 digit number"
                 className={`w-full bg-bg-secondary border ${errors.whatsappNumber ? 'border-red-500' : 'border-border'} rounded-r px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
               />
             </div>
-            {errors.whatsappNumber && <p className="text-red-500 text-xs font-body">{errors.whatsappNumber.message}</p>}
+            {errors.whatsappNumber && <p id="whatsappNumber-error" className="text-red-500 text-xs font-body">{errors.whatsappNumber.message}</p>}
           </div>
 
           {/* Preferred Date */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">Preferred Date* (min 14 days out)</label>
+            <label htmlFor="preferredDate" className="text-sm font-body text-text-secondary">Preferred Date* (min 14 days out)</label>
             <input 
               type="date"
-              {...register('preferredDate')} 
+              {...field('preferredDate')} 
               className={`w-full bg-bg-secondary border ${errors.preferredDate ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             />
-            {errors.preferredDate && <p className="text-red-500 text-xs font-body">{errors.preferredDate.message}</p>}
+            {errors.preferredDate && <p id="preferredDate-error" className="text-red-500 text-xs font-body">{errors.preferredDate.message}</p>}
           </div>
 
           {/* Alternate Date */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">Alternate Date (Optional)</label>
+            <label htmlFor="alternateDate" className="text-sm font-body text-text-secondary">Alternate Date (Optional)</label>
             <input 
               type="date"
-              {...register('alternateDate')} 
+              {...field('alternateDate')} 
               className={`w-full bg-bg-secondary border ${errors.alternateDate ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             />
-            {errors.alternateDate && <p className="text-red-500 text-xs font-body">{errors.alternateDate.message}</p>}
+            {errors.alternateDate && <p id="alternateDate-error" className="text-red-500 text-xs font-body">{errors.alternateDate.message}</p>}
           </div>
 
           {/* Expected Students */}
           <div className="space-y-2">
-            <label className="text-sm font-body text-text-secondary">Expected Students*</label>
+            <label htmlFor="expectedStudents" className="text-sm font-body text-text-secondary">Expected Students*</label>
             <select 
-              {...register('expectedStudents')}
-              className={`w-full bg-bg-secondary border ${errors.expectedStudents ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange appearance-none`}
+              {...field('expectedStudents')}
+              className={`w-full bg-bg-secondary border ${errors.expectedStudents ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             >
               <option value="">Select Count</option>
               <option value="Under 30">Under 30</option>
@@ -269,12 +284,12 @@ export default function BookingForm() {
               <option value="60–100">60–100</option>
               <option value="100+">100+</option>
             </select>
-            {errors.expectedStudents && <p className="text-red-500 text-xs font-body">{errors.expectedStudents.message}</p>}
+            {errors.expectedStudents && <p id="expectedStudents-error" className="text-red-500 text-xs font-body">{errors.expectedStudents.message}</p>}
           </div>
 
           {/* Venue */}
-          <div className="space-y-2 md:col-span-2">
-            <label className="text-sm font-body text-text-secondary mb-2 block">Venue*</label>
+          <fieldset className="space-y-2 md:col-span-2">
+            <legend className="text-sm font-body text-text-secondary mb-2">Venue*</legend>
             <div className="flex gap-6">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input 
@@ -295,27 +310,27 @@ export default function BookingForm() {
                 <span className="text-white font-body text-sm">Online</span>
               </label>
             </div>
-            {errors.venue && <p className="text-red-500 text-xs font-body">{errors.venue.message}</p>}
-          </div>
+            {errors.venue && <p id="venue-error" className="text-red-500 text-xs font-body">{errors.venue.message}</p>}
+          </fieldset>
 
           {/* Notes */}
           <div className="space-y-2 md:col-span-2">
-            <label className="text-sm font-body text-text-secondary">Additional Notes (Optional)</label>
+            <label htmlFor="additionalNotes" className="text-sm font-body text-text-secondary">Additional Notes (Optional)</label>
             <textarea 
-              {...register('additionalNotes')} 
+              {...field('additionalNotes')} 
               rows={4}
               placeholder="Any specific topics, student background, constraints..."
               className={`w-full bg-bg-secondary border ${errors.additionalNotes ? 'border-red-500' : 'border-border'} rounded px-4 py-3 text-white font-body focus:outline-none focus:border-orange resize-none`}
             />
-            {errors.additionalNotes && <p className="text-red-500 text-xs font-body">{errors.additionalNotes.message}</p>}
+            {errors.additionalNotes && <p id="additionalNotes-error" className="text-red-500 text-xs font-body">{errors.additionalNotes.message}</p>}
           </div>
 
           {/* Referral */}
           <div className="space-y-2 md:col-span-2">
-            <label className="text-sm font-body text-text-secondary">How did you hear about us?*</label>
+            <label htmlFor="referralSource" className="text-sm font-body text-text-secondary">How did you hear about us?*</label>
             <select 
-              {...register('referralSource')}
-              className={`w-full bg-bg-secondary border ${errors.referralSource ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange appearance-none`}
+              {...field('referralSource')}
+              className={`w-full bg-bg-secondary border ${errors.referralSource ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
             >
               <option value="">Select option</option>
               <option value="Instagram">Instagram</option>
@@ -324,7 +339,7 @@ export default function BookingForm() {
               <option value="Google Search">Google Search</option>
               <option value="Other">Other</option>
             </select>
-            {errors.referralSource && <p className="text-red-500 text-xs font-body">{errors.referralSource.message}</p>}
+            {errors.referralSource && <p id="referralSource-error" className="text-red-500 text-xs font-body">{errors.referralSource.message}</p>}
           </div>
 
         </div>

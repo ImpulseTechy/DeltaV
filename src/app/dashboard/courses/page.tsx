@@ -1,6 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
+import Button from '@/components/ui/Button'
 import { getMyEnrollments, titleFromSlug, cohortProgress } from '@/lib/data/enrollments'
+import { formatDate } from '@/lib/dates'
 
 export const metadata = {
   title: 'My Courses | Delta V',
@@ -24,13 +26,11 @@ export default async function MyCoursesPage() {
 
       {!enrollments || enrollments.length === 0 ? (
         <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-10 text-center">
-          <p className="font-body text-[#A1A1AA] mb-6">You aren&apos;t enrolled in any courses yet.</p>
-          <Link 
-            href="/courses" 
-            className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-white text-sm py-2 px-6 rounded-md"
-          >
-            Browse Courses
-          </Link>
+          <p className="font-body text-[#A1A1AA] mb-6">You have not joined a course yet. See what is coming, or start a free roadmap now.</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button href="/roadmaps">Start a Roadmap</Button>
+            <Button variant="ghost" href="/courses">See Courses</Button>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -38,15 +38,15 @@ export default async function MyCoursesPage() {
             const courseId = enrollment.cohorts?.course_id
             const title = enrollment.cohorts?.courses?.title || titleFromSlug(courseId)
             const startDate = enrollment.cohorts?.start_date
-              ? new Date(enrollment.cohorts.start_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+              ? formatDate(enrollment.cohorts.start_date)
               : 'TBA'
             const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
             
             return (
               <div key={enrollment.id} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col">
-                <h3 className="font-display font-semibold text-white text-2xl mb-1 line-clamp-2">
+                <h2 className="font-display font-semibold text-white text-2xl mb-1 line-clamp-2">
                   {title}
-                </h3>
+                </h2>
                 <p className="font-body text-[#A1A1AA] text-sm mb-6">
                   Cohort started {startDate}
                 </p>

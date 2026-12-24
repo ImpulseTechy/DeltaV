@@ -5,8 +5,10 @@ import { Eye, CheckCircle2, XCircle, X } from 'lucide-react'
 import { clsx } from 'clsx'
 import { useToast } from '@/components/ui/Toast'
 import { useAdminData } from '@/lib/data/useAdminData'
+import Modal from '@/components/ui/Modal'
 import Badge from '@/components/ui/Badge'
 import { errorMessage } from '@/lib/errors'
+import { formatDate } from '@/lib/dates'
 
 type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'rejected'
 
@@ -41,6 +43,11 @@ export default function WorkshopBookingsPage() {
 
   const filteredBookings = bookings.filter(b => filter === 'all' || b.status === filter)
 
+  const reportSaved = (what: string, result: { emailSent?: boolean }) =>
+    result.emailSent
+      ? toast(`${what}. Email sent to the coordinator.`, 'success')
+      : toast(`${what}, but the email was not sent. Please contact the coordinator yourself.`, 'error')
+
   const handleApprove = async (id: string) => {
     setIsLoading(true)
     try {
@@ -48,7 +55,7 @@ export default function WorkshopBookingsPage() {
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Failed to approve')
       
       setBookings(prev => prev.map(b => b.id === id ? { ...b, status: 'confirmed' } : b))
-      toast('Workshop confirmed successfully. Email sent to coordinator.', 'success')
+      reportSaved('Workshop confirmed', await res.json().catch(() => ({})))
       setConfirmApproveId(null)
     } catch (err) {
       toast(errorMessage(err, 'Error approving booking'), 'error')
@@ -73,7 +80,7 @@ export default function WorkshopBookingsPage() {
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Failed to reject')
       
       setBookings(prev => prev.map(b => b.id === id ? { ...b, status: 'rejected' } : b))
-      toast('Workshop rejected. Email sent to coordinator.', 'success')
+      reportSaved('Workshop rejected', await res.json().catch(() => ({})))
       setRejectId(null)
       setRejectReason('')
     } catch (err) {
@@ -86,7 +93,7 @@ export default function WorkshopBookingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading font-semibold text-3xl text-white">Workshop Bookings</h1>
+        <h1 className="font-display font-semibold text-3xl text-white">Workshop Bookings</h1>
         <p className="font-body text-[#A1A1AA] mt-1">Manage institutional workshop requests</p>
       </div>
 
@@ -96,6 +103,7 @@ export default function WorkshopBookingsPage() {
           <button
             key={tab}
             onClick={() => setFilter(tab as BookingStatus | 'all')}
+            aria-pressed={filter === tab}
             className={clsx(
               "px-4 py-2 text-sm font-medium rounded-full capitalize transition-colors",
               filter === tab 
@@ -110,7 +118,7 @@ export default function WorkshopBookingsPage() {
 
       {/* Table */}
       <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Workshop bookings table">
           <table className="w-full text-left font-body text-sm">
             <thead className="bg-[#121212] text-[#A1A1AA]">
               <tr>
@@ -146,7 +154,7 @@ export default function WorkshopBookingsPage() {
                       <div className="text-xs text-[#A1A1AA]">{row.official_email}</div>
                     </td>
                     <td className="px-6 py-4 text-[#D4D4D8]">{row.workshop_topic}</td>
-                    <td className="px-6 py-4 text-[#A1A1AA]">{new Date(row.preferred_date).toLocaleDateString()}</td>
+                    <td className="px-6 py-4 text-[#A1A1AA]">{formatDate(row.preferred_date)}</td>
                     <td className="px-6 py-4 text-[#D4D4D8]">{row.expected_students}</td>
                     <td className="px-6 py-4">
                       <Badge variant={row.status === 'confirmed' || row.status === 'completed' ? 'success' : row.status === 'rejected' ? 'destructive' : 'warning'}>
@@ -190,12 +198,10 @@ export default function WorkshopBookingsPage() {
 
       {/* View Drawer */}
       {viewBooking && (
-        <>
-          <div className="fixed inset-0 bg-black/60 z-50" onClick={() => setViewBooking(null)} />
-          <div className="fixed inset-y-0 right-0 w-full max-w-md bg-[#1A1A1A] border-l border-[#3F3F46] shadow-2xl z-50 transform transition-transform animate-in slide-in-from-right overflow-y-auto">
+        <Modal label="Booking details" drawer onClose={() => setViewBooking(null)}>
             <div className="p-6 border-b border-[#3F3F46] flex justify-between items-center bg-[#121212] sticky top-0 z-10">
-              <h2 className="font-heading font-semibold text-xl text-white">Booking Details</h2>
-              <button onClick={() => setViewBooking(null)} className="text-[#A1A1AA] hover:text-white">
+              <h2 className="font-display font-semibold text-xl text-white">Booking Details</h2>
+              <button onClick={() => setViewBooking(null)} className="text-[#A1A1AA] hover:text-white" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -233,12 +239,12 @@ export default function WorkshopBookingsPage() {
                   </div>
                   <div>
                     <span className="text-[#A1A1AA] mr-2">Preferred Date:</span>
-                    <span className="text-white">{new Date(viewBooking.preferred_date).toLocaleDateString()}</span>
+                    <span className="text-white">{formatDate(viewBooking.preferred_date)}</span>
                   </div>
                   {viewBooking.alternate_date && (
                     <div>
                       <span className="text-[#A1A1AA] mr-2">Alternate Date:</span>
-                      <span className="text-white">{new Date(viewBooking.alternate_date).toLocaleDateString()}</span>
+                      <span className="text-white">{formatDate(viewBooking.alternate_date)}</span>
                     </div>
                   )}
                   <div>
@@ -256,15 +262,13 @@ export default function WorkshopBookingsPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </>
+        </Modal>
       )}
 
       {/* Approve Confirm Dialog */}
       {confirmApproveId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
-          <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-6 max-w-sm w-full animate-in zoom-in-95">
-            <h3 className="font-heading font-semibold text-xl text-white mb-2">Confirm Workshop</h3>
+        <Modal label="Confirm workshop" onClose={() => setConfirmApproveId(null)} dismissible={!isLoading} className="max-w-sm p-6">
+            <h2 className="font-display font-semibold text-xl text-white mb-2">Confirm Workshop</h2>
             <p className="font-body text-[#A1A1AA] text-sm mb-6">
               Are you sure you want to approve this workshop? This will immediately send a confirmation email to the coordinator.
             </p>
@@ -278,28 +282,27 @@ export default function WorkshopBookingsPage() {
               </button>
               <button 
                 onClick={() => handleApprove(confirmApproveId)}
-                className="px-4 py-2 font-body text-sm font-bold bg-brand-primary text-white rounded-lg hover:bg-[#E66000] transition-colors disabled:opacity-50 flex items-center gap-2"
+                className="px-4 py-2 font-body text-sm font-bold bg-orange text-white rounded-lg hover:bg-[#E66000] transition-colors disabled:opacity-50 flex items-center gap-2"
                 disabled={isLoading}
               >
                 {isLoading ? 'Approving...' : 'Confirm Approval'}
               </button>
             </div>
-          </div>
-        </div>
+        </Modal>
       )}
 
       {/* Reject Modal */}
       {rejectId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
-          <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-6 max-w-sm w-full animate-in zoom-in-95">
-            <h3 className="font-heading font-semibold text-xl text-white mb-2">Reject Workshop</h3>
+        <Modal label="Reject workshop" onClose={() => setRejectId(null)} dismissible={!isLoading} className="max-w-sm p-6">
+            <h2 className="font-display font-semibold text-xl text-white mb-2">Reject Workshop</h2>
             <p className="font-body text-[#A1A1AA] text-sm mb-4">
               Please provide a reason for rejecting this request. This will be included in the email sent to the coordinator.
             </p>
             <textarea
+              aria-label="Reason for rejecting"
               value={rejectReason}
               onChange={e => setRejectReason(e.target.value)}
-              className="w-full bg-[#121212] border border-[#3F3F46] rounded-lg p-3 text-white focus:outline-none focus:border-brand-primary font-body text-sm mb-6"
+              className="w-full bg-[#121212] border border-[#3F3F46] rounded-lg p-3 text-white focus:outline-none focus:border-orange font-body text-sm mb-6"
               rows={3}
               placeholder="E.g., Dates not available, inadequate student count..."
             />
@@ -313,14 +316,13 @@ export default function WorkshopBookingsPage() {
               </button>
               <button 
                 onClick={() => handleReject(rejectId)}
-                className="px-4 py-2 font-body text-sm font-bold bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors disabled:opacity-50 flex items-center gap-2"
+                className="px-4 py-2 font-body text-sm font-bold bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 flex items-center gap-2"
                 disabled={isLoading}
               >
                 {isLoading ? 'Rejecting...' : 'Confirm Rejection'}
               </button>
             </div>
-          </div>
-        </div>
+        </Modal>
       )}
     </div>
   )

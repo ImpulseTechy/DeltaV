@@ -1,38 +1,23 @@
 import React, { Suspense } from 'react'
 import { Check } from 'lucide-react'
 import BookingForm from '@/components/forms/BookingForm'
-import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/site'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const title = "Book a College Workshop"
-  const description = "Submit a request to book a Delta V workshop for your engineering college. ECE college workshop India, robotics workshop engineering college."
-  return {
-    title: `${title} | Delta V`,
-    description,
-    openGraph: {
-      title,
-      description,
-      images: [{ url: `/og?title=${encodeURIComponent(title)}&type=default` }],
-      type: 'website'
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [`/og?title=${encodeURIComponent(title)}&type=default`]
-    }
-  }
-}
+export const metadata = pageMetadata({
+  title: 'Book a College Workshop',
+  description: 'Request a hands-on IoT, robotics, drone or CubeSat workshop for your engineering college. Delta V brings the equipment and instructors.',
+  path: '/book-workshop',
+})
 
 export default function BookWorkshopPage() {
   return (
-    <main className="min-h-screen bg-bg-primary pt-24 pb-16">
+    <div className="min-h-screen bg-bg-primary pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-[40%_60%] gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-12">
           
           {/* LEFT SIDE: Info Panel */}
-          <div className="bg-bg-secondary rounded-lg p-8 border border-border h-fit sticky top-24 shadow-2xl">
+          <div className="bg-bg-secondary rounded-lg p-8 border border-border h-fit lg:sticky lg:top-24 shadow-2xl">
             <h1 className="font-display font-semibold text-white text-3xl sm:text-4xl leading-tight mb-4">
               Bring Delta V to Your College
             </h1>
@@ -47,22 +32,10 @@ export default function BookWorkshopPage() {
                   Equipment provided for most workshops — no procurement needed
                 </span>
               </div>
-              <div className="flex items-start gap-3">
-                <Check className="w-5 h-5 text-orange shrink-0 mt-0.5" />
-                <span className="font-body text-white text-sm leading-relaxed">
-                  AICTE co-curricular activity eligible — counts for student records
-                </span>
-              </div>
-              <div className="flex items-start gap-3">
-                <Check className="w-5 h-5 text-orange shrink-0 mt-0.5" />
-                <span className="font-body text-white text-sm leading-relaxed">
-                  Confirmed at 40+ colleges across Maharashtra and Telangana
-                </span>
-              </div>
             </div>
 
             <div className="border-t border-border pt-8">
-              <h3 className="font-mono text-orange text-[11px] mb-6 tracking-widest uppercase">WHAT HAPPENS NEXT?</h3>
+              <h2 className="font-mono text-orange text-[11px] mb-6 tracking-widest uppercase">WHAT HAPPENS NEXT?</h2>
               <div className="relative border-l-2 border-border ml-2 space-y-6 pb-2">
                 
                 <div className="relative pl-6">
@@ -97,6 +70,6 @@ export default function BookWorkshopPage() {
         </div>
 
       </div>
-    </main>
+    </div>
   )
 }
