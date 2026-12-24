@@ -2,110 +2,59 @@
   "id": "automation-engineer",
   "title": "Automation Engineer (PLC & SCADA)",
   "description": "The direct path to PLC and SCADA work: starters, sensors, ladder logic, HMI, drives, industrial networks and safety.",
-  "skills": [
-    "basic-electrical-engineering",
-    "electrical-safety",
-    "industrial-electronics",
-    "motor-starters",
-    "industrial-sensors",
-    "plc-programming",
-    "ladder-logic",
-    "vfd",
-    "structured-text",
-    "hmi",
-    "machine-safety",
-    "pid-control",
-    "modbus",
-    "scada",
-    "ethercat",
-    "opc-ua",
-    "industrial-cybersecurity",
-    "industry-40"
+  "stages": [
+    {
+      "title": "Electrical basics",
+      "goal": "Understand circuits and work safely around them.",
+      "topics": ["basic-electrical-engineering", "electrical-safety"]
+    },
+    {
+      "title": "Motors and sensors",
+      "goal": "Start and stop a motor, and read signals from a machine.",
+      "topics": ["motor-starters", "industrial-electronics", "industrial-sensors"]
+    },
+    {
+      "title": "PLC programming",
+      "goal": "Write the programs that run a machine.",
+      "topics": ["plc-programming", "ladder-logic", "structured-text"]
+    },
+    {
+      "title": "Control real machines",
+      "goal": "Set motor speed, hold a process steady and stop safely.",
+      "topics": ["vfd", "machine-safety", "pid-control"]
+    },
+    {
+      "title": "Screens and networks",
+      "goal": "Let operators see the plant, and let devices talk to each other.",
+      "topics": ["hmi", "modbus", "scada", "ethercat"]
+    },
+    {
+      "title": "The connected factory",
+      "goal": "Share plant data securely with other systems.",
+      "topics": ["opc-ua", "industrial-cybersecurity", "industry-40"]
+    }
   ],
   "connections": [
-    {
-      "source": "basic-electrical-engineering",
-      "target": "electrical-safety"
-    },
-    {
-      "source": "basic-electrical-engineering",
-      "target": "industrial-electronics"
-    },
-    {
-      "source": "electrical-safety",
-      "target": "motor-starters"
-    },
-    {
-      "source": "industrial-electronics",
-      "target": "industrial-sensors"
-    },
-    {
-      "source": "motor-starters",
-      "target": "plc-programming"
-    },
-    {
-      "source": "industrial-sensors",
-      "target": "plc-programming"
-    },
-    {
-      "source": "plc-programming",
-      "target": "ladder-logic"
-    },
-    {
-      "source": "motor-starters",
-      "target": "vfd"
-    },
-    {
-      "source": "industrial-electronics",
-      "target": "vfd"
-    },
-    {
-      "source": "ladder-logic",
-      "target": "structured-text"
-    },
-    {
-      "source": "ladder-logic",
-      "target": "hmi"
-    },
-    {
-      "source": "ladder-logic",
-      "target": "machine-safety"
-    },
-    {
-      "source": "ladder-logic",
-      "target": "pid-control"
-    },
-    {
-      "source": "ladder-logic",
-      "target": "modbus"
-    },
-    {
-      "source": "hmi",
-      "target": "scada"
-    },
-    {
-      "source": "modbus",
-      "target": "scada"
-    },
-    {
-      "source": "modbus",
-      "target": "ethercat"
-    },
-    {
-      "source": "vfd",
-      "target": "ethercat"
-    },
-    {
-      "source": "scada",
-      "target": "opc-ua"
-    },
-    {
-      "source": "scada",
-      "target": "industrial-cybersecurity"
-    },
-    {
-      "source": "opc-ua",
-      "target": "industry-40"
-    }
+    { "source": "basic-electrical-engineering", "target": "electrical-safety" },
+    { "source": "basic-electrical-engineering", "target": "industrial-electronics" },
+    { "source": "electrical-safety", "target": "motor-starters" },
+    { "source": "industrial-electronics", "target": "industrial-sensors" },
+    { "source": "motor-starters", "target": "plc-programming" },
+    { "source": "industrial-sensors", "target": "plc-programming" },
+    { "source": "plc-programming", "target": "ladder-logic" },
+    { "source": "motor-starters", "target": "vfd" },
+    { "source": "industrial-electronics", "target": "vfd" },
+    { "source": "ladder-logic", "target": "structured-text" },
+    { "source": "ladder-logic", "target": "hmi" },
+    { "source": "ladder-logic", "target": "machine-safety" },
+    { "source": "ladder-logic", "target": "pid-control" },
+    { "source": "ladder-logic", "target": "modbus" },
+    { "source": "hmi", "target": "scada" },
+    { "source": "modbus", "target": "scada" },
+    { "source": "modbus", "target": "ethercat" },
+    { "source": "vfd", "target": "ethercat" },
+    { "source": "scada", "target": "opc-ua" },
+    { "source": "scada", "target": "industrial-cybersecurity" },
+    { "source": "opc-ua", "target": "industry-40" }
   ]
 }

@@ -2,90 +2,50 @@
   "id": "electronics-engineer",
   "title": "Electronics Engineer",
   "description": "The foundation for every hardware engineer: circuits, semiconductor devices, op-amps, digital logic, measurement and your first PCB.",
-  "skills": [
-    "engineering-mathematics",
-    "basic-electrical-engineering",
-    "circuit-analysis",
-    "electronic-components",
-    "test-measurement",
-    "basic-electronics",
-    "circuit-simulation",
-    "signals-and-systems",
-    "analog-electronics",
-    "digital-electronics",
-    "op-amps",
-    "power-supplies",
-    "microcontrollers",
-    "pcb-basics"
+  "stages": [
+    {
+      "title": "Foundations",
+      "goal": "Get the maths and electrical basics that circuits need.",
+      "topics": ["engineering-mathematics", "basic-electrical-engineering"]
+    },
+    {
+      "title": "Components and circuits",
+      "goal": "Know the parts, analyse a circuit and measure it.",
+      "topics": ["electronic-components", "circuit-analysis", "test-measurement", "basic-electronics"]
+    },
+    {
+      "title": "Analog electronics",
+      "goal": "Design amplifiers and power supplies, and simulate them first.",
+      "topics": ["circuit-simulation", "analog-electronics", "op-amps", "power-supplies"]
+    },
+    {
+      "title": "Signals and digital",
+      "goal": "Work with signals and logic, and program your first chip.",
+      "topics": ["signals-and-systems", "digital-electronics", "microcontrollers"]
+    },
+    {
+      "title": "Build your own board",
+      "goal": "Turn a circuit into a real printed board.",
+      "topics": ["pcb-basics"]
+    }
   ],
   "connections": [
-    {
-      "source": "engineering-mathematics",
-      "target": "circuit-analysis"
-    },
-    {
-      "source": "basic-electrical-engineering",
-      "target": "circuit-analysis"
-    },
-    {
-      "source": "basic-electrical-engineering",
-      "target": "electronic-components"
-    },
-    {
-      "source": "basic-electrical-engineering",
-      "target": "test-measurement"
-    },
-    {
-      "source": "circuit-analysis",
-      "target": "basic-electronics"
-    },
-    {
-      "source": "electronic-components",
-      "target": "basic-electronics"
-    },
-    {
-      "source": "circuit-analysis",
-      "target": "circuit-simulation"
-    },
-    {
-      "source": "circuit-analysis",
-      "target": "signals-and-systems"
-    },
-    {
-      "source": "basic-electronics",
-      "target": "analog-electronics"
-    },
-    {
-      "source": "circuit-simulation",
-      "target": "analog-electronics"
-    },
-    {
-      "source": "basic-electronics",
-      "target": "digital-electronics"
-    },
-    {
-      "source": "analog-electronics",
-      "target": "op-amps"
-    },
-    {
-      "source": "analog-electronics",
-      "target": "power-supplies"
-    },
-    {
-      "source": "digital-electronics",
-      "target": "microcontrollers"
-    },
-    {
-      "source": "power-supplies",
-      "target": "pcb-basics"
-    },
-    {
-      "source": "digital-electronics",
-      "target": "pcb-basics"
-    },
-    {
-      "source": "test-measurement",
-      "target": "pcb-basics"
-    }
+    { "source": "engineering-mathematics", "target": "circuit-analysis" },
+    { "source": "basic-electrical-engineering", "target": "circuit-analysis" },
+    { "source": "basic-electrical-engineering", "target": "electronic-components" },
+    { "source": "basic-electrical-engineering", "target": "test-measurement" },
+    { "source": "circuit-analysis", "target": "basic-electronics" },
+    { "source": "electronic-components", "target": "basic-electronics" },
+    { "source": "circuit-analysis", "target": "circuit-simulation" },
+    { "source": "circuit-analysis", "target": "signals-and-systems" },
+    { "source": "basic-electronics", "target": "analog-electronics" },
+    { "source": "circuit-simulation", "target": "analog-electronics" },
+    { "source": "basic-electronics", "target": "digital-electronics" },
+    { "source": "analog-electronics", "target": "op-amps" },
+    { "source": "analog-electronics", "target": "power-supplies" },
+    { "source": "digital-electronics", "target": "microcontrollers" },
+    { "source": "power-supplies", "target": "pcb-basics" },
+    { "source": "digital-electronics", "target": "pcb-basics" },
+    { "source": "test-measurement", "target": "pcb-basics" }
   ]
 }

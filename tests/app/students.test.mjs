@@ -90,7 +90,7 @@ test('roadmap progress is saved, imported and shown', async () => {
   assert.equal((await save({ nodeId: 'nope' })).status, 400)
   assert.equal((await save({ nodeId: 'x', roadmapSlug: '__proto__' })).status, 400)
 
-  const [first, second, third] = JSON.parse(readFileSync('src/data/roadmaps/iot-engineer.json', 'utf8')).skills
+  const [first, second, third] = JSON.parse(readFileSync('src/data/roadmaps/iot-engineer.json', 'utf8')).stages[0].topics
   assert.equal((await save({ nodeId: first })).status, 200)
   const imported = await request('POST', '/api/roadmaps/progress/bulk-import', {
     user: asha, body: { roadmapSlug: 'iot-engineer', progress: { [first]: 'in_progress', [second]: 'done', [third]: 'in_progress', junk: 'done' } },
@@ -98,7 +98,7 @@ test('roadmap progress is saved, imported and shown', async () => {
   assert.equal(imported.status, 200)
   const saved = await sql(`select node_id, status from roadmap_progress where user_id = '${asha}'`)
   assert.deepEqual(Object.fromEntries(saved.map((r) => [r.node_id, r.status])), { [first]: 'done', [second]: 'done', [third]: 'in_progress' })
-  assert.match(visibleText((await get('/dashboard', asha)).html), /IoT Engineer 2 \/ \d+ topics completed/)
+  assert.match(visibleText((await get('/dashboard', asha)).html), /IoT Engineer 2 \/ \d+ steps done/)
 })
 
 test('the waitlist keeps one row per person and reports failures', async () => {

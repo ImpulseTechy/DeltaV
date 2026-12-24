@@ -87,6 +87,12 @@ test('unknown pages are 404 and retired roadmaps redirect', async () => {
   }
 })
 
+test('a roadmap can be read from top to bottom without JavaScript', async () => {
+  const page = await text('/roadmaps/iot-engineer')
+  const found = ['Start: Electronics', 'Make a small board', 'Connect with Wi-Fi first', 'Pick one.', 'Learn the idea, then one platform', 'Finish line'].map((part) => page.indexOf(part))
+  assert.ok(found.every((at, i) => at > (found[i - 1] ?? -1)), String(found))
+})
+
 test('a wrong address leads somewhere useful', async () => {
   const { status, html } = await get('/no-such-page')
   assert.equal(status, 404)

@@ -4,12 +4,11 @@ import React from 'react'
 import { usePathname } from 'next/navigation'
 
 const isAppArea = (path: string) => /^\/(dashboard|admin)(\/|$)/.test(path)
-const isRoadmap = (path: string) => path.startsWith('/roadmaps/')
 
 /** The site header, plus the space it covers. Areas with their own header do not get a second one. */
 export function SiteHeader({ children }: { children: React.ReactNode }) {
   const path = usePathname()
-  if (isAppArea(path) || isRoadmap(path)) return null
+  if (isAppArea(path)) return null
   return (
     <>
       {children}

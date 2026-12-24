@@ -2,77 +2,48 @@
   "id": "computer-vision-engineer",
   "title": "Computer Vision Engineer",
   "description": "Teach machines to see: Python, OpenCV, cameras, deep learning, object detection and running models on small devices.",
-  "skills": [
-    "python",
-    "engineering-mathematics",
-    "opencv",
-    "image-processing",
-    "camera-calibration",
-    "machine-learning-basics",
-    "deep-learning",
-    "cnn",
-    "dataset-annotation",
-    "yolo",
-    "edge-ai",
-    "nvidia-jetson",
-    "raspberry-pi-vision"
+  "stages": [
+    {
+      "title": "Python and maths",
+      "goal": "Get the two tools you will use every day.",
+      "topics": ["python", "engineering-mathematics"]
+    },
+    {
+      "title": "Work with images",
+      "goal": "Load, clean and measure images in code.",
+      "topics": ["opencv", "image-processing", "camera-calibration"]
+    },
+    {
+      "title": "Machine learning",
+      "goal": "Train models that learn from examples.",
+      "topics": ["machine-learning-basics", "deep-learning", "cnn"]
+    },
+    {
+      "title": "Detect objects",
+      "goal": "Prepare your own data and train a detector on it.",
+      "topics": ["dataset-annotation", "yolo"]
+    },
+    {
+      "title": "Run it on a device",
+      "goal": "Move your model from a laptop to a small computer.",
+      "topics": ["edge-ai"],
+      "pickOne": ["nvidia-jetson", "raspberry-pi-vision"]
+    }
   ],
   "connections": [
-    {
-      "source": "python",
-      "target": "opencv"
-    },
-    {
-      "source": "opencv",
-      "target": "image-processing"
-    },
-    {
-      "source": "image-processing",
-      "target": "camera-calibration"
-    },
-    {
-      "source": "engineering-mathematics",
-      "target": "camera-calibration"
-    },
-    {
-      "source": "python",
-      "target": "machine-learning-basics"
-    },
-    {
-      "source": "engineering-mathematics",
-      "target": "machine-learning-basics"
-    },
-    {
-      "source": "machine-learning-basics",
-      "target": "deep-learning"
-    },
-    {
-      "source": "deep-learning",
-      "target": "cnn"
-    },
-    {
-      "source": "image-processing",
-      "target": "cnn"
-    },
-    {
-      "source": "cnn",
-      "target": "dataset-annotation"
-    },
-    {
-      "source": "dataset-annotation",
-      "target": "yolo"
-    },
-    {
-      "source": "yolo",
-      "target": "edge-ai"
-    },
-    {
-      "source": "edge-ai",
-      "target": "nvidia-jetson"
-    },
-    {
-      "source": "edge-ai",
-      "target": "raspberry-pi-vision"
-    }
+    { "source": "python", "target": "opencv" },
+    { "source": "opencv", "target": "image-processing" },
+    { "source": "image-processing", "target": "camera-calibration" },
+    { "source": "engineering-mathematics", "target": "camera-calibration" },
+    { "source": "python", "target": "machine-learning-basics" },
+    { "source": "engineering-mathematics", "target": "machine-learning-basics" },
+    { "source": "machine-learning-basics", "target": "deep-learning" },
+    { "source": "deep-learning", "target": "cnn" },
+    { "source": "image-processing", "target": "cnn" },
+    { "source": "cnn", "target": "dataset-annotation" },
+    { "source": "dataset-annotation", "target": "yolo" },
+    { "source": "yolo", "target": "edge-ai" },
+    { "source": "edge-ai", "target": "nvidia-jetson" },
+    { "source": "edge-ai", "target": "raspberry-pi-vision" }
   ]
 }

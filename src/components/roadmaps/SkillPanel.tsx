@@ -2,25 +2,24 @@ import Link from 'next/link'
 import React, { useState } from 'react'
 import {
   X, CheckCircle, ExternalLink, BookOpen, Video, FileText, ChevronDown, ChevronRight,
-  Lock, PlayCircle, Book, Lightbulb, PenTool, Clock, FlaskConical, GraduationCap, Wrench,
+  ArrowRight, PlayCircle, Book, Lightbulb, PenTool, Clock, FlaskConical, GraduationCap, Wrench,
 } from 'lucide-react'
-import { useEscape } from '@/lib/hooks/useEscape'
 import type { Resource, ResourceKind, Skill, SkillDifficulty } from '@/types/skills'
 
-type TopicLink = { id: string; title: string }
+type TopicLink = { id: string; title: string; done: boolean }
 
 interface SkillPanelProps {
-  skill: Skill | null
-  status: 'locked' | 'available' | 'in_progress' | 'completed' | 'mastered'
-  isOpen: boolean
+  skill: Skill
+  isDone: boolean
+  onDoneChange: (done: boolean) => void
   onClose: () => void
-  onStatusChange: (status: 'in_progress' | 'completed') => void
+  onOpenTopic: (topicId: string) => void
+  /** The topics this one builds on. */
+  learnFirst: TopicLink[]
+  /** The next unfinished step of the roadmap. */
+  next: { name: string; open: () => void } | null
   /** Set for visitors who are not signed in: their progress stays in this browser. */
   signInHref?: string
-  onNavigateToSkill: (skillId: string) => void
-  /** The topics directly before and after this one in the roadmap. */
-  before: TopicLink[]
-  after: TopicLink[]
 }
 
 const Section = ({ title, children, defaultOpen = true }: { title: string, children: React.ReactNode, defaultOpen?: boolean }) => {
@@ -98,42 +97,14 @@ const BulletList = ({ items, icon: Icon }: { items: string[], icon: React.Elemen
   </ul>
 )
 
-const TopicButtons = ({ topics, onOpen }: { topics: TopicLink[], onOpen: (id: string) => void }) => (
-  <div className="flex flex-wrap gap-2">
-    {topics.map(({ id, title }) => (
-      <button
-        key={id}
-        onClick={() => onOpen(id)}
-        className="px-4 py-2 rounded-lg bg-[#18181B] border border-[#27272A] hover:border-orange text-white text-[13px] font-medium transition-colors"
-      >
-        {title}
-      </button>
-    ))}
-  </div>
-)
-
-const SmallHeading = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="font-display text-[13px] font-semibold text-[#A1A1AA] uppercase tracking-widest mb-3">{children}</h3>
-)
-
 export default function SkillPanel({
-  skill, status, isOpen, onClose, onStatusChange, onNavigateToSkill, before, after, signInHref,
+  skill, isDone, onDoneChange, onClose, onOpenTopic, learnFirst, next, signInHref,
 }: SkillPanelProps) {
-  useEscape(isOpen, onClose)
-  if (!skill) return null
-
-  const isDone = status === 'completed' || status === 'mastered'
   const labs = skill.resources.filter((r) => r.kind === 'lab')
   const others = skill.resources.filter((r) => r.kind !== 'lab')
 
   return (
-    <div
-      role="region"
-      aria-label={skill.title}
-      className={`fixed top-[60px] right-0 h-[calc(100dvh-60px)] w-full md:w-[480px] lg:w-[550px] bg-[#0A0E1A] border-l border-[#27272A] shadow-[-10px_0_40px_rgba(0,0,0,0.7)] transform transition-transform duration-300 ease-in-out z-[1000] flex flex-col ${
-        isOpen ? 'translate-x-0' : 'translate-x-full'
-      }`}
-    >
+    <div className="h-full bg-[#0D0D0D] flex flex-col">
       <div className="flex-none p-6 border-b border-[#27272A] bg-[#0D0D0D] flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2 min-w-0">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white leading-tight">{skill.title}</h2>
@@ -154,10 +125,20 @@ export default function SkillPanel({
 
       {/* The key starts each topic at the top, with its sections in their first state. */}
       <div key={skill.id} className="flex-1 overflow-y-auto p-4 md:p-6 flex flex-col custom-scrollbar">
-        {before.length > 0 && (
+        {learnFirst.length > 0 && (
           <div className="shrink-0 mb-6">
-            <SmallHeading>Learn first</SmallHeading>
-            <TopicButtons topics={before} onOpen={onNavigateToSkill} />
+            <h3 className="font-body text-sm font-semibold text-[#A1A1AA] mb-3">Learn first</h3>
+            <div className="flex flex-wrap gap-2">
+              {learnFirst.map(({ id, title, done }) => (
+                <button
+                  key={id}
+                  onClick={() => onOpenTopic(id)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#18181B] border border-[#27272A] hover:border-orange text-white text-[13px] font-medium transition-colors"
+                >
+                  {done && <CheckCircle aria-label="Done:" className="w-4 h-4 text-[#4ADE80]" />} {title}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
@@ -217,31 +198,28 @@ export default function SkillPanel({
             {others.map((r) => <ResourceCard key={r.url} {...r} />)}
           </div>
         </Section>
-
-        {after.length > 0 && (
-          <div className="shrink-0 mb-2">
-            <SmallHeading>Continue with</SmallHeading>
-            <TopicButtons topics={after} onOpen={onNavigateToSkill} />
-          </div>
-        )}
       </div>
 
       <div className="flex-none p-4 md:px-6 border-t border-[#27272A] bg-[#0D0D0D]">
-        {status === 'locked' ? (
-          <div className="w-full py-3.5 px-4 rounded-xl bg-[#18181B] border border-[#27272A] flex items-center justify-center gap-2 text-[#A1A1AA] font-body text-[14px] text-center">
-            <Lock className="shrink-0 w-4 h-4" /> Complete the “Learn first” topics to mark this one
-          </div>
+        {isDone ? (
+          <>
+            <div className="flex items-center justify-between gap-3 font-body text-[14px]">
+              <span className="flex items-center gap-2 font-semibold text-[#4ADE80]"><CheckCircle className="w-5 h-5" /> Done</span>
+              <button onClick={() => onDoneChange(false)} className="py-1 text-[#A1A1AA] underline hover:text-white">Mark as not done</button>
+            </div>
+            <button
+              onClick={next ? next.open : onClose}
+              className="mt-3 w-full py-3.5 px-4 rounded-xl font-body font-bold text-[15px] flex items-center justify-center gap-2 transition-colors bg-orange hover:bg-orange-light text-black"
+            >
+              {next ? <>Next: {next.name} <ArrowRight className="shrink-0 w-4 h-4" /></> : 'Roadmap finished'}
+            </button>
+          </>
         ) : (
           <button
-            onClick={() => onStatusChange(isDone ? 'in_progress' : 'completed')}
-            className={`w-full py-3.5 rounded-xl font-body font-bold text-[15px] flex items-center justify-center gap-2 transition-colors ${
-              isDone
-                ? 'bg-[#18181B] text-[#D4D4D8] border border-[#3F3F46] hover:bg-[#27272A]'
-                : 'bg-orange hover:bg-[#FF9D5C] text-black'
-            }`}
+            onClick={() => onDoneChange(true)}
+            className="w-full py-3.5 rounded-xl font-body font-bold text-[15px] flex items-center justify-center gap-2 transition-colors bg-orange hover:bg-orange-light text-black"
           >
-            <CheckCircle className="w-5 h-5" />
-            {isDone ? 'Mark as Incomplete' : 'Mark Skill as Completed'}
+            <CheckCircle className="w-5 h-5" /> Mark as done
           </button>
         )}
         {isDone && signInHref && (

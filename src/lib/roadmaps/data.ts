@@ -11,17 +11,14 @@ import robotics from '@/data/roadmaps/robotics-engineer.json'
 import vlsi from '@/data/roadmaps/vlsi-engineer.json'
 
 /** Every roadmap that is live, by URL slug. */
-export const ROADMAPS: Record<string, CareerPath> = {
-  'eee-automation': eee,
-  'electronics-engineer': electronics,
-  'embedded-systems-engineer': embedded,
-  'iot-engineer': iot,
-  'robotics-engineer': robotics,
-  'automation-engineer': automation,
-  'pcb-design-engineer': pcb,
-  'vlsi-engineer': vlsi,
-  'computer-vision-engineer': computerVision,
-}
+export const ROADMAPS: Record<string, CareerPath> = Object.fromEntries(
+  [eee, electronics, embedded, iot, robotics, automation, pcb, vlsi, computerVision].map(
+    (roadmap: Omit<CareerPath, 'skills'>) => [
+      roadmap.id,
+      { ...roadmap, skills: roadmap.stages.flatMap((s) => [...s.topics, ...(s.pickOne ?? [])]) },
+    ],
+  ),
+)
 
 export function getRoadmap(slug: unknown): CareerPath | null {
   return typeof slug === 'string' && Object.hasOwn(ROADMAPS, slug) ? ROADMAPS[slug] : null

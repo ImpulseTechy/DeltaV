@@ -2,88 +2,50 @@
   "id": "pcb-design-engineer",
   "title": "PCB Design Engineer",
   "description": "Go from an idea to a tested board: schematic, footprints, layout, signal and power integrity, EMC and manufacturing.",
-  "skills": [
-    "electronic-components",
-    "circuit-design",
-    "schematic-design",
-    "kicad",
-    "altium-designer",
-    "easyeda",
-    "footprints-libraries",
-    "pcb-rules",
-    "pcb-layout",
-    "stackup-impedance",
-    "power-integrity",
-    "signal-integrity",
-    "emi-emc",
-    "manufacturing",
-    "assembly",
-    "testing"
+  "stages": [
+    {
+      "title": "Circuits first",
+      "goal": "Know the parts and design a circuit that works.",
+      "topics": ["electronic-components", "circuit-design"]
+    },
+    {
+      "title": "Draw the schematic",
+      "goal": "Learn to draw it properly, using one design tool.",
+      "topics": ["schematic-design"],
+      "pickOne": ["kicad", "altium-designer", "easyeda"]
+    },
+    {
+      "title": "Lay out the board",
+      "goal": "Place the parts and route the tracks.",
+      "topics": ["footprints-libraries", "pcb-rules", "pcb-layout"]
+    },
+    {
+      "title": "Get it made",
+      "goal": "Order it, solder it and prove that it works.",
+      "topics": ["manufacturing", "assembly", "testing"]
+    },
+    {
+      "title": "High-speed design",
+      "goal": "Design fast boards that stay quiet and reliable.",
+      "topics": ["stackup-impedance", "signal-integrity", "power-integrity", "emi-emc"]
+    }
   ],
   "connections": [
-    {
-      "source": "electronic-components",
-      "target": "circuit-design"
-    },
-    {
-      "source": "circuit-design",
-      "target": "schematic-design"
-    },
-    {
-      "source": "schematic-design",
-      "target": "kicad"
-    },
-    {
-      "source": "schematic-design",
-      "target": "altium-designer"
-    },
-    {
-      "source": "schematic-design",
-      "target": "easyeda"
-    },
-    {
-      "source": "schematic-design",
-      "target": "footprints-libraries"
-    },
-    {
-      "source": "footprints-libraries",
-      "target": "pcb-rules"
-    },
-    {
-      "source": "pcb-rules",
-      "target": "pcb-layout"
-    },
-    {
-      "source": "pcb-layout",
-      "target": "stackup-impedance"
-    },
-    {
-      "source": "stackup-impedance",
-      "target": "power-integrity"
-    },
-    {
-      "source": "stackup-impedance",
-      "target": "signal-integrity"
-    },
-    {
-      "source": "signal-integrity",
-      "target": "emi-emc"
-    },
-    {
-      "source": "power-integrity",
-      "target": "emi-emc"
-    },
-    {
-      "source": "pcb-layout",
-      "target": "manufacturing"
-    },
-    {
-      "source": "manufacturing",
-      "target": "assembly"
-    },
-    {
-      "source": "assembly",
-      "target": "testing"
-    }
+    { "source": "electronic-components", "target": "circuit-design" },
+    { "source": "circuit-design", "target": "schematic-design" },
+    { "source": "schematic-design", "target": "kicad" },
+    { "source": "schematic-design", "target": "altium-designer" },
+    { "source": "schematic-design", "target": "easyeda" },
+    { "source": "schematic-design", "target": "footprints-libraries" },
+    { "source": "footprints-libraries", "target": "pcb-rules" },
+    { "source": "pcb-rules", "target": "pcb-layout" },
+    { "source": "pcb-layout", "target": "stackup-impedance" },
+    { "source": "stackup-impedance", "target": "power-integrity" },
+    { "source": "stackup-impedance", "target": "signal-integrity" },
+    { "source": "signal-integrity", "target": "emi-emc" },
+    { "source": "power-integrity", "target": "emi-emc" },
+    { "source": "pcb-layout", "target": "manufacturing" },
+    { "source": "manufacturing", "target": "assembly" },
+    { "source": "assembly", "target": "testing" }
   ]
 }

@@ -5,6 +5,7 @@ import GuestSync from '@/components/roadmaps/GuestSync'
 import { getMyEnrollments, titleFromSlug, cohortProgress } from '@/lib/data/enrollments'
 import { getNextSession, countCompletedSessions } from '@/lib/data/classroom'
 import { ROADMAPS } from '@/lib/roadmaps/data'
+import { roadmapSteps } from '@/lib/roadmaps/steps'
 import { formatDateTime } from '@/lib/dates'
 
 export const dynamic = 'force-dynamic'
@@ -27,19 +28,21 @@ export default async function DashboardPage() {
   const { data: progressRows } = user
     ? await supabase
         .from('roadmap_progress')
-        .select('roadmap_slug, status')
+        .select('roadmap_slug, node_id, status')
         .eq('user_id', user.id)
         .in('status', ['in_progress', 'done'])
     : { data: [] }
   const roadmapStats = Object.entries(ROADMAPS)
     .map(([slug, roadmap]) => {
       const rows = (progressRows ?? []).filter((r) => r.roadmap_slug === slug)
+      const finished = new Set(rows.filter((r) => r.status === 'done').map((r) => r.node_id))
+      const { done, total } = roadmapSteps(roadmap, (id) => finished.has(id))
       return {
         slug,
         title: roadmap.title,
-        total: roadmap.skills.length,
+        total,
         started: rows.length > 0,
-        completed: rows.filter((r) => r.status === 'done').length,
+        completed: done,
       }
     })
     .filter((stat) => stat.started)
@@ -198,7 +201,7 @@ export default async function DashboardPage() {
                     </div>
                     
                     <div className="flex justify-between items-center mb-4">
-                      <span className="font-mono text-[12px] text-text-muted">{stat.completed} / {stat.total} topics completed</span>
+                      <span className="font-mono text-[12px] text-text-muted">{stat.completed} / {stat.total} steps done</span>
                       <span className="font-mono text-[12px] text-orange">{pct}% done</span>
                     </div>
                     

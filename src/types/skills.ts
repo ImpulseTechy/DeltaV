@@ -35,10 +35,22 @@ export interface CareerPathConnection {
   target: string
 }
 
+/** A numbered part of a roadmap. Its topics are listed in the order to learn them. */
+export interface RoadmapStage {
+  title: string
+  /** What the student can do after it, in one line. */
+  goal: string
+  topics: string[]
+  /** Options shown after the topics. Finishing any one of them is enough. */
+  pickOne?: string[]
+}
+
 export interface CareerPath {
   id: string
   title: string
   description: string
+  stages: RoadmapStage[]
+  /** Every topic, in the order of the stages. */
   skills: string[]
   connections: CareerPathConnection[]
 }

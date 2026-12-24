@@ -1,7 +1,9 @@
 import React from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { Cpu, Wifi, Settings, Bot, Microchip, Gauge, type LucideIcon } from 'lucide-react'
-import { ROADMAPS, roadmapSkills } from '@/lib/roadmaps/data'
+import { ROADMAPS } from '@/lib/roadmaps/data'
+import { getSkill } from '@/data/skills/registry'
+import { roadmapSteps, studyHours } from '@/lib/roadmaps/steps'
 import { pageMetadata } from '@/lib/site'
 import Button from '@/components/ui/Button'
 import ComingSoonCard from '@/components/roadmaps/ComingSoonCard'
@@ -35,8 +37,9 @@ const liveRoadmaps = Object.values(ROADMAPS).map((roadmap) => ({
   icon: ICONS[roadmap.id] ?? Cpu,
   title: roadmap.title,
   description: roadmap.description,
-  totalNodes: roadmap.skills.length,
-  hours: roadmapSkills(roadmap).reduce((sum, skill) => sum + skill.hours, 0),
+  stages: roadmap.stages.length,
+  steps: roadmapSteps(roadmap, () => false).total,
+  hours: studyHours(roadmap.stages, (id) => getSkill(id)?.hours ?? 0),
 }))
 
 const comingSoonRoadmaps = [
@@ -66,17 +69,15 @@ export default async function RoadmapsPage() {
   const userProgress: Record<string, number> = {}
   if (user) {
     try {
-      await Promise.all(
-        liveRoadmaps.map(async (r) => {
-          const { count } = await supabase
-            .from('roadmap_progress')
-            .select('*', { count: 'exact', head: true })
-            .eq('user_id', user.id)
-            .eq('roadmap_slug', r.id)
-            .eq('status', 'done')
-          userProgress[r.id] = count || 0
-        })
-      )
+      const { data: rows } = await supabase
+        .from('roadmap_progress')
+        .select('roadmap_slug, node_id')
+        .eq('user_id', user.id)
+        .eq('status', 'done')
+      const finished = new Set(rows?.map((r) => `${r.roadmap_slug} ${r.node_id}`))
+      for (const [slug, roadmap] of Object.entries(ROADMAPS)) {
+        userProgress[slug] = roadmapSteps(roadmap, (id) => finished.has(`${slug} ${id}`)).done
+      }
     } catch (err) {
       console.warn('[RoadmapsPage] Could not fetch user progress:', err)
     }
@@ -139,7 +140,7 @@ export default async function RoadmapsPage() {
           {liveRoadmapsWithCounts.map((roadmap) => {
             const Icon = roadmap.icon
             const progress = user ? (userProgress[roadmap.id] || 0) : null
-            const progressPercent = progress !== null ? Math.round((progress / roadmap.totalNodes) * 100) : 0
+            const progressPercent = progress !== null ? Math.round((progress / roadmap.steps) * 100) : 0
             
             return (
               <div key={roadmap.id} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-6 flex flex-col hover:border-orange/50 transition-colors">
@@ -160,8 +161,8 @@ export default async function RoadmapsPage() {
                 
                 <div className="border-t border-[#3F3F46] pt-4 mt-auto mb-4 flex justify-between items-center text-xs font-body text-[#A1A1AA]">
                   <div className="flex flex-col gap-1">
-                    <span className="text-white font-medium">{roadmap.totalNodes}</span>
-                    <span className="text-text-muted">Topics</span>
+                    <span className="text-white font-medium">{roadmap.stages} stages</span>
+                    <span className="text-text-muted">{roadmap.steps} steps</span>
                   </div>
                   {roadmap.studentCount > 0 && (
                     <div className="flex flex-col gap-1">
@@ -184,7 +185,7 @@ export default async function RoadmapsPage() {
                       ></div>
                     </div>
                     <div className="text-right font-mono text-[12px] text-text-muted">
-                      {progress} / {roadmap.totalNodes} topics
+                      {progress} / {roadmap.steps} steps done
                     </div>
                   </div>
                 )}

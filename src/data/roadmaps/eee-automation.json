@@ -2,400 +2,157 @@
   "id": "eee-automation",
   "title": "EEE Industrial Automation",
   "description": "From electrical basics, machines and switchgear to PLC, HMI, SCADA, drives and Industry 4.0, with hands-on lab exercises.",
-  "skills": [
-    "basic-electrical-engineering",
-    "electrical-safety",
-    "electrical-measurements",
-    "circuit-theory",
-    "three-phase-systems",
-    "control-systems-basics",
-    "power-electronics",
-    "transformers",
-    "ac-dc-machines",
-    "power-systems-basics",
-    "earthing",
-    "industrial-wiring",
-    "mcbs-mccbs",
-    "relays",
-    "contactors",
-    "overload-relays",
-    "motor-starters",
-    "motor-protection",
-    "control-panels",
-    "industrial-sensors",
-    "proximity-sensors",
-    "photoelectric-sensors",
-    "limit-switches",
-    "pressure-sensors",
-    "plc-fundamentals",
-    "plc-hardware",
-    "digital-inputs-outputs",
-    "analog-inputs-outputs",
-    "ladder-logic",
-    "timers-counters",
-    "pid-control",
-    "machine-safety",
-    "introduction-to-hmi",
-    "screen-design",
-    "buttons-indicators",
-    "alarms-recipes",
-    "communication",
-    "rs232-rs485",
-    "modbus-rtu",
-    "profibus",
-    "modbus-tcp",
-    "profinet",
-    "scada-basics",
-    "architecture",
-    "tag-database",
-    "vfd-basics",
-    "motor-speed-control",
-    "parameter-configuration",
-    "servo-motors",
-    "servo-drives",
-    "motion-controllers",
-    "commissioning",
-    "industrial-iot",
-    "edge-computing",
-    "digital-twin",
-    "smart-factory",
-    "manufacturing-automation",
-    "power-plant-automation",
-    "automotive-automation",
-    "pharmaceutical-automation"
+  "stages": [
+    {
+      "title": "Electrical basics",
+      "goal": "Understand circuits, measure them and work safely.",
+      "topics": ["basic-electrical-engineering", "electrical-safety", "electrical-measurements", "circuit-theory"]
+    },
+    {
+      "title": "Power and machines",
+      "goal": "See how power reaches a motor and turns it.",
+      "topics": ["three-phase-systems", "transformers", "ac-dc-machines", "power-systems-basics"]
+    },
+    {
+      "title": "Wiring and protection",
+      "goal": "Wire an installation that trips safely on a fault.",
+      "topics": ["earthing", "industrial-wiring", "mcbs-mccbs"]
+    },
+    {
+      "title": "Motor control panels",
+      "goal": "Build the panel that starts, stops and protects a motor.",
+      "topics": ["relays", "contactors", "overload-relays", "motor-starters", "motor-protection", "control-panels"]
+    },
+    {
+      "title": "Sensors",
+      "goal": "Choose and connect the sensors a machine needs.",
+      "topics": ["industrial-sensors", "proximity-sensors", "photoelectric-sensors", "limit-switches", "pressure-sensors"]
+    },
+    {
+      "title": "PLC programming",
+      "goal": "Replace relay wiring with a program.",
+      "topics": ["plc-fundamentals", "plc-hardware", "digital-inputs-outputs", "analog-inputs-outputs", "ladder-logic", "timers-counters"]
+    },
+    {
+      "title": "Control and safety",
+      "goal": "Hold a process steady and make the machine safe.",
+      "topics": ["control-systems-basics", "pid-control", "machine-safety"]
+    },
+    {
+      "title": "Operator screens (HMI)",
+      "goal": "Design screens that operators can use without help.",
+      "topics": ["introduction-to-hmi", "screen-design", "buttons-indicators", "alarms-recipes"]
+    },
+    {
+      "title": "Industrial networks",
+      "goal": "Connect PLCs, drives and sensors to each other.",
+      "topics": ["communication", "rs232-rs485", "modbus-rtu", "modbus-tcp", "profibus", "profinet"]
+    },
+    {
+      "title": "SCADA",
+      "goal": "Watch and control a whole plant from one place.",
+      "topics": ["scada-basics", "architecture", "tag-database"]
+    },
+    {
+      "title": "Drives and motion",
+      "goal": "Control speed and position, then commission the system.",
+      "topics": ["power-electronics", "vfd-basics", "motor-speed-control", "parameter-configuration", "servo-motors", "servo-drives", "motion-controllers", "commissioning"]
+    },
+    {
+      "title": "The smart factory",
+      "goal": "Use plant data to improve how the plant runs.",
+      "topics": ["industrial-iot", "edge-computing", "digital-twin", "smart-factory"]
+    },
+    {
+      "title": "Choose your industry",
+      "goal": "See how everything fits together in the industry you want to join.",
+      "topics": [],
+      "pickOne": ["manufacturing-automation", "power-plant-automation", "automotive-automation", "pharmaceutical-automation"]
+    }
   ],
   "connections": [
-    {
-      "source": "basic-electrical-engineering",
-      "target": "electrical-safety"
-    },
-    {
-      "source": "basic-electrical-engineering",
-      "target": "electrical-measurements"
-    },
-    {
-      "source": "basic-electrical-engineering",
-      "target": "circuit-theory"
-    },
-    {
-      "source": "circuit-theory",
-      "target": "three-phase-systems"
-    },
-    {
-      "source": "circuit-theory",
-      "target": "control-systems-basics"
-    },
-    {
-      "source": "circuit-theory",
-      "target": "power-electronics"
-    },
-    {
-      "source": "three-phase-systems",
-      "target": "transformers"
-    },
-    {
-      "source": "transformers",
-      "target": "ac-dc-machines"
-    },
-    {
-      "source": "transformers",
-      "target": "power-systems-basics"
-    },
-    {
-      "source": "electrical-safety",
-      "target": "earthing"
-    },
-    {
-      "source": "three-phase-systems",
-      "target": "earthing"
-    },
-    {
-      "source": "electrical-safety",
-      "target": "industrial-wiring"
-    },
-    {
-      "source": "electrical-measurements",
-      "target": "industrial-wiring"
-    },
-    {
-      "source": "electrical-safety",
-      "target": "mcbs-mccbs"
-    },
-    {
-      "source": "three-phase-systems",
-      "target": "mcbs-mccbs"
-    },
-    {
-      "source": "industrial-wiring",
-      "target": "relays"
-    },
-    {
-      "source": "relays",
-      "target": "contactors"
-    },
-    {
-      "source": "contactors",
-      "target": "overload-relays"
-    },
-    {
-      "source": "ac-dc-machines",
-      "target": "overload-relays"
-    },
-    {
-      "source": "overload-relays",
-      "target": "motor-starters"
-    },
-    {
-      "source": "mcbs-mccbs",
-      "target": "motor-starters"
-    },
-    {
-      "source": "motor-starters",
-      "target": "motor-protection"
-    },
-    {
-      "source": "motor-protection",
-      "target": "control-panels"
-    },
-    {
-      "source": "earthing",
-      "target": "control-panels"
-    },
-    {
-      "source": "electrical-measurements",
-      "target": "industrial-sensors"
-    },
-    {
-      "source": "industrial-sensors",
-      "target": "proximity-sensors"
-    },
-    {
-      "source": "industrial-sensors",
-      "target": "photoelectric-sensors"
-    },
-    {
-      "source": "industrial-sensors",
-      "target": "limit-switches"
-    },
-    {
-      "source": "industrial-sensors",
-      "target": "pressure-sensors"
-    },
-    {
-      "source": "relays",
-      "target": "plc-fundamentals"
-    },
-    {
-      "source": "industrial-sensors",
-      "target": "plc-fundamentals"
-    },
-    {
-      "source": "plc-fundamentals",
-      "target": "plc-hardware"
-    },
-    {
-      "source": "plc-hardware",
-      "target": "digital-inputs-outputs"
-    },
-    {
-      "source": "proximity-sensors",
-      "target": "digital-inputs-outputs"
-    },
-    {
-      "source": "plc-hardware",
-      "target": "analog-inputs-outputs"
-    },
-    {
-      "source": "pressure-sensors",
-      "target": "analog-inputs-outputs"
-    },
-    {
-      "source": "digital-inputs-outputs",
-      "target": "ladder-logic"
-    },
-    {
-      "source": "ladder-logic",
-      "target": "timers-counters"
-    },
-    {
-      "source": "timers-counters",
-      "target": "pid-control"
-    },
-    {
-      "source": "analog-inputs-outputs",
-      "target": "pid-control"
-    },
-    {
-      "source": "control-systems-basics",
-      "target": "pid-control"
-    },
-    {
-      "source": "timers-counters",
-      "target": "machine-safety"
-    },
-    {
-      "source": "motor-starters",
-      "target": "machine-safety"
-    },
-    {
-      "source": "timers-counters",
-      "target": "introduction-to-hmi"
-    },
-    {
-      "source": "introduction-to-hmi",
-      "target": "screen-design"
-    },
-    {
-      "source": "screen-design",
-      "target": "buttons-indicators"
-    },
-    {
-      "source": "screen-design",
-      "target": "alarms-recipes"
-    },
-    {
-      "source": "plc-hardware",
-      "target": "communication"
-    },
-    {
-      "source": "communication",
-      "target": "rs232-rs485"
-    },
-    {
-      "source": "rs232-rs485",
-      "target": "modbus-rtu"
-    },
-    {
-      "source": "rs232-rs485",
-      "target": "profibus"
-    },
-    {
-      "source": "modbus-rtu",
-      "target": "modbus-tcp"
-    },
-    {
-      "source": "modbus-tcp",
-      "target": "profinet"
-    },
-    {
-      "source": "introduction-to-hmi",
-      "target": "scada-basics"
-    },
-    {
-      "source": "scada-basics",
-      "target": "architecture"
-    },
-    {
-      "source": "communication",
-      "target": "architecture"
-    },
-    {
-      "source": "architecture",
-      "target": "tag-database"
-    },
-    {
-      "source": "power-electronics",
-      "target": "vfd-basics"
-    },
-    {
-      "source": "motor-starters",
-      "target": "vfd-basics"
-    },
-    {
-      "source": "vfd-basics",
-      "target": "motor-speed-control"
-    },
-    {
-      "source": "motor-speed-control",
-      "target": "parameter-configuration"
-    },
-    {
-      "source": "motor-speed-control",
-      "target": "servo-motors"
-    },
-    {
-      "source": "control-systems-basics",
-      "target": "servo-motors"
-    },
-    {
-      "source": "servo-motors",
-      "target": "servo-drives"
-    },
-    {
-      "source": "servo-drives",
-      "target": "motion-controllers"
-    },
-    {
-      "source": "ladder-logic",
-      "target": "motion-controllers"
-    },
-    {
-      "source": "control-panels",
-      "target": "commissioning"
-    },
-    {
-      "source": "parameter-configuration",
-      "target": "commissioning"
-    },
-    {
-      "source": "machine-safety",
-      "target": "commissioning"
-    },
-    {
-      "source": "tag-database",
-      "target": "industrial-iot"
-    },
-    {
-      "source": "modbus-tcp",
-      "target": "industrial-iot"
-    },
-    {
-      "source": "industrial-iot",
-      "target": "edge-computing"
-    },
-    {
-      "source": "industrial-iot",
-      "target": "digital-twin"
-    },
-    {
-      "source": "industrial-iot",
-      "target": "smart-factory"
-    },
-    {
-      "source": "architecture",
-      "target": "manufacturing-automation"
-    },
-    {
-      "source": "machine-safety",
-      "target": "manufacturing-automation"
-    },
-    {
-      "source": "architecture",
-      "target": "power-plant-automation"
-    },
-    {
-      "source": "pid-control",
-      "target": "power-plant-automation"
-    },
-    {
-      "source": "power-systems-basics",
-      "target": "power-plant-automation"
-    },
-    {
-      "source": "motion-controllers",
-      "target": "automotive-automation"
-    },
-    {
-      "source": "profinet",
-      "target": "automotive-automation"
-    },
-    {
-      "source": "alarms-recipes",
-      "target": "pharmaceutical-automation"
-    },
-    {
-      "source": "architecture",
-      "target": "pharmaceutical-automation"
-    }
+    { "source": "basic-electrical-engineering", "target": "electrical-safety" },
+    { "source": "basic-electrical-engineering", "target": "electrical-measurements" },
+    { "source": "basic-electrical-engineering", "target": "circuit-theory" },
+    { "source": "circuit-theory", "target": "three-phase-systems" },
+    { "source": "circuit-theory", "target": "control-systems-basics" },
+    { "source": "circuit-theory", "target": "power-electronics" },
+    { "source": "three-phase-systems", "target": "transformers" },
+    { "source": "transformers", "target": "ac-dc-machines" },
+    { "source": "transformers", "target": "power-systems-basics" },
+    { "source": "electrical-safety", "target": "earthing" },
+    { "source": "three-phase-systems", "target": "earthing" },
+    { "source": "electrical-safety", "target": "industrial-wiring" },
+    { "source": "electrical-measurements", "target": "industrial-wiring" },
+    { "source": "electrical-safety", "target": "mcbs-mccbs" },
+    { "source": "three-phase-systems", "target": "mcbs-mccbs" },
+    { "source": "industrial-wiring", "target": "relays" },
+    { "source": "relays", "target": "contactors" },
+    { "source": "contactors", "target": "overload-relays" },
+    { "source": "ac-dc-machines", "target": "overload-relays" },
+    { "source": "overload-relays", "target": "motor-starters" },
+    { "source": "mcbs-mccbs", "target": "motor-starters" },
+    { "source": "motor-starters", "target": "motor-protection" },
+    { "source": "motor-protection", "target": "control-panels" },
+    { "source": "earthing", "target": "control-panels" },
+    { "source": "electrical-measurements", "target": "industrial-sensors" },
+    { "source": "industrial-sensors", "target": "proximity-sensors" },
+    { "source": "industrial-sensors", "target": "photoelectric-sensors" },
+    { "source": "industrial-sensors", "target": "limit-switches" },
+    { "source": "industrial-sensors", "target": "pressure-sensors" },
+    { "source": "relays", "target": "plc-fundamentals" },
+    { "source": "industrial-sensors", "target": "plc-fundamentals" },
+    { "source": "plc-fundamentals", "target": "plc-hardware" },
+    { "source": "plc-hardware", "target": "digital-inputs-outputs" },
+    { "source": "proximity-sensors", "target": "digital-inputs-outputs" },
+    { "source": "plc-hardware", "target": "analog-inputs-outputs" },
+    { "source": "pressure-sensors", "target": "analog-inputs-outputs" },
+    { "source": "digital-inputs-outputs", "target": "ladder-logic" },
+    { "source": "ladder-logic", "target": "timers-counters" },
+    { "source": "timers-counters", "target": "pid-control" },
+    { "source": "analog-inputs-outputs", "target": "pid-control" },
+    { "source": "control-systems-basics", "target": "pid-control" },
+    { "source": "timers-counters", "target": "machine-safety" },
+    { "source": "motor-starters", "target": "machine-safety" },
+    { "source": "timers-counters", "target": "introduction-to-hmi" },
+    { "source": "introduction-to-hmi", "target": "screen-design" },
+    { "source": "screen-design", "target": "buttons-indicators" },
+    { "source": "screen-design", "target": "alarms-recipes" },
+    { "source": "plc-hardware", "target": "communication" },
+    { "source": "communication", "target": "rs232-rs485" },
+    { "source": "rs232-rs485", "target": "modbus-rtu" },
+    { "source": "rs232-rs485", "target": "profibus" },
+    { "source": "modbus-rtu", "target": "modbus-tcp" },
+    { "source": "modbus-tcp", "target": "profinet" },
+    { "source": "introduction-to-hmi", "target": "scada-basics" },
+    { "source": "scada-basics", "target": "architecture" },
+    { "source": "communication", "target": "architecture" },
+    { "source": "architecture", "target": "tag-database" },
+    { "source": "power-electronics", "target": "vfd-basics" },
+    { "source": "motor-starters", "target": "vfd-basics" },
+    { "source": "vfd-basics", "target": "motor-speed-control" },
+    { "source": "motor-speed-control", "target": "parameter-configuration" },
+    { "source": "motor-speed-control", "target": "servo-motors" },
+    { "source": "control-systems-basics", "target": "servo-motors" },
+    { "source": "servo-motors", "target": "servo-drives" },
+    { "source": "servo-drives", "target": "motion-controllers" },
+    { "source": "ladder-logic", "target": "motion-controllers" },
+    { "source": "control-panels", "target": "commissioning" },
+    { "source": "parameter-configuration", "target": "commissioning" },
+    { "source": "machine-safety", "target": "commissioning" },
+    { "source": "tag-database", "target": "industrial-iot" },
+    { "source": "modbus-tcp", "target": "industrial-iot" },
+    { "source": "industrial-iot", "target": "edge-computing" },
+    { "source": "industrial-iot", "target": "digital-twin" },
+    { "source": "industrial-iot", "target": "smart-factory" },
+    { "source": "architecture", "target": "manufacturing-automation" },
+    { "source": "machine-safety", "target": "manufacturing-automation" },
+    { "source": "architecture", "target": "power-plant-automation" },
+    { "source": "pid-control", "target": "power-plant-automation" },
+    { "source": "power-systems-basics", "target": "power-plant-automation" },
+    { "source": "motion-controllers", "target": "automotive-automation" },
+    { "source": "profinet", "target": "automotive-automation" },
+    { "source": "alarms-recipes", "target": "pharmaceutical-automation" },
+    { "source": "architecture", "target": "pharmaceutical-automation" }
   ]
 }
