@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Delta V
 
-## Getting Started
+The website of Delta V: live online courses, college workshops, career roadmaps and verifiable certificates for ECE and EEE students. Live at [www.deltav.in](https://www.deltav.in).
 
-First, run the development server:
+Built with Next.js (App Router), React, TypeScript and Tailwind CSS. Supabase holds the data and sign-in, Razorpay takes payments, Resend sends email, and Vercel hosts it.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Run it on your computer
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+You need Node.js 22.18 or newer and a Supabase project for development. Do not use the live one.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill it in. [INTERN_SETUP.md](INTERN_SETUP.md) explains where each value comes from.
+3. Set up the database: on a **new, empty** project, run `supabase_schema.sql`, then every file in `supabase/migrations` in name order. Never run `supabase_schema.sql` on a live project.
+4. `npm run dev`, then open http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Checks
 
-## Learn More
+| Command | What it does | Time |
+|---|---|---|
+| `npm run lint` | Code style and common mistakes | seconds |
+| `npm run typecheck` | Types | seconds |
+| `npm test` | Rules, content, and database security on a throwaway Postgres | about 1 second |
+| `npm run test:app` | Starts the site against fake services and tests payments, refunds, bookings, certificates and every public page | about 30 seconds |
 
-To learn more about Next.js, take a look at the following resources:
+None of them need keys, and none can reach a real service. Stop `npm run dev` before `npm run test:app`: only one copy of the site can run from this folder. GitHub runs all of them on every pull request.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things are
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | What is there |
+|---|---|
+| `src/app` | Pages, and the API under `src/app/api` |
+| `src/proxy.ts` | Sends visitors away from `/admin` and `/dashboard` |
+| `src/lib/data/catalog.ts` | The built-in courses |
+| `src/app/workshops/[slug]/page.tsx` | Workshop content |
+| `src/data` | Roadmaps and their topics |
+| `src/lib/validations` | Rules for everything people submit |
+| `supabase/migrations` | Database changes, in order |
+| `tests` | Automated tests |
 
-## Deploy on Vercel
+## Common jobs
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Open a batch:** Admin > Courses > Schedule cohort. A course shows "Admissions Open" only while a batch is set to enrolling, has not ended and has seats left.
+- **Add a course:** Admin > Courses > New Course. It gets a page and joins the course list and sitemap once published.
+- **Add a syllabus:** fill in `learnItems` and `syllabus` for the course in `src/lib/data/catalog.ts`. Sections with nothing in them stay hidden.
+- **Add roadmap resources:** put a real `https://` link in `src/data/skills/registry.ts`. Entries with `#` as the link are hidden. Do not run `generate_roadmaps.js` afterwards: it overwrites that file.
+- **Change the database:** add a new file to `supabase/migrations` that is safe to run twice. `npm test` picks it up.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Going live
+
+Vercel deploys `main`. If a change includes a new migration, run it on the live database **before** merging.

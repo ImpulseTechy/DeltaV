@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { formatDate } from '@/lib/dates'
 
 export type OpenCohort = {
   id: string
@@ -61,12 +62,19 @@ export async function getOpenCohorts(supabase: SupabaseClient, courseIds: string
 }
 
 export function formatCohortDates(start: string, end: string) {
-  const s = new Date(start)
-  const e = new Date(end)
-  const sameYear = s.getFullYear() === e.getFullYear()
-  const fmt = (d: Date, withYear: boolean) =>
-    d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', ...(withYear ? { year: 'numeric' } : {}) })
-  return `${fmt(s, !sameYear)} – ${fmt(e, true)}`
+  const sameYear = start.slice(0, 4) === end.slice(0, 4)
+  const from = formatDate(start, { day: 'numeric', month: 'short', ...(sameYear ? {} : { year: 'numeric' }) })
+  return `${from} – ${formatDate(end)}`
+}
+
+/** Course ids an admin has set to draft (service role: RLS hides drafts from the public). */
+export async function getDraftCourseIds(): Promise<Set<string>> {
+  try {
+    const { data } = await createAdminClient().from('courses').select('id').eq('status', 'draft')
+    return new Set((data ?? []).map((c) => c.id))
+  } catch {
+    return new Set()
+  }
 }
 
 /** True when an admin has set the course to draft (service role: RLS hides drafts from the public). */

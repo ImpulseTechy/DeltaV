@@ -2,8 +2,10 @@ import React, { useState } from 'react'
 import { 
   X, CheckCircle, ExternalLink, BookOpen, Video, Code, FileText, 
   ChevronRight, Lock, ChevronDown, PlayCircle, Book, Lightbulb, PenTool,
-  MessageSquare, Award, Clock
+  MessageSquare, Clock
 } from 'lucide-react'
+import { useEscape } from '@/lib/hooks/useEscape'
+import { usableResources } from '@/lib/roadmaps/resources'
 import { Skill, SkillDifficulty } from '@/types/skills'
 
 interface SkillPanelProps {
@@ -21,13 +23,14 @@ const Section = ({ title, children, defaultOpen = true }: { title: string, child
   const [isOpen, setIsOpen] = useState(defaultOpen)
   return (
     <section className="shrink-0 mb-6 border border-[#27272A] rounded-xl bg-[#121212] overflow-hidden">
-      <button 
+      <h3><button 
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-5 py-4 flex items-center justify-between bg-[#18181B] hover:bg-[#27272A] transition-colors"
+        aria-expanded={isOpen}
+        className="w-full px-5 py-4 flex items-center justify-between bg-[#18181B] hover:bg-[#27272A] transition-colors focus-visible:-outline-offset-2"
       >
-        <h3 className="font-display text-[14px] font-semibold text-white tracking-wide">{title}</h3>
+        <span className="font-display text-[16px] font-semibold text-white tracking-wide">{title}</span>
         <ChevronDown className={`w-4 h-4 text-[#A1A1AA] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-      </button>
+      </button></h3>
       {isOpen && (
         <div className="p-5 border-t border-[#27272A]">
           {children}
@@ -59,14 +62,12 @@ interface PremiumCardProps {
   time?: string
   description?: string
   url?: string
-  onClick?: (ev: React.MouseEvent<HTMLAnchorElement>) => void
 }
 
-const PremiumCard = ({ icon: Icon, title, platform, difficulty, time, description, url, onClick }: PremiumCardProps) => (
-  <a 
-    href={url} target="_blank" rel="noopener noreferrer" onClick={onClick}
-    className="shrink-0 group flex flex-col gap-3 p-4 rounded-lg bg-[#1A1A1A] border border-[#27272A] hover:border-orange hover:shadow-[0_0_15px_rgba(255,107,0,0.15)] transition-all cursor-pointer"
-  >
+const PremiumCard = ({ icon: Icon, title, platform, difficulty, time, description, url }: PremiumCardProps) => {
+  const cls = 'shrink-0 group flex flex-col gap-3 p-4 rounded-lg bg-[#1A1A1A] border border-[#27272A]'
+  const body = (
+    <>
     <div className="flex justify-between items-start">
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded bg-[#27272A] flex items-center justify-center group-hover:bg-orange/20 group-hover:text-orange transition-colors text-[#A1A1AA]">
@@ -77,15 +78,27 @@ const PremiumCard = ({ icon: Icon, title, platform, difficulty, time, descriptio
           <span className="text-[12px] text-[#A1A1AA]">{platform}</span>
         </div>
       </div>
-      <ExternalLink className="w-4 h-4 text-[#52525B] group-hover:text-orange transition-colors" />
+      {url && <ExternalLink className="w-4 h-4 text-text-muted group-hover:text-orange transition-colors" />}
     </div>
     <div className="flex items-center gap-2 mt-1">
       <DifficultyBadge difficulty={difficulty} />
       {time && <span className="flex items-center gap-1 text-[11px] font-mono text-[#A1A1AA]"><Clock className="w-3 h-3" /> {time}</span>}
     </div>
     {description && <p className="text-[13px] text-[#D4D4D8] line-clamp-2 mt-1 leading-relaxed">{description}</p>}
-  </a>
-)
+    </>
+  )
+  // Without a link it is a plain card, not something that looks clickable.
+  return url ? (
+    <a
+      href={url} target="_blank" rel="noopener noreferrer"
+      className={`${cls} hover:border-orange hover:shadow-[0_0_15px_rgba(255,107,0,0.15)] transition-all`}
+    >
+      {body}
+    </a>
+  ) : (
+    <div className={cls}>{body}</div>
+  )
+}
 
 export default function SkillPanel({
   skill,
@@ -96,16 +109,19 @@ export default function SkillPanel({
   onNavigateToSkill,
   getSkillData
 }: SkillPanelProps) {
+  useEscape(isOpen, onClose)
   if (!skill) return null
 
   const isLocked = status === 'locked'
-  const res = skill.resources
+  const res = usableResources(skill.resources)
 
   // Helper to trace prerequisites
   const prereqChain = skill.prerequisites ? [...skill.prerequisites, skill.id] : [skill.id]
 
   return (
     <div
+      role="region"
+      aria-label={skill.title}
       className={`fixed top-[60px] right-0 h-[calc(100vh-60px)] w-full md:w-[480px] lg:w-[550px] bg-[#0A0E1A] border-l border-[#27272A] shadow-[-10px_0_40px_rgba(0,0,0,0.7)] transform transition-transform duration-300 ease-in-out z-[1000] flex flex-col ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
       }`}
@@ -126,7 +142,7 @@ export default function SkillPanel({
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-[#A1A1AA] hover:text-white bg-[#1A1A1A] border border-[#27272A] transition-colors rounded-full hover:bg-[#27272A]"
+            className="p-2 text-[#A1A1AA] hover:text-white bg-[#1A1A1A] border border-[#27272A] transition-colors rounded-full hover:bg-[#27272A]" aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
@@ -215,17 +231,16 @@ export default function SkillPanel({
           <div className="flex flex-col gap-4 relative">
             <div className="absolute left-[15px] top-4 bottom-4 w-0.5 bg-[#27272A]" />
             {[
-              { label: 'Learn the theory', icon: BookOpen, hasData: !!res?.blogs || !!skill.theory },
-              { label: 'Watch video courses', icon: Video, hasData: !!res?.videos },
-              { label: 'Read documentation', icon: FileText, hasData: !!res?.documentation },
-              { label: 'Try interactive simulations', icon: PlayCircle, hasData: !!res?.simulations },
-              { label: 'Complete practice exercises', icon: Code, hasData: !!res?.exercises },
-              { label: 'Build a mini project', icon: PenTool, hasData: !!res?.projects },
-              { label: 'Review interview questions', icon: MessageSquare, hasData: !!res?.interviewQuestions },
-              { label: 'Take the quiz', icon: Award, hasData: !!res?.quiz }
-            ].map((step, i) => (
-              <div key={i} className={`flex items-center gap-4 relative z-10 ${step.hasData ? 'opacity-100' : 'opacity-40 grayscale'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step.hasData ? 'bg-orange text-black shadow-[0_0_10px_rgba(255,107,0,0.3)]' : 'bg-[#27272A] text-[#52525B]'}`}>
+              { label: 'Learn the theory', icon: BookOpen, hasData: res.blogs.length > 0 || !!skill.theory },
+              { label: 'Watch video courses', icon: Video, hasData: res.videos.length > 0 },
+              { label: 'Read documentation', icon: FileText, hasData: res.documentation.length > 0 },
+              { label: 'Try interactive simulations', icon: PlayCircle, hasData: res.simulations.length > 0 },
+              { label: 'Complete practice exercises', icon: Code, hasData: res.exercises.length > 0 },
+              { label: 'Build a mini project', icon: PenTool, hasData: res.projects.length > 0 },
+              { label: 'Review interview questions', icon: MessageSquare, hasData: res.interviewQuestions.length > 0 }
+            ].filter((step) => step.hasData).map((step, i) => (
+              <div key={i} className="flex items-center gap-4 relative z-10">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center bg-orange text-black shadow-[0_0_10px_rgba(255,107,0,0.3)]">
                   <step.icon className="w-4 h-4" />
                 </div>
                 <span className="font-medium text-[14px] text-white">{step.label}</span>
@@ -235,7 +250,7 @@ export default function SkillPanel({
         </Section>
 
         {/* Resource Cards */}
-        {res?.videos && res.videos.length > 0 && (
+        {res.videos.length > 0 && (
           <Section title="📺 Video Courses">
             <div className="flex flex-col gap-3">
               {res.videos.map(v => <PremiumCard key={v.id} icon={Video} {...v} />)}
@@ -243,7 +258,7 @@ export default function SkillPanel({
           </Section>
         )}
 
-        {res?.books && res.books.length > 0 && (
+        {res.books.length > 0 && (
           <Section title="📘 Books">
             <div className="flex flex-col gap-3">
               {res.books.map(b => <PremiumCard key={b.id} icon={Book} platform={b.author} {...b} />)}
@@ -251,7 +266,7 @@ export default function SkillPanel({
           </Section>
         )}
 
-        {res?.documentation && res.documentation.length > 0 && (
+        {res.documentation.length > 0 && (
           <Section title="🌐 Official Documentation">
             <div className="flex flex-col gap-3">
               {res.documentation.map(d => <PremiumCard key={d.id} icon={FileText} {...d} />)}
@@ -259,7 +274,7 @@ export default function SkillPanel({
           </Section>
         )}
 
-        {res?.simulations && res.simulations.length > 0 && (
+        {res.simulations.length > 0 && (
           <Section title="🧪 Interactive Simulations">
             <div className="flex flex-col gap-3">
               {res.simulations.map(s => <PremiumCard key={s.id} icon={PlayCircle} {...s} />)}
@@ -267,15 +282,15 @@ export default function SkillPanel({
           </Section>
         )}
 
-        {res?.exercises && res.exercises.length > 0 && (
+        {res.exercises.length > 0 && (
           <Section title="💻 Practice Exercises">
             <div className="flex flex-col gap-3">
-              {res.exercises.map(e => <PremiumCard key={e.id} icon={Code} {...e} onClick={(ev: React.MouseEvent<HTMLAnchorElement>) => { ev.preventDefault(); alert('Exercise IDE coming soon!') }} />)}
+              {res.exercises.map(e => <PremiumCard key={e.id} icon={Code} {...e} />)}
             </div>
           </Section>
         )}
 
-        {res?.projects && res.projects.length > 0 && (
+        {res.projects.length > 0 && (
           <Section title="🚀 Mini Projects">
             <div className="flex flex-col gap-3">
               {res.projects.map(p => <PremiumCard key={p.id} icon={PenTool} platform={`Requires: ${p.requiredSkills?.join(', ')}`} {...p} />)}
@@ -283,7 +298,7 @@ export default function SkillPanel({
           </Section>
         )}
 
-        {res?.interviewQuestions && res.interviewQuestions.length > 0 && (
+        {res.interviewQuestions.length > 0 && (
           <Section title="🎙️ Interview Preparation">
             <div className="flex flex-col gap-3">
               {res.interviewQuestions.map(iq => (
@@ -337,7 +352,7 @@ export default function SkillPanel({
             {status === 'completed' || status === 'mastered' ? 'Mark as Incomplete' : 'Mark Skill as Completed'}
           </button>
         ) : (
-          <div className="w-full py-4 rounded-xl bg-[#18181B] border border-[#27272A] flex items-center justify-center gap-2 text-[#52525B] font-body text-[15px] cursor-not-allowed">
+          <div className="w-full py-4 rounded-xl bg-[#18181B] border border-[#27272A] flex items-center justify-center gap-2 text-text-muted font-body text-[15px] cursor-not-allowed">
             <Lock className="w-5 h-5" /> Locked (Complete prerequisites first)
           </div>
         )}

@@ -7,6 +7,8 @@ interface SectionHeadingProps {
   subtitle?: string
   className?: string
   id?: string
+  /** Use h1 when this is the page's main title. */
+  as?: 'h1' | 'h2'
 }
 
 export default function SectionHeading({
@@ -15,15 +17,16 @@ export default function SectionHeading({
   subtitle,
   className,
   id,
+  as: Heading = 'h2',
 }: SectionHeadingProps) {
   return (
     <div className={clsx('flex flex-col mb-10', className)} id={id}>
       <span className="font-mono text-[11px] text-orange tracking-widest uppercase mb-2">
         {label}
       </span>
-      <h2 className="font-display text-3xl md:text-4xl text-white font-semibold leading-tight mb-2">
+      <Heading className="font-display text-3xl md:text-4xl text-white font-semibold leading-tight mb-2">
         {title}
-      </h2>
+      </Heading>
       {subtitle && (
         <p className="font-body text-base text-text-secondary max-w-2xl leading-relaxed">
           {subtitle}

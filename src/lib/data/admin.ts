@@ -40,13 +40,13 @@ export async function adminCertificates() {
   const admin = createAdminClient()
   const { data, error } = await admin
     .from('certificates')
-    .select('id, user_id, cohort_id, cert_id, issue_date, revoked')
+    .select('id, user_id, cohort_id, student_name, cert_id, issue_date, revoked')
     .order('issue_date', { ascending: false })
   if (error) throw error
   const [names, titles] = await Promise.all([profileNames(admin, data.map((c) => c.user_id)), courseTitles(admin)])
   return data.map((c) => ({
     id: c.id,
-    student_name: names.get(c.user_id) ?? 'Unknown',
+    student_name: c.student_name || names.get(c.user_id) || 'Unknown',
     course_name: titles.get(c.cohort_id) ?? c.cohort_id,
     issue_date: c.issue_date,
     cert_id: c.cert_id,
@@ -170,6 +170,55 @@ export async function adminCohortDetail(cohortId: string) {
     materials: materials.data ?? [],
     announcements: announcements.data ?? [],
   }
+}
+
+export type AdminUser = {
+  id: string
+  name: string
+  email: string
+  college: string | null
+  year: string | null
+  branch: string | null
+  role: string
+  created_at: string
+  enrollments: number
+}
+
+export async function adminUsers(): Promise<AdminUser[]> {
+  const admin = createAdminClient()
+  const { data, error } = await admin
+    .from('profiles')
+    .select('id, name, full_name, email, college, year, branch, role, created_at')
+    .order('created_at', { ascending: false })
+    .limit(1000)
+  if (error) throw error
+
+  const { data: enrollments, error: enrollError } = await admin
+    .from('enrollments')
+    .select('user_id')
+    .neq('status', 'suspended')
+  if (enrollError) throw enrollError
+  const counts = new Map<string, number>()
+  for (const e of enrollments) counts.set(e.user_id, (counts.get(e.user_id) ?? 0) + 1)
+
+  return data.map(({ full_name, ...u }) => ({
+    ...u,
+    name: full_name || u.name || '',
+    email: u.email ?? '',
+    enrollments: counts.get(u.id) ?? 0,
+  }))
+}
+
+export type AdminWaitlistEntry = { id: string; email: string; course_id: string; created_at: string }
+
+export async function adminWaitlist(): Promise<AdminWaitlistEntry[]> {
+  const { data, error } = await createAdminClient()
+    .from('course_waitlist')
+    .select('id, email, course_id, created_at')
+    .order('created_at', { ascending: false })
+    .limit(1000)
+  if (error) throw error
+  return data
 }
 
 export async function adminOverview() {

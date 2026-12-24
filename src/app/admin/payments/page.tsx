@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { Download } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
+import { formatDateTime } from '@/lib/dates'
 import { useToast } from '@/components/ui/Toast'
 import { useAdminData } from '@/lib/data/useAdminData'
 
@@ -15,6 +16,8 @@ type Payment = {
   status: 'created' | 'captured' | 'failed' | 'refunded'
   created_at: string
 }
+
+const STAMP: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }
 
 export default function PaymentsManagerPage() {
   const { data: payments, loading, error: loadError } = useAdminData<Payment>('payments')
@@ -38,7 +41,7 @@ export default function PaymentsManagerPage() {
         `"${p.razorpay_order_id}"`,
         p.amount,
         p.status,
-        `"${new Date(p.created_at).toLocaleString()}"`
+        `"${formatDateTime(p.created_at, STAMP)}"`
       ].join(','))
     ].join('\n')
 
@@ -59,14 +62,15 @@ export default function PaymentsManagerPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-heading font-semibold text-3xl text-white">Payment Logs</h1>
+          <h1 className="font-display font-semibold text-3xl text-white">Payment Logs</h1>
           <p className="font-body text-[#A1A1AA] mt-1">View and export transaction history</p>
         </div>
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <select 
+            aria-label="Filter by status"
             value={filter}
             onChange={(e) => setFilter(e.target.value as typeof filter)}
-            className="bg-[#1A1A1A] border border-[#3F3F46] text-white text-sm rounded-lg focus:ring-brand-primary focus:border-brand-primary p-2.5 outline-none"
+            className="bg-[#1A1A1A] border border-[#3F3F46] text-white text-sm rounded-lg focus:ring-orange focus:border-orange p-2.5 outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="captured">Captured (Success)</option>
@@ -83,7 +87,7 @@ export default function PaymentsManagerPage() {
       </div>
 
       <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Payments table">
           <table className="w-full text-left font-body text-sm">
             <thead className="bg-[#121212] text-[#A1A1AA]">
               <tr>
@@ -121,7 +125,7 @@ export default function PaymentsManagerPage() {
                         {row.status.toUpperCase()}
                       </Badge>
                     </td>
-                    <td className="px-6 py-4 text-[#A1A1AA]">{new Date(row.created_at).toLocaleString()}</td>
+                    <td className="px-6 py-4 text-[#A1A1AA]">{formatDateTime(row.created_at, STAMP)}</td>
                   </tr>
                 ))
               )}

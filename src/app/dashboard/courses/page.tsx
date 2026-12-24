@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { getMyEnrollments, titleFromSlug, cohortProgress } from '@/lib/data/enrollments'
+import { formatDate } from '@/lib/dates'
 
 export const metadata = {
   title: 'My Courses | Delta V',
@@ -38,15 +39,15 @@ export default async function MyCoursesPage() {
             const courseId = enrollment.cohorts?.course_id
             const title = enrollment.cohorts?.courses?.title || titleFromSlug(courseId)
             const startDate = enrollment.cohorts?.start_date
-              ? new Date(enrollment.cohorts.start_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+              ? formatDate(enrollment.cohorts.start_date)
               : 'TBA'
             const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
             
             return (
               <div key={enrollment.id} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col">
-                <h3 className="font-display font-semibold text-white text-2xl mb-1 line-clamp-2">
+                <h2 className="font-display font-semibold text-white text-2xl mb-1 line-clamp-2">
                   {title}
-                </h3>
+                </h2>
                 <p className="font-body text-[#A1A1AA] text-sm mb-6">
                   Cohort started {startDate}
                 </p>

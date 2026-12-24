@@ -23,7 +23,7 @@ export default async function ClassroomPage({ params }: Props) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   const myEnrollments = user ? await getMyEnrollments(supabase, user.id) : []
-  const enrollments = myEnrollments.filter((e) => e.cohorts?.course_id === slug && e.status !== 'suspended')
+  const enrollments = myEnrollments.filter((e) => e.cohorts?.course_id === slug)
 
   if (enrollments.length === 0) {
     // User is not enrolled in this course

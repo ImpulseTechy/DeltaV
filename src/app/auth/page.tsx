@@ -194,7 +194,7 @@ function AuthContent() {
 
   return (
     <div className="min-h-screen flex items-start justify-center pt-20 px-4 bg-[#121212]">
-      <div className="w-full max-w-[420px] bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-8 shadow-xl">
+      <div className="w-full max-w-[420px] bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-6 sm:p-8 shadow-xl">
         <div className="flex flex-col items-center mb-8">
           <div className="text-orange text-3xl font-display font-bold flex items-center gap-2 mb-4">
             <span className="text-4xl">Δ</span> DELTA V
@@ -245,7 +245,7 @@ function AuthContent() {
             <Button
               type="button"
               variant="ghost"
-              className="w-full bg-white hover:bg-gray-100 text-[#121212] border-[#3F3F46] !font-medium"
+              className="w-full !bg-white hover:!bg-gray-100 !text-[#121212] !border-[#3F3F46]"
               onClick={handleGoogleSignIn}
               disabled={isLoading}
             >
@@ -280,7 +280,7 @@ function AuthContent() {
                 <span className="text-white font-medium">{email}</span>
               </p>
 
-              <div className="flex justify-center gap-2 mb-2">
+              <div role="group" aria-label="8-digit code" className="flex justify-center gap-1 sm:gap-2 mb-2">
                 {otp.map((digit, index) => (
                   <input
                     key={index}
@@ -288,6 +288,7 @@ function AuthContent() {
                       inputRefs.current[index] = el
                     }}
                     type="text"
+                    aria-label={`Digit ${index + 1}`}
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     maxLength={1}
@@ -296,7 +297,7 @@ function AuthContent() {
                     onKeyDown={(e) => handleKeyDown(index, e)}
                     onPaste={handlePaste}
                     disabled={isLoading}
-                    className="w-[44px] h-[52px] bg-[#242424] border border-[#3F3F46] rounded-md text-white text-xl text-center font-semibold focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50"
+                    className="flex-1 min-w-0 max-w-[44px] h-[52px] bg-[#242424] border border-[#3F3F46] rounded-md text-white text-xl text-center font-semibold focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50"
                   />
                 ))}
               </div>

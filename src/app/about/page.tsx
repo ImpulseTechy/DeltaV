@@ -1,33 +1,19 @@
 import React from 'react'
-import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/site'
 import SectionHeading from '@/components/ui/SectionHeading'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const title = "About Delta V"
-  const description = "Delta V is an Orbital Research Lab brand dedicated to bringing hands-on engineering education to ECE and EEE students across India."
-  return {
-    title: `${title} | Delta V`,
-    description,
-    openGraph: {
-      title,
-      description,
-      images: [{ url: `/og?title=${encodeURIComponent(title)}&type=default` }],
-      type: 'website'
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [`/og?title=${encodeURIComponent(title)}&type=default`]
-    }
-  }
-}
+export const metadata = pageMetadata({
+  title: 'About Delta V',
+  description: 'Delta V is an Orbital Research Lab brand dedicated to bringing hands-on engineering education to ECE and EEE students across India.',
+  path: '/about',
+})
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-bg-primary pt-24 pb-16">
+    <div className="min-h-screen bg-bg-primary pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading 
+        <SectionHeading
+          as="h1"
           label="OUR MISSION" 
           title="Bridging the gap between theory and industry." 
           subtitle="Delta V provides world-class hands-on education for the next generation of hardware engineers."
@@ -42,6 +28,6 @@ export default function AboutPage() {
           </p>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

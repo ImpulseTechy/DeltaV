@@ -1,4 +1,6 @@
 import { adminOverview } from '@/lib/data/admin'
+import { requireAdminPage } from '@/lib/auth/requireAdmin'
+import { formatDate } from '@/lib/dates'
 import Link from 'next/link'
 import { ArrowRight, AlertTriangle } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
@@ -10,13 +12,13 @@ export const metadata = {
 }
 
 export default async function AdminOverviewPage() {
-  // AdminLayout has already verified the caller is an admin.
+  await requireAdminPage()
   const { metrics, recentEnrollments } = await adminOverview()
 
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-heading font-semibold text-3xl text-white">Overview</h1>
+        <h1 className="font-display font-semibold text-3xl text-white">Overview</h1>
         <p className="font-body text-[#A1A1AA] mt-1">Delta V Platform Analytics</p>
       </div>
 
@@ -60,9 +62,9 @@ export default async function AdminOverviewPage() {
       {/* Recent Enrollments Table */}
       <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl overflow-hidden">
         <div className="px-6 py-5 border-b border-[#3F3F46]">
-          <h2 className="font-heading font-semibold text-xl text-white">Recent Enrollments</h2>
+          <h2 className="font-display font-semibold text-xl text-white">Recent Enrollments</h2>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Recent enrollments table">
           <table className="w-full text-left font-body text-sm">
             <thead className="bg-[#121212] text-[#A1A1AA]">
               <tr>
@@ -82,7 +84,7 @@ export default async function AdminOverviewPage() {
                   <td className="px-6 py-4 text-white">{row.student}</td>
                   <td className="px-6 py-4 text-[#D4D4D8]">{row.course}</td>
                   <td className="px-6 py-4 text-[#D4D4D8]">₹{row.amount.toLocaleString('en-IN')}</td>
-                  <td className="px-6 py-4 text-[#A1A1AA]">{new Date(row.date).toLocaleDateString()}</td>
+                  <td className="px-6 py-4 text-[#A1A1AA]">{formatDate(row.date)}</td>
                   <td className="px-6 py-4">
                     <Badge variant={row.status === 'active' ? 'success' : 'default'}>
                       {row.status.toUpperCase()}
@@ -101,7 +103,7 @@ export default async function AdminOverviewPage() {
 function MetricCard({ label, value }: { label: string, value: string }) {
   return (
     <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col justify-center">
-      <div className="font-heading font-semibold text-[2.5rem] leading-none text-white tracking-wide">
+      <div className="font-display font-semibold text-[2.5rem] leading-none text-white tracking-wide">
         {value}
       </div>
       <div className="font-body text-[13px] text-[#A1A1AA] mt-2 font-medium uppercase tracking-wider">

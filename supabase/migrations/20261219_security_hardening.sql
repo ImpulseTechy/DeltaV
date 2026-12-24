@@ -94,6 +94,7 @@ drop policy if exists "Allow insert on checkout (webhook service-level updates)"
 ---------------------------------------------------------------------
 drop policy if exists "Allow service role updates" on public.payments;
 drop policy if exists "Allow public inserts (for checkouts)" on public.payments;
+drop policy if exists "Users insert own pending payment" on public.payments;
 create policy "Users insert own pending payment" on public.payments
   for insert with check (auth.uid() = user_id and status = 'created');
 
@@ -140,6 +141,7 @@ drop policy if exists "Users manage own progress" on public.roadmap_progress;
 drop policy if exists "Service role full access on progress" on public.roadmap_progress;
 create policy "Users manage own progress" on public.roadmap_progress
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists "Admins read all progress" on public.roadmap_progress;
 create policy "Admins read all progress" on public.roadmap_progress
   for select using (public.is_admin());
 

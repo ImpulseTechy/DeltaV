@@ -1,9 +1,11 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CheckCircle2 } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import Accordion from '@/components/ui/Accordion'
 import Button from '@/components/ui/Button'
+import { formatDate } from '@/lib/dates'
+import { pageMetadata, shorten } from '@/lib/site'
 import { isPlaceholder, publishable } from '@/lib/content/placeholder'
 
 // Hardcoded Workshop Data
@@ -12,11 +14,11 @@ type WorkshopContent = {
   heading: string
   tagline: string
   topicTag: string
-  duration: string
-  stats: { workshopsDone: string; avgStudents: string; rating: string }
-  learningOutcomes: string[]
+  // Everything below is optional: the page hides what has not been confirmed yet.
+  duration?: string
+  learningOutcomes?: string[]
   challenge?: string[]
-  agenda: { time: string; task: string; duration: string }[]
+  agenda?: { time: string; task: string; duration: string }[]
   whoShouldAttend?: string
   equipment?: { type: string; desc: string }[]
   certificateMsg?: string
@@ -29,11 +31,6 @@ const WORKSHOPS: Record<string, WorkshopContent> = {
     tagline: 'Students build a complete IoT sensor node. From wiring to cloud dashboard in 6 hours.',
     topicTag: 'ECE/EEE',
     duration: '1 day / 6 hrs',
-    stats: {
-      workshopsDone: '40+ workshops',
-      avgStudents: '35 avg students',
-      rating: '4.8/5 rating',
-    },
     learningOutcomes: [
       'Wire ESP32 to DHT22, ultrasonic, and PIR sensors',
       'Write firmware to read sensor data and publish via MQTT',
@@ -51,7 +48,18 @@ const WORKSHOPS: Record<string, WorkshopContent> = {
       { time: '13:30', task: 'Cloud dashboard — Node-RED + AWS IoT', duration: '90 min' },
       { time: '15:00', task: 'Team project build', duration: '90 min' },
       { time: '16:30', task: 'Demo + Q&A + Certificate distribution', duration: '30 min' },
-    ]
+    ],
+    equipment: [
+      { type: 'Provided by Delta V', desc: 'ESP32-WROOM-32 per student, sensors kit, USB cables.' },
+      { type: 'Required from college', desc: 'Projector, tables, power strips (1 per 2 students), internet WiFi.' },
+      { type: 'Laptop', desc: 'Each student must carry their own laptop with Arduino IDE pre-installed (instructions sent).' },
+    ],
+  },
+  'robotics-embedded': {
+    title: 'MicroPython & Hardware Control',
+    heading: 'MicroPython & Hardware Control — Hands-On College Workshop',
+    tagline: 'Students program real hardware with MicroPython, at your college.',
+    topicTag: 'ECE/EEE',
   },
   'idea-to-product': {
     title: 'Idea to Product: Rapid Prototyping with IoT',
@@ -59,11 +67,6 @@ const WORKSHOPS: Record<string, WorkshopContent> = {
     tagline: 'Students build a personalised Desktop Companion Robot. From idea to a working device, start to finish.',
     topicTag: 'ECE/CSE',
     duration: '2-day format',
-    stats: {
-      workshopsDone: 'IIBM Patna & St. Mary\'s, Hyderabad',
-      avgStudents: '350+ students trained',
-      rating: '2-day format',
-    },
     learningOutcomes: [
       'Design a custom enclosure for their own Desktop Companion Bot in Fusion 360',
       'Wire and solder an ESP32 circuit with OLED display, DHT11 sensor, capacitive touch sensor, buzzer, and RGB LED',
@@ -113,11 +116,6 @@ const WORKSHOPS: Record<string, WorkshopContent> = {
     tagline: 'Build and fly a small ESP32-based learning drone, controlled with Python.',
     topicTag: 'ECE/EEE',
     duration: '2-day format',
-    stats: {
-      workshopsDone: '[PLACEHOLDER — pending confirmed student/workshop count]',
-      avgStudents: '[PLACEHOLDER — pending confirmed student/workshop count]',
-      rating: '4.8/5 rating',
-    },
     learningOutcomes: [
       'Understand the physics of flight — the four forces (lift, gravity, thrust, drag) — and why a quadcopter needs 4 motors with alternating rotation',
       'Assemble a LiteWing quadcopter from bare PCB to flight-ready drone',
@@ -159,11 +157,6 @@ const WORKSHOPS: Record<string, WorkshopContent> = {
     tagline: 'Build a functional CubeSat and work with a real ground station setup.',
     topicTag: 'ECE/CSE',
     duration: '2-day format',
-    stats: {
-      workshopsDone: '[PLACEHOLDER — pending confirmed student/workshop count]',
-      avgStudents: '[PLACEHOLDER — pending confirmed student/workshop count]',
-      rating: '5.0/5 rating',
-    },
     learningOutcomes: [
       'Understand what a CubeSat is and how real student satellites are designed and built',
       'Design the physical structure/body of their CubeSat',
@@ -197,91 +190,32 @@ const WORKSHOPS: Record<string, WorkshopContent> = {
   }
 }
 
-const DEFAULT_WORKSHOP_DATA = {
-  title: 'Engineering Masterclass',
-  heading: 'Advanced Engineering Hands-On Workshop',
-  tagline: 'Students build a complete working prototype in a single day.',
-  topicTag: 'ECE/CSE',
-  duration: '1 day / 6 hrs',
-  stats: {
-    workshopsDone: '15+ workshops',
-    avgStudents: '40 avg students',
-    rating: '4.7/5 rating',
-  },
-  learningOutcomes: [
-    'Understand core theoretical principles',
-    'Get hands-on experience with industry standard tools',
-    'Build a functional prototype from scratch',
-    'Learn debugging and troubleshooting techniques',
-    'Integrate hardware and software components',
-    'Present a final working project demo'
-  ],
-  agenda: [
-    { time: '09:00', task: 'Introduction and setup', duration: '45 min' },
-    { time: '09:45', task: 'Core concepts hands-on', duration: '75 min' },
-    { time: '11:00', task: 'Break', duration: '15 min' },
-    { time: '11:15', task: 'Advanced modules implementation', duration: '75 min' },
-    { time: '12:30', task: 'Lunch', duration: '60 min' },
-    { time: '13:30', task: 'Project integration', duration: '120 min' },
-    { time: '15:30', task: 'Testing and validation', duration: '60 min' },
-    { time: '16:30', task: 'Final Demo and Certificates', duration: '30 min' },
-  ]
-}
-
-const VALID_SLUGS = [
-  'iot-esp32',
-  'robotics-embedded',
-  'idea-to-product',
-  'drone-workshop',
-  'build-your-own-satellite'
-]
+const getWorkshop = (slug: string) => (Object.hasOwn(WORKSHOPS, slug) ? WORKSHOPS[slug] : null)
 
 type Props = {
   params: Promise<{ slug: string }>
 }
 
 export function generateStaticParams() {
-  return VALID_SLUGS.map((slug) => ({
-    slug,
-  }))
+  return Object.keys(WORKSHOPS).map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  if (!VALID_SLUGS.includes(slug)) {
-    return { title: 'Workshop Not Found | Delta V' }
-  }
+  const workshop = getWorkshop(slug)
+  if (!workshop) return { title: 'Workshop Not Found | Delta V' }
 
-  const workshop = WORKSHOPS[slug] || { ...DEFAULT_WORKSHOP_DATA, title: slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') }
-  const title = `${workshop.title} Workshop for Engineering Colleges`
-  
-  let customDescription = `Book a ${workshop.title} hands-on workshop for your engineering college. Delta V provides equipment, instruction, and student certificates.`
-  if (slug === 'iot-esp32') {
-    customDescription = "IoT workshop for engineering college. " + customDescription + " ESP32 hands-on workshop."
-  }
-
-  const description = customDescription.slice(0, 150)
-
-  return {
-    title: `${title} | Delta V`,
-    description,
-    openGraph: {
-      title,
-      description,
-      images: [{ url: `/og?title=${encodeURIComponent(workshop.title)}&type=workshop` }],
-      type: 'website'
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [`/og?title=${encodeURIComponent(workshop.title)}&type=workshop`]
-    }
-  }
+  return pageMetadata({
+    title: `${workshop.title} Workshop for Engineering Colleges`,
+    description: shorten(`${workshop.tagline} A hands-on workshop for engineering colleges, with equipment, instruction and student certificates.`),
+    path: `/workshops/${slug}`,
+    type: 'workshop',
+    imageTitle: workshop.title,
+  })
 }
 
 const FAQS = [
-  { title: 'Is there a fee?', content: 'Fee details are shared directly with your department on inquiry — reach out to discuss batch size and pricing.' },
+  { title: 'Is there a fee?', content: 'Workshops are free for eligible colleges. Tell us your college and batch size, and we will confirm whether a fee applies before you commit.' },
   { title: 'How far in advance should we book?', content: '[PLACEHOLDER — pending Yogesh]' },
   { title: 'Can we customize the agenda?', content: '[PLACEHOLDER — pending Yogesh]' },
   { title: 'What if we need to cancel?', content: '[PLACEHOLDER — pending Yogesh]' }
@@ -290,17 +224,12 @@ const FAQS = [
 export default async function WorkshopPage({ params }: Props) {
   const { slug } = await params
 
-  if (!VALID_SLUGS.includes(slug)) {
-    notFound()
-  }
-
-  const workshop = WORKSHOPS[slug] || { ...DEFAULT_WORKSHOP_DATA, title: slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '), heading: `${slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} — Hands-On College Workshop` }
+  const workshop = getWorkshop(slug)
+  if (!workshop) notFound()
 
   const renderText = (text: string) => publishable(text)
 
   // Placeholder copy stays in the source until confirmed, but is never shown to visitors.
-  const statValues = [workshop.stats.workshopsDone, workshop.stats.avgStudents, workshop.stats.rating]
-    .filter((v: string | undefined) => v && !isPlaceholder(v))
   const challengeParagraphs = (workshop.challenge ?? []).filter((p: string) => !isPlaceholder(p))
   const whoShouldAttend = publishable(workshop.whoShouldAttend)
 
@@ -310,7 +239,7 @@ export default async function WorkshopPage({ params }: Props) {
   }))
 
   return (
-    <main className="min-h-screen bg-bg-primary pt-24 pb-16">
+    <div className="min-h-screen bg-bg-primary pt-24 pb-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* 1. Breadcrumb */}
@@ -322,9 +251,11 @@ export default async function WorkshopPage({ params }: Props) {
 
         {/* 2. Tags */}
         <div className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-[11px] text-orange border border-orange/30 bg-orange/5 px-2.5 py-0.5 rounded tracking-wider uppercase">
-            [{workshop.duration}]
-          </span>
+          {workshop.duration && (
+            <span className="font-mono text-[11px] text-orange border border-orange/30 bg-orange/5 px-2.5 py-0.5 rounded tracking-wider uppercase">
+              [{workshop.duration}]
+            </span>
+          )}
           <span className="font-mono text-[11px] text-orange border border-orange/30 bg-orange/5 px-2.5 py-0.5 rounded tracking-wider uppercase">
             [{workshop.topicTag}]
           </span>
@@ -338,21 +269,10 @@ export default async function WorkshopPage({ params }: Props) {
           {renderText(workshop.tagline)}
         </p>
 
-        {/* 5. Stat Row (only confirmed numbers) */}
-        {statValues.length > 0 && (
-          <div className="flex flex-wrap items-center gap-y-4 gap-x-8 border-y border-border py-5 mb-16">
-            {statValues.map((value: string, idx: number) => (
-              <div key={idx} className="flex items-center gap-x-8">
-                {idx > 0 && <div className="w-[1px] h-8 bg-border hidden sm:block"></div>}
-                <span className="text-white font-medium font-body text-lg">{value}</span>
-              </div>
-            ))}
-          </div>
-        )}
-
         {/* 6. LEARNING OUTCOMES */}
+        {workshop.learningOutcomes && (
         <div className="mb-16">
-          <h3 className="font-mono text-orange text-sm mb-8 tracking-widest uppercase">WHAT STUDENTS WILL BUILD</h3>
+          <h2 className="font-mono text-orange text-sm mb-8 tracking-widest uppercase">WHAT STUDENTS WILL BUILD</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {workshop.learningOutcomes.map((item: string, idx: number) => (
               <div key={idx} className="flex items-start gap-3 bg-bg-secondary p-4 border border-border rounded-lg">
@@ -362,11 +282,12 @@ export default async function WorkshopPage({ params }: Props) {
             ))}
           </div>
         </div>
+        )}
 
         {/* 6.5 WORKSHOP CHALLENGE */}
         {challengeParagraphs.length > 0 && (
           <div className="mb-16">
-            <h3 className="font-mono text-orange text-sm mb-8 tracking-widest uppercase">WORKSHOP CHALLENGE</h3>
+            <h2 className="font-mono text-orange text-sm mb-8 tracking-widest uppercase">WORKSHOP CHALLENGE</h2>
             <div className="bg-bg-secondary border border-border rounded-lg p-6 sm:p-8">
               <div className="space-y-4 font-body text-base text-text-secondary leading-relaxed">
                 {challengeParagraphs.map((paragraph: string, idx: number) => (
@@ -378,8 +299,9 @@ export default async function WorkshopPage({ params }: Props) {
         )}
 
         {/* 7. WORKSHOP AGENDA */}
+        {workshop.agenda && (
         <div className="mb-16">
-          <h3 className="font-mono text-orange text-sm mb-8 tracking-widest uppercase">DAY AGENDA</h3>
+          <h2 className="font-mono text-orange text-sm mb-8 tracking-widest uppercase">DAY AGENDA</h2>
           <div className="space-y-0 relative before:absolute before:inset-0 before:ml-2.5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border before:to-transparent">
             {workshop.agenda.map((item, idx: number) => {
               const isHeader = !item.duration;
@@ -402,34 +324,37 @@ export default async function WorkshopPage({ params }: Props) {
             )})}
           </div>
         </div>
+        )}
+
+        {!workshop.agenda && (
+          <p className="mb-16 font-body text-text-secondary text-base leading-relaxed">
+            The agenda for this workshop is not published yet. Contact us below and we will plan it with your department.
+          </p>
+        )}
 
         {/* 8. WHO SHOULD ATTEND */}
         <div className="mb-16 bg-bg-secondary border border-border rounded-lg p-6 sm:p-8">
-          <h3 className="font-mono text-orange text-sm mb-4 tracking-widest uppercase">WHO SHOULD ATTEND</h3>
+          <h2 className="font-mono text-orange text-sm mb-4 tracking-widest uppercase">WHO SHOULD ATTEND</h2>
           <p className="font-body text-white text-base leading-relaxed">
             {(whoShouldAttend || 'ECE/EEE students Year 2–4 | Robotics/IoT club members | Students preparing for core ECE internships')}
           </p>
         </div>
 
         {/* 9. EQUIPMENT & REQUIREMENTS */}
+        {workshop.equipment && (
         <div className="mb-16">
-          <h3 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">EQUIPMENT & REQUIREMENTS</h3>
+          <h2 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">EQUIPMENT & REQUIREMENTS</h2>
           <div className="space-y-4 font-body text-base text-text-secondary leading-relaxed">
-            {workshop.equipment ? workshop.equipment.map((eq, idx: number) => (
+            {workshop.equipment.map((eq, idx) => (
               <p key={idx}><strong className="text-white">{eq.type}:</strong> {eq.desc}</p>
-            )) : (
-              <>
-                <p><strong className="text-white">Provided by Delta V:</strong> ESP32-WROOM-32 per student, sensors kit, USB cables.</p>
-                <p><strong className="text-white">Required from college:</strong> Projector, tables, power strips (1 per 2 students), internet WiFi.</p>
-                <p><strong className="text-white">Laptop:</strong> Each student must carry their own laptop with Arduino IDE pre-installed (instructions sent).</p>
-              </>
-            )}
+            ))}
           </div>
         </div>
+        )}
 
         {/* 10. SAMPLE CERTIFICATE */}
         <div className="mb-16">
-          <h3 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">SAMPLE CERTIFICATE</h3>
+          <h2 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">SAMPLE CERTIFICATE</h2>
           <div className="w-full aspect-[1.414] sm:aspect-video bg-[#1A1A1A] rounded-xl border-2 border-[#3F3F46] flex flex-col items-center justify-center p-8 relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange to-orange-light"></div>
             <div className="font-display text-text-muted text-2xl tracking-[0.2em] mb-8">CERTIFICATE OF COMPLETION</div>
@@ -438,17 +363,17 @@ export default async function WorkshopPage({ params }: Props) {
             <div className="font-body text-text-secondary text-sm text-center max-w-md">
               {workshop.certificateMsg || `For successfully completing the ${workshop.heading} and building a functional prototype.`}
             </div>
-            <div className="absolute bottom-8 right-8 font-display font-bold text-orange text-xl opacity-50">Δ DELTA V</div>
-            <div className="absolute bottom-8 left-8 font-mono text-text-muted text-sm border-t border-border pt-2">Date: {new Date().toLocaleDateString()}</div>
+            <div aria-hidden="true" className="absolute bottom-8 right-8 font-display font-bold text-orange text-xl opacity-50">Δ DELTA V</div>
+            <div className="absolute bottom-8 left-8 font-mono text-text-muted text-sm border-t border-border pt-2">Date: {formatDate(new Date())}</div>
           </div>
         </div>
 
         {/* 10.5 RECOGNITION & REWARDS */}
         <div className="mb-16">
-          <h3 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">RECOGNITION & REWARDS</h3>
+          <h2 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">RECOGNITION & REWARDS</h2>
           <div className="bg-bg-secondary border border-border rounded-lg p-6 sm:p-8 space-y-4 font-body text-base text-white leading-relaxed">
             <p>Every student who completes the workshop receives a Certificate of Completion.</p>
-            <p>Each workshop closes with a team competition, judged on tasks specific to that workshop (see &quot;Workshop Challenge&quot; above). The top 3 teams receive:</p>
+            <p>Each workshop closes with a team competition, judged on tasks specific to that workshop{challengeParagraphs.length > 0 && <> (see &quot;Workshop Challenge&quot; above)</>}. The top 3 teams receive:</p>
             <ul className="list-disc pl-6 space-y-2 text-text-secondary">
               <li>A Certificate of Excellence</li>
               <li>A scholarship toward a Delta V flagship course</li>
@@ -459,13 +384,13 @@ export default async function WorkshopPage({ params }: Props) {
 
         {/* 11. FAQs */}
         <div className="mb-16">
-          <h3 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">FAQS</h3>
+          <h2 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">FAQS</h2>
           <Accordion items={renderedFAQS} />
         </div>
 
         {/* 11.5 CONTACT US */}
         <div className="mb-24">
-          <h3 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">CONTACT US</h3>
+          <h2 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">CONTACT US</h2>
           <div className="bg-bg-secondary border border-border rounded-lg p-6 sm:p-8 font-body text-base text-white leading-relaxed">
             <p className="mb-4">Have questions about this workshop? Reach out directly:</p>
             <div className="space-y-2 text-text-secondary">
@@ -489,11 +414,11 @@ export default async function WorkshopPage({ params }: Props) {
             Book This Workshop →
           </Button>
           <p className="font-body text-text-muted text-[13px] mt-6">
-            Or call/WhatsApp: +91 XXXXX XXXXX
+            Or call/WhatsApp: <a href="tel:+917020139222" className="text-text-secondary underline">+91 70201 39222</a>
           </p>
         </div>
 
       </div>
-    </main>
+    </div>
   )
 }

@@ -1,4 +1,4 @@
-import { Skill } from '@/types/skills'
+import type { Skill } from '@/types/skills'
 
 export const skillsRegistry: Record<string, Skill> = {
   'engineering-mathematics': {

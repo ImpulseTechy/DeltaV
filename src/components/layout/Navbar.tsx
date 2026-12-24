@@ -1,12 +1,13 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useCallback, useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, ChevronDown, User, LogOut, LayoutDashboard } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import Button from '../ui/Button'
 import { clsx } from 'clsx'
+import { useEscape } from '@/lib/hooks/useEscape'
 import Image from 'next/image'
 import type { User as AuthUser } from '@supabase/supabase-js'
 
@@ -16,6 +17,11 @@ export default function Navbar() {
   const [user, setUser] = useState<AuthUser | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
+  const closeMenus = useCallback(() => {
+    setMobileMenuOpen(false)
+    setDropdownOpen(false)
+  }, [])
+  useEscape(mobileMenuOpen || dropdownOpen, closeMenus)
 
   useEffect(() => {
     // Fetch initial session
@@ -79,6 +85,7 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
+                  aria-current={active ? 'page' : undefined}
                   className={clsx(
                     'relative py-2 text-sm font-body font-medium transition-colors duration-200',
                     active ? 'text-white' : 'text-text-secondary hover:text-white'
@@ -105,7 +112,9 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap-2 text-sm font-body text-text-secondary hover:text-white focus:outline-none py-1.5 px-2 rounded-md hover:bg-bg-secondary transition-colors"
+                  aria-label="Account menu"
+                  aria-expanded={dropdownOpen}
+                  className="flex items-center gap-2 text-sm font-body text-text-secondary hover:text-white py-1.5 px-2 rounded-md hover:bg-bg-secondary transition-colors"
                 >
                   <div className="w-8 h-8 rounded-full border border-border bg-bg-tertiary flex items-center justify-center text-orange font-mono font-bold text-xs uppercase">
                     {user.email?.charAt(0) || <User className="w-4 h-4" />}
@@ -156,7 +165,9 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-text-secondary hover:text-white p-2 focus:outline-none"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              className="text-text-secondary hover:text-white p-2"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -174,6 +185,7 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
+                  aria-current={active ? 'page' : undefined}
                   className={clsx(
                     'py-1.5 text-base font-body font-medium transition-colors',
                     active ? 'text-white border-l-2 border-orange pl-2' : 'text-text-secondary hover:text-white'

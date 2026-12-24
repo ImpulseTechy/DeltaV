@@ -27,6 +27,11 @@ import SkillPanel from './SkillPanel'
 import { getLayoutedElements } from '@/lib/layout/graphLayout'
 import { CareerPath } from '@/types/skills'
 import { getSkill } from '@/data/skills/registry'
+import { useToast } from '@/components/ui/Toast'
+import {
+  importGuestProgress, readGuestProgress, toDbStatus, writeGuestProgress,
+  type Progress, type SavedStatus,
+} from '@/lib/roadmaps/progress'
 
 const nodeTypes: NodeTypes = {
   customNode: SkillNode as NodeTypes[string],
@@ -38,11 +43,13 @@ const edgeTypes: EdgeTypes = {
 
 interface RoadmapDiagramProps {
   roadmapData: CareerPath
-  serverProgress?: Record<string, string> // To be connected to Supabase later
-  userLoggedIn?: boolean
+  /** The signed-in student's progress from their account. */
+  savedProgress: Progress
+  userLoggedIn: boolean
 }
 
-function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
+function DiagramContent({ roadmapData, savedProgress, userLoggedIn }: RoadmapDiagramProps) {
+  const { toast } = useToast()
   const searchParams = useSearchParams()
   
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(searchParams.get('skill'))
@@ -54,8 +61,7 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
   const [searchQuery, setSearchQuery] = useState('')
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null)
   
-  // Progress tracking (local for now)
-  const [progress, setProgress] = useState<Record<string, SkillProgressState>>({})
+  const [progress, setProgress] = useState<Record<string, SkillProgressState>>(savedProgress)
 
   // 1. Initialize Graph Data & Layout
   useEffect(() => {
@@ -104,16 +110,23 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
       }
     }, 100)
     
-    // Load local progress
-    const localData = localStorage.getItem(`dv_progress_${roadmapData.id}`)
-    if (localData) {
-      try {
-        // localStorage is only readable after mount (not during SSR), so this sync must run in an effect.
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setProgress(JSON.parse(localData))
-      } catch {}
-    }
   }, [roadmapData, setNodes, setEdges, fitView, setCenter])
+
+  // Progress made in this browser before signing in. Finished topics win over the saved copy.
+  useEffect(() => {
+    const guest = readGuestProgress(roadmapData.id)
+    if (Object.keys(guest).length === 0) return
+    // localStorage is only readable after mount (not during SSR), so this sync must run in an effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setProgress((current) => {
+      const merged = { ...current }
+      for (const [id, status] of Object.entries(guest)) {
+        if (status === 'completed' || !merged[id]) merged[id] = status
+      }
+      return merged
+    })
+    if (userLoggedIn) importGuestProgress().catch((e) => console.error('Could not sync roadmap progress:', e))
+  }, [roadmapData.id, userLoggedIn])
 
   // Helper to find all ancestors recursively
   const getAllAncestors = useCallback((nodeId: string, connections: {source: string, target: string}[]): Set<string> => {
@@ -229,25 +242,46 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedNodeId])
 
-  const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => {
-    setSelectedNodeId(node.id)
-    window.history.replaceState(null, '', `?skill=${node.id}`)
+  const openSkill = useCallback((id: string) => {
+    setSelectedNodeId(id)
+    window.history.replaceState(null, '', `?skill=${id}`)
   }, [])
+  const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => openSkill(node.id), [openSkill])
+  const onCanvasKeyDown = (e: React.KeyboardEvent) => {
+    const id = (e.target as HTMLElement).closest<HTMLElement>('.react-flow__node')?.dataset.id
+    if (!id || (e.key !== 'Enter' && e.key !== ' ')) return
+    e.preventDefault()
+    openSkill(id)
+  }
 
   const onNodeMouseEnter = useCallback((_: React.MouseEvent, node: Node) => setHoveredNodeId(node.id), [])
   const onNodeMouseLeave = useCallback(() => setHoveredNodeId(null), [])
 
-  const handleCloseSidebar = () => {
+  const handleCloseSidebar = useCallback(() => {
     setSelectedNodeId(null)
     window.history.replaceState(null, '', window.location.pathname)
-  }
+  }, [])
 
-  const handleStatusChange = (status: 'in_progress' | 'completed') => {
+  const handleStatusChange = async (status: SavedStatus) => {
     if (!selectedNodeId) return
-    
-    const newProgress = { ...progress, [selectedNodeId]: status }
-    setProgress(newProgress)
-    localStorage.setItem(`dv_progress_${roadmapData.id}`, JSON.stringify(newProgress))
+    const nodeId = selectedNodeId
+    const previous = progress[nodeId]
+    setProgress((current) => ({ ...current, [nodeId]: status }))
+
+    if (!userLoggedIn) {
+      writeGuestProgress(roadmapData.id, { ...readGuestProgress(roadmapData.id), [nodeId]: status })
+      return
+    }
+
+    const saved = await fetch('/api/roadmaps/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ roadmapSlug: roadmapData.id, nodeId, status: toDbStatus(status) }),
+    }).then((res) => res.ok, () => false)
+    if (!saved) {
+      setProgress((current) => ({ ...current, [nodeId]: previous ?? 'available' }))
+      toast('Could not save your progress. Please try again.', 'error')
+    }
   }
 
   const selectedNode = selectedNodeId ? nodes.find(n => n.id === selectedNodeId) : null
@@ -259,7 +293,7 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
       <header className="fixed top-0 w-full h-[60px] bg-[#0D0D0D] border-b border-[#3F3F46] z-[1100] px-4 md:px-6 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 md:gap-4 overflow-hidden">
           <Link href="/roadmaps" className="font-body text-[13px] text-[#A1A1AA] hover:text-white flex items-center gap-1 transition-colors whitespace-nowrap">
-            <ArrowLeft className="w-4 h-4" /> <span className="hidden md:inline">Home</span>
+            <ArrowLeft className="w-4 h-4" /> <span className="sr-only md:not-sr-only">All roadmaps</span>
           </Link>
           <div className="w-[1px] h-6 bg-[#3F3F46] shrink-0"></div>
           <h1 className="font-display font-semibold text-[1rem] md:text-[1.1rem] text-white truncate">
@@ -272,7 +306,8 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
           <div className="relative hidden md:block">
             <Search className="w-4 h-4 text-[#A1A1AA] absolute left-3 top-1/2 -translate-y-1/2" />
             <input 
-              type="text" 
+              type="search" 
+              aria-label="Search skills"
               placeholder="Search skills (e.g. MQTT)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -283,7 +318,7 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
       </header>
 
       {/* CANVAS */}
-      <div className="relative w-full h-full pt-[60px] isolate z-0">
+      <div className="relative w-full h-full pt-[60px] isolate z-0" onKeyDown={onCanvasKeyDown}>
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -317,10 +352,7 @@ function DiagramContent({ roadmapData }: RoadmapDiagramProps) {
         isOpen={!!selectedNodeId}
         onClose={handleCloseSidebar}
         onStatusChange={handleStatusChange}
-        onNavigateToSkill={(id) => {
-          setSelectedNodeId(id)
-          window.history.replaceState(null, '', `?skill=${id}`)
-        }}
+        onNavigateToSkill={openSkill}
         getSkillData={getSkill}
       />
     </div>

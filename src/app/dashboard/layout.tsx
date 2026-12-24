@@ -2,6 +2,8 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import Sidebar from '@/components/dashboard/Sidebar'
 
+export const metadata = { title: 'Dashboard | Delta V', robots: { index: false } }
+
 export default async function DashboardLayout({
   children,
 }: {
@@ -28,9 +30,9 @@ export default async function DashboardLayout({
     <div className="min-h-screen bg-[#121212] flex flex-col lg:flex-row">
       <Sidebar role={profile?.role} />
       <div className="flex-1 lg:ml-[240px] pt-16 lg:pt-0">
-        <main className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+        <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
           {children}
-        </main>
+        </div>
       </div>
     </div>
   )

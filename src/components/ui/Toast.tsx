@@ -37,12 +37,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
+      <div role="status" className="fixed bottom-4 right-4 z-[1200] flex flex-col gap-2">
         {toasts.map((t) => (
           <div
             key={t.id}
             className={clsx(
-              'flex items-center gap-3 p-4 rounded-lg shadow-lg border min-w-[300px] transform transition-all animate-in slide-in-from-right-8',
+              'flex items-center gap-3 p-4 rounded-lg shadow-lg border w-[340px] max-w-[calc(100vw-2rem)] transform transition-all animate-in slide-in-from-right-8',
               t.type === 'success' 
                 ? 'bg-[#1A1A1A] border-green-500/50 text-white' 
                 : 'bg-[#1A1A1A] border-red-500/50 text-white'
@@ -56,7 +56,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <p className="font-body text-sm flex-1">{t.message}</p>
             <button 
               onClick={() => removeToast(t.id)}
-              className="text-[#A1A1AA] hover:text-white transition-colors"
+              className="text-[#A1A1AA] hover:text-white transition-colors" aria-label="Close"
             >
               <X className="w-4 h-4" />
             </button>

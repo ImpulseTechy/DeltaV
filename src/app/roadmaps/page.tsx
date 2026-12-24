@@ -1,15 +1,20 @@
 import React from 'react'
-import { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { Cpu, Wifi, Settings, Bot, Microchip, Gauge } from 'lucide-react'
+import { ROADMAPS } from '@/lib/roadmaps/data'
+import { pageMetadata } from '@/lib/site'
 import Button from '@/components/ui/Button'
 import ComingSoonCard from '@/components/roadmaps/ComingSoonCard'
 import SuggestRoadmapForm from '@/components/roadmaps/SuggestRoadmapForm'
 
-export const metadata: Metadata = {
-  title: "ECE/EEE Engineering Roadmaps | Delta V",
-  description: "Free career roadmaps for ECE, EEE, Embedded Systems, and Industrial Automation engineers. Built for Indian engineering students."
-}
+export const metadata = pageMetadata({
+  title: 'ECE/EEE Engineering Roadmaps',
+  description: 'Free career roadmaps for ECE, EEE, Embedded Systems, and Industrial Automation engineers. Built for Indian engineering students.',
+  path: '/roadmaps',
+})
+
+// Some topics belong to more than one roadmap; count each once.
+const TOPIC_COUNT = new Set(Object.values(ROADMAPS).flatMap((r) => r.skills)).size
 
 export const dynamic = 'force-dynamic'
 
@@ -18,64 +23,55 @@ const liveRoadmaps = [
     id: 'eee-automation',
     icon: Settings,
     title: 'EEE Industrial Automation',
-    description: 'PLC, SCADA, VFDs, motor drives, and Industry 4.0. The path for EEE students targeting automation roles.',
-    totalNodes: 44
+    description: 'PLC, SCADA, VFDs, motor drives, and Industry 4.0. The path for EEE students targeting automation roles.'
   },
   {
     id: 'electronics-engineer',
     icon: Cpu,
     title: 'Electronics Engineer',
-    description: 'The foundation roadmap for every hardware engineer. Covers electronics fundamentals, circuit design, and practical engineering concepts.',
-    totalNodes: 9
+    description: 'The foundation roadmap for every hardware engineer. Covers electronics fundamentals, circuit design, and practical engineering concepts.'
   },
   {
     id: 'embedded-systems-engineer',
     icon: Microchip,
     title: 'Embedded Systems Engineer',
-    description: 'Learn how to build firmware and software for microcontrollers and embedded devices.',
-    totalNodes: 19
+    description: 'Learn how to build firmware and software for microcontrollers and embedded devices.'
   },
   {
     id: 'iot-engineer',
     icon: Wifi,
     title: 'IoT Engineer',
-    description: 'Master connected devices, embedded systems, networking, cloud platforms, and real-world IoT deployments.',
-    totalNodes: 15
+    description: 'Master connected devices, embedded systems, networking, cloud platforms, and real-world IoT deployments.'
   },
   {
     id: 'robotics-engineer',
     icon: Bot,
     title: 'Robotics Engineer',
-    description: 'Design intelligent robotic systems using electronics, embedded systems, AI, and ROS2.',
-    totalNodes: 15
+    description: 'Design intelligent robotic systems using electronics, embedded systems, AI, and ROS2.'
   },
   {
     id: 'automation-engineer',
     icon: Settings,
     title: 'Automation Engineer',
-    description: 'Learn industrial automation using PLCs, SCADA systems, HMIs, and industrial communication.',
-    totalNodes: 11
+    description: 'Learn industrial automation using PLCs, SCADA systems, HMIs, and industrial communication.'
   },
   {
     id: 'pcb-design-engineer',
     icon: Cpu,
     title: 'PCB Design Engineer',
-    description: 'Master professional PCB design from schematic capture to manufacturing.',
-    totalNodes: 12
+    description: 'Master professional PCB design from schematic capture to manufacturing.'
   },
   {
     id: 'vlsi-engineer',
     icon: Microchip,
     title: 'VLSI Engineer',
-    description: 'Learn semiconductor chip design from RTL to ASIC implementation.',
-    totalNodes: 9
+    description: 'Learn semiconductor chip design from RTL to ASIC implementation.'
   },
   {
     id: 'computer-vision-engineer',
     icon: Bot,
     title: 'Computer Vision Engineer',
-    description: 'Build intelligent vision systems for robotics and embedded devices.',
-    totalNodes: 8
+    description: 'Build intelligent vision systems for robotics and embedded devices.'
   }
 ]
 
@@ -140,7 +136,7 @@ export default async function RoadmapsPage() {
   const liveRoadmapsWithCounts = await Promise.all(
     liveRoadmaps.map(async (r) => {
       const count = await getStudentCount(r.id)
-      return { ...r, studentCount: count }
+      return { ...r, totalNodes: ROADMAPS[r.id].skills.length, studentCount: count }
     })
   )
 
@@ -162,24 +158,25 @@ export default async function RoadmapsPage() {
         {/* STATS ROW */}
         <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 mt-10">
           <div className="flex flex-col items-center">
-            <span className="font-display font-semibold text-white text-2xl">450+</span>
-            <span className="font-mono text-[#52525B] text-[11px] uppercase tracking-wider">CURATED TOPICS</span>
+            <span className="font-display font-semibold text-white text-2xl">{TOPIC_COUNT}</span>
+            <span className="font-mono text-text-muted text-[11px] uppercase tracking-wider">TOPICS</span>
           </div>
           <div className="w-[1px] h-8 bg-[#2A2A2A] hidden sm:block"></div>
           <div className="flex flex-col items-center">
-            <span className="font-display font-semibold text-white text-2xl">1,200+</span>
-            <span className="font-mono text-[#52525B] text-[11px] uppercase tracking-wider">FREE RESOURCES</span>
+            <span className="font-display font-semibold text-white text-2xl">{Object.keys(ROADMAPS).length}</span>
+            <span className="font-mono text-text-muted text-[11px] uppercase tracking-wider">CAREER ROADMAPS</span>
           </div>
           <div className="w-[1px] h-8 bg-[#2A2A2A] hidden sm:block"></div>
           <div className="flex flex-col items-center">
             <span className="font-display font-semibold text-white text-2xl">100%</span>
-            <span className="font-mono text-[#52525B] text-[11px] uppercase tracking-wider">OPEN ACCESS</span>
+            <span className="font-mono text-text-muted text-[11px] uppercase tracking-wider">OPEN ACCESS</span>
           </div>
         </div>
       </section>
 
       {/* ROADMAPS GRID */}
       <section className="px-6 pb-24 max-w-[1200px] mx-auto">
+        <h2 className="sr-only">All roadmaps</h2>
         <div className="mb-8">
           <span className="font-mono text-[11px] text-orange tracking-[0.1em] uppercase">
             AVAILABLE NOW
@@ -212,15 +209,17 @@ export default async function RoadmapsPage() {
                 <div className="border-t border-[#3F3F46] pt-4 mt-auto mb-4 flex justify-between items-center text-xs font-body text-[#A1A1AA]">
                   <div className="flex flex-col gap-1">
                     <span className="text-white font-medium">{roadmap.totalNodes}</span>
-                    <span className="text-[#52525B]">Nodes</span>
+                    <span className="text-text-muted">Nodes</span>
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <span className="text-white font-medium">{roadmap.studentCount}</span>
-                    <span className="text-[#52525B]">Students</span>
-                  </div>
+                  {roadmap.studentCount > 0 && (
+                    <div className="flex flex-col gap-1">
+                      <span className="text-white font-medium">{roadmap.studentCount}</span>
+                      <span className="text-text-muted">Students</span>
+                    </div>
+                  )}
                   <div className="flex flex-col gap-1">
                     <span className="text-white font-medium">~3 mos</span>
-                    <span className="text-[#52525B]">Avg Time</span>
+                    <span className="text-text-muted">Avg Time</span>
                   </div>
                 </div>
 
@@ -232,7 +231,7 @@ export default async function RoadmapsPage() {
                         style={{ width: `${progressPercent}%` }}
                       ></div>
                     </div>
-                    <div className="text-right font-mono text-[12px] text-[#52525B]">
+                    <div className="text-right font-mono text-[12px] text-text-muted">
                       {progress} / {roadmap.totalNodes} topics
                     </div>
                   </div>
@@ -254,7 +253,7 @@ export default async function RoadmapsPage() {
       {/* SECTION 3: COMING SOON CARDS */}
       <section className="max-w-7xl mx-auto px-4 mb-24">
         <div className="mb-8">
-          <span className="font-mono text-[11px] text-[#52525B] tracking-[0.1em] uppercase">
+          <span className="font-mono text-[11px] text-text-muted tracking-[0.1em] uppercase">
             COMING SOON
           </span>
         </div>
@@ -268,7 +267,7 @@ export default async function RoadmapsPage() {
                 id={roadmap.id}
                 title={roadmap.title}
                 description={roadmap.description}
-                icon={<Icon className="w-6 h-6 text-[#52525B]" />}
+                icon={<Icon className="w-6 h-6 text-text-muted" />}
               />
             )
           })}
@@ -278,7 +277,7 @@ export default async function RoadmapsPage() {
       {/* SECTION 4: COMMUNITY STATS STRIP */}
       <section className="w-full bg-[#0D0D0D] border-y border-[#3F3F46] py-8 mb-24">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 text-center text-[14px] font-body text-[#52525B]">
+          <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 text-center text-[14px] font-body text-text-muted">
             <span>450 nodes of knowledge</span>
             <span className="hidden md:inline">•</span>
             <span>6 career paths</span>

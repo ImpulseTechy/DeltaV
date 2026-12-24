@@ -2,12 +2,14 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import AdminSidebar from '@/components/admin/AdminSidebar'
 
+export const metadata = { title: 'Admin | Delta V', robots: { index: false } }
+
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  // Middleware also guards /admin; this is a second check at render time.
+  // src/proxy.ts also guards /admin. Pages that load data must still check for themselves.
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 

@@ -1,9 +1,11 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
-import { ArrowRight, Cpu, Wifi, Settings } from 'lucide-react'
+import { ArrowRight, Cpu } from 'lucide-react'
 import GuestSync from '@/components/roadmaps/GuestSync'
 import { getMyEnrollments, titleFromSlug, cohortProgress } from '@/lib/data/enrollments'
 import { getNextSession, countCompletedSessions } from '@/lib/data/classroom'
+import { ROADMAPS } from '@/lib/roadmaps/data'
+import { formatDateTime } from '@/lib/dates'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,33 +23,26 @@ export default async function DashboardPage() {
   const displayName = profile?.full_name || profile?.name || user?.user_metadata?.full_name || ''
   const firstName = displayName.split(' ')[0] || 'there'
 
-  type RoadmapStat = { roadmap_slug: string; total: number; completed: number }
-  let roadmapStats: RoadmapStat[] = []
-  if (user) {
-    const { data: progressData } = await supabase
-      .from('roadmap_progress')
-      .select('roadmap_slug, status')
-      .eq('user_id', user.id)
-
-    if (progressData) {
-      const grouped = progressData.reduce<Record<string, RoadmapStat>>((acc, row) => {
-        if (!acc[row.roadmap_slug]) {
-          acc[row.roadmap_slug] = { roadmap_slug: row.roadmap_slug, total: 52, completed: 0 } // Assuming 52 for core, etc.
-        }
-        if (row.status === 'done') {
-          acc[row.roadmap_slug].completed += 1
-        }
-        return acc
-      }, {})
-      
-      // Fix totals based on real JSON files
-      if (grouped['ece-core']) grouped['ece-core'].total = 52
-      if (grouped['embedded-iot']) grouped['embedded-iot'].total = 38
-      if (grouped['eee-automation']) grouped['eee-automation'].total = 41
-
-      roadmapStats = Object.values(grouped)
-    }
-  }
+  // Topics finished per roadmap the student has started.
+  const { data: progressRows } = user
+    ? await supabase
+        .from('roadmap_progress')
+        .select('roadmap_slug, status')
+        .eq('user_id', user.id)
+        .in('status', ['in_progress', 'done'])
+    : { data: [] }
+  const roadmapStats = Object.entries(ROADMAPS)
+    .map(([slug, roadmap]) => {
+      const rows = (progressRows ?? []).filter((r) => r.roadmap_slug === slug)
+      return {
+        slug,
+        title: roadmap.title,
+        total: roadmap.skills.length,
+        started: rows.length > 0,
+        completed: rows.filter((r) => r.status === 'done').length,
+      }
+    })
+    .filter((stat) => stat.started)
 
   const enrollments = user ? await getMyEnrollments(supabase, user.id) : []
 
@@ -88,7 +83,7 @@ export default async function DashboardPage() {
         ].map((stat, idx) => (
           <div key={idx} className="bg-[#1A1A1A] rounded-lg p-5 border border-[#3F3F46]">
             <div className="font-display font-semibold text-white text-3xl mb-1">{stat.value}</div>
-            <div className="font-body text-[#52525B] text-[13px] uppercase tracking-wider">{stat.label}</div>
+            <div className="font-body text-text-muted text-[13px] uppercase tracking-wider">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -102,9 +97,7 @@ export default async function DashboardPage() {
               <div className="font-mono text-orange text-[11px] uppercase tracking-wider mb-2">Next Live Session</div>
               <h3 className="font-display font-semibold text-white text-xl sm:text-2xl mb-1">{nextSession.title}</h3>
               <p className="font-body text-[#A1A1AA] text-sm">
-                {new Date(nextSession.start_time).toLocaleString('en-US', { 
-                  weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' 
-                })}
+                {formatDateTime(nextSession.start_time)}
               </p>
             </div>
             
@@ -120,7 +113,7 @@ export default async function DashboardPage() {
                   {nextSession.status === 'live' ? 'Join Now →' : 'Join Live Session →'}
                 </a>
               ) : (
-                <div className="font-body text-[#52525B] text-sm">Link unlocks 30 min before session</div>
+                <div className="font-body text-text-muted text-sm">Link unlocks 30 min before session</div>
               )}
               {nextSessionCourse && (
                 <Link href={`/dashboard/courses/${nextSessionCourse}`} className="font-body text-[13px] text-[#A1A1AA] hover:text-white">
@@ -180,22 +173,16 @@ export default async function DashboardPage() {
       <div>
         <h2 className="font-mono text-orange text-sm mb-4 tracking-widest uppercase">MY ROADMAPS</h2>
         
-        {roadmapStats && roadmapStats.length > 0 ? (
+        {roadmapStats.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {roadmapStats.map(stat => {
               const pct = stat.total > 0 ? Math.round((stat.completed / stat.total) * 100) : 0
-              let Icon = Cpu
-              let displayTitle = stat.roadmap_slug
-              if (stat.roadmap_slug === 'ece-core') { displayTitle = 'ECE Core Engineer'; Icon = Cpu }
-              if (stat.roadmap_slug === 'embedded-iot') { displayTitle = 'Embedded Systems & IoT'; Icon = Wifi }
-              if (stat.roadmap_slug === 'eee-automation') { displayTitle = 'Industrial Automation'; Icon = Settings }
-              
               return (
-                <div key={stat.roadmap_slug} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col">
+                <div key={stat.slug} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col">
                   <div className="flex items-center gap-3 mb-5">
-                    <Icon className="w-6 h-6 text-orange" />
+                    <Cpu className="w-6 h-6 text-orange" />
                     <h3 className="font-display font-semibold text-white text-[1.2rem] leading-tight">
-                      {displayTitle}
+                      {stat.title}
                     </h3>
                   </div>
                   
@@ -205,12 +192,12 @@ export default async function DashboardPage() {
                     </div>
                     
                     <div className="flex justify-between items-center mb-4">
-                      <span className="font-mono text-[12px] text-[#52525B]">{stat.completed} / {stat.total} topics completed</span>
+                      <span className="font-mono text-[12px] text-text-muted">{stat.completed} / {stat.total} topics completed</span>
                       <span className="font-mono text-[12px] text-orange">{pct}% done</span>
                     </div>
                     
                     <Link 
-                      href={`/roadmaps/${stat.roadmap_slug}`}
+                      href={`/roadmaps/${stat.slug}`}
                       className="w-full inline-flex items-center justify-center font-body text-[14px] text-white hover:text-orange hover:bg-[#242424] bg-[#121212] border border-[#3F3F46] transition-colors py-2 rounded-md"
                     >
                       Continue Roadmap →

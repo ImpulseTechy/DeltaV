@@ -8,6 +8,8 @@ import {
   adminCourses,
   adminEligibleEnrollments,
   adminPayments,
+  adminUsers,
+  adminWaitlist,
 } from '@/lib/data/admin'
 
 const RESOURCES = {
@@ -16,6 +18,8 @@ const RESOURCES = {
   'eligible-enrollments': adminEligibleEnrollments,
   bookings: adminBookings,
   courses: adminCourses,
+  users: adminUsers,
+  waitlist: adminWaitlist,
   cohort: null, // handled specially below (needs ?id=)
 } as const
 

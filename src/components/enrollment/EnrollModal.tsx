@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { Lock, X } from 'lucide-react'
 import Button from '@/components/ui/Button'
+import Modal from '@/components/ui/Modal'
 import { createClient } from '@/lib/supabase/client'
 import { fireEnrollmentCompleted } from '@/components/analytics/Analytics'
 import { errorMessage } from '@/lib/errors'
@@ -17,7 +18,7 @@ type RazorpayConstructor = new (options: Record<string, unknown>) => RazorpayIns
 interface EnrollModalProps {
   courseTitle: string
   cohortDates: string
-  duration: string
+  duration?: string
   price: number
   cohortId: string
   slug: string
@@ -52,33 +53,38 @@ export default function EnrollModal({
     }
   }, [])
 
-  const startPolling = (orderId: string) => {
+  // True while Razorpay's own window is on top of this one.
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
+
+  /** Waits up to a minute for the webhook to enroll the student, whatever the network does. */
+  const waitForEnrollment = async (orderId: string) => {
     setPaymentStatus('processing')
-    let attempts = 0
-    const maxAttempts = 20 // 20 * 3s = 60 seconds
+    const deadline = Date.now() + 60_000
 
-    const pollInterval = setInterval(async () => {
-      attempts++
+    while (mounted.current && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 3000))
       try {
-        const res = await fetch(`/api/enrollments/status?orderId=${orderId}`)
+        const res = await fetch(`/api/enrollments/status?orderId=${encodeURIComponent(orderId)}`, {
+          signal: AbortSignal.timeout(10_000),
+        })
         const data = await res.json()
-        
         if (data.enrolled) {
-          clearInterval(pollInterval)
+          if (!mounted.current) return
           setPaymentStatus('success')
-          
-          // Fire Analytics on successful enrollment
           fireEnrollmentCompleted(slug, total)
-
           router.push(`/dashboard/courses/${slug}`)
-        } else if (attempts >= maxAttempts) {
-          clearInterval(pollInterval)
-          setPaymentStatus('timeout')
+          return
         }
       } catch (err) {
-        console.error('Polling error:', err)
+        console.error('Enrollment check failed, trying again:', err)
       }
-    }, 3000)
+    }
+    if (mounted.current) setPaymentStatus('timeout')
   }
 
   const handlePayment = async () => {
@@ -118,7 +124,8 @@ export default function EnrollModal({
         handler: function () {
           // DO NOT grant access here. Webhook will do it.
           // Start polling for backend confirmation
-          startPolling(data.orderId)
+          setCheckoutOpen(false)
+          waitForEnrollment(data.orderId)
         },
         prefill: {
           email: session.user.email
@@ -128,6 +135,7 @@ export default function EnrollModal({
         },
         modal: {
           ondismiss: function () {
+            setCheckoutOpen(false)
             setLoading(false)
           }
         }
@@ -142,9 +150,11 @@ export default function EnrollModal({
         setLoading(false)
       })
 
+      setCheckoutOpen(true)
       rzp.open()
     } catch (err) {
       console.error(err)
+      setCheckoutOpen(false)
       setError(errorMessage(err))
       setLoading(false)
     }
@@ -157,25 +167,31 @@ export default function EnrollModal({
   }).format(total)
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl w-full max-w-[480px] shadow-2xl relative flex flex-col">
+    <Modal
+      label={`Enroll in ${courseTitle}`}
+      onClose={onClose}
+      dismissible={paymentStatus === 'idle' && !loading}
+      suspended={checkoutOpen}
+      className="max-w-[480px]"
+    >
         {paymentStatus === 'idle' && (
           <button 
             onClick={onClose}
-            className="absolute top-4 right-4 text-[#A1A1AA] hover:text-white transition-colors"
+            disabled={loading}
+            className="absolute top-4 right-4 text-[#A1A1AA] hover:text-white transition-colors" aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
         )}
 
-        <div className="p-6 md:p-8">
+        <div className="p-6 md:p-8" aria-live="polite">
           {paymentStatus === 'idle' && (
             <>
               <h2 className="font-display font-semibold text-2xl text-white mb-6">Order Summary</h2>
               
               <div className="mb-6 space-y-1">
                 <h3 className="text-white font-medium text-lg leading-tight">{courseTitle}</h3>
-                <p className="text-[#A1A1AA] text-sm">{cohortDates} • {duration}</p>
+                <p className="text-[#A1A1AA] text-sm">{cohortDates}{duration ? ` • ${duration}` : ''}</p>
               </div>
 
               <div className="bg-[#242424] border border-[#3F3F46] rounded-lg p-4 space-y-3 mb-6">
@@ -195,7 +211,7 @@ export default function EnrollModal({
               </div>
 
               {error && (
-                <div className="mb-4 p-3 bg-red-500/10 border border-red-500/50 rounded text-red-500 text-sm">
+                <div role="alert" className="mb-4 p-3 bg-red-500/10 border border-red-500/50 rounded text-red-500 text-sm">
                   {error}
                 </div>
               )}
@@ -214,7 +230,8 @@ export default function EnrollModal({
                   <span>Secured by Razorpay. Delta V does not store your card details.</span>
                 </div>
                 <p className="text-text-muted text-[12px]">
-                  Refund policy: Full refund available 48 hrs before first session.
+                  Full refund up to 48 hours before the first session.{' '}
+                  <a href="/refunds" target="_blank" className="underline hover:text-white">Refund policy</a>
                 </p>
               </div>
             </>
@@ -251,7 +268,7 @@ export default function EnrollModal({
               </div>
               <h2 className="text-white font-display text-2xl font-semibold mb-2">Payment Received</h2>
               <p className="text-[#A1A1AA] text-sm mb-6">
-                Your enrollment is being processed. Check your email or visit your dashboard in a few minutes.
+                Your enrollment is still being confirmed, so please do not pay again. Check your dashboard in a few minutes, or email hello@deltav.in if it does not appear.
               </p>
               <Button href="/dashboard" className="w-full">
                 Go to Dashboard
@@ -259,7 +276,6 @@ export default function EnrollModal({
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </Modal>
   )
 }

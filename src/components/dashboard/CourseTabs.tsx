@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { clsx } from 'clsx'
 import { FileText, FileCode, ExternalLink, PlayCircle } from 'lucide-react'
 import type { ClassroomSession, ClassroomMaterial, ClassroomAnnouncement } from '@/lib/data/classroom'
+import { formatDate, formatDateTime } from '@/lib/dates'
 
 type CourseTabsProps = {
   sessions: ClassroomSession[]
@@ -26,7 +27,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
   const sortedWeeks = Object.keys(materialsByWeek).sort((a, b) => Number(a) - Number(b))
 
   const renderLiveSessions = () => (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Live sessions table">
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-[#3F3F46] font-mono text-[11px] text-[#A1A1AA] tracking-widest uppercase">
@@ -40,7 +41,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
         <tbody className="font-body text-sm text-white">
           {sessions.length === 0 ? (
             <tr>
-              <td colSpan={5} className="py-8 text-center text-[#52525B]">No sessions scheduled yet.</td>
+              <td colSpan={5} className="py-8 text-center text-text-muted">No sessions scheduled yet.</td>
             </tr>
           ) : (
             sessions.map((session, idx) => {
@@ -64,7 +65,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
                 <tr key={session.id} className="border-b border-[#3F3F46] last:border-0 hover:bg-[#1A1A1A] transition-colors">
                   <td className="py-4 pr-4 whitespace-nowrap">Session {idx + 1}</td>
                   <td className="py-4 pr-4 whitespace-nowrap text-[#A1A1AA]">
-                    {sessionTime.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
+                    {formatDateTime(session.start_time)}
                   </td>
                   <td className="py-4 pr-4 font-medium">{session.title}</td>
                   <td className="py-4 pr-4 whitespace-nowrap">
@@ -75,10 +76,10 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
                   </td>
                   <td className="py-4 whitespace-nowrap">
                     {session.status === 'completed' && (
-                      <span className="text-[#52525B]">{session.recording_url ? 'Recording available' : 'Recording coming soon'}</span>
+                      <span className="text-text-muted">{session.recording_url ? 'Recording available' : 'Recording coming soon'}</span>
                     )}
                     {session.status === 'upcoming' && !session.join_link && (
-                      <span className="text-[#52525B]">{diffMinutes > 30 ? 'Available 30 min before' : 'Link not added yet'}</span>
+                      <span className="text-text-muted">{diffMinutes > 30 ? 'Available 30 min before' : 'Link not added yet'}</span>
                     )}
                     {session.status === 'upcoming' && session.join_link && (
                       <a href={session.join_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-green-600 hover:bg-green-500 text-white font-medium px-4 py-1.5 rounded text-[13px] transition-colors">
@@ -86,7 +87,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
                       </a>
                     )}
                     {session.status === 'live' && !session.join_link && (
-                      <span className="text-[#52525B]">Link not added yet</span>
+                      <span className="text-text-muted">Link not added yet</span>
                     )}
                     {session.status === 'live' && session.join_link && (
                       <a href={session.join_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-green-500 hover:bg-green-400 text-white font-medium px-4 py-1.5 rounded text-[13px] transition-colors animate-pulse">
@@ -106,7 +107,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
   const renderRecordings = () => {
     const completedSessions = sessions.filter(s => s.status !== 'cancelled' && (s.status === 'completed' || s.recording_url))
     if (completedSessions.length === 0) {
-      return <div className="py-12 text-center text-[#52525B] font-body">Recordings are posted within 24 hours after each session.</div>
+      return <div className="py-12 text-center text-text-muted font-body">Recordings are posted within 24 hours after each session.</div>
     }
 
     return (
@@ -116,20 +117,21 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
             <div className="p-4 border-b border-[#3F3F46] flex items-center justify-between">
               <h3 className="font-display font-semibold text-white text-lg">{session.title}</h3>
               <span className="font-body text-[#A1A1AA] text-sm">
-                {new Date(session.start_time).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                {formatDate(session.start_time)}
               </span>
             </div>
             {session.recording_url ? (
               <div className="relative w-full aspect-video bg-black flex items-center justify-center">
                 {session.recording_url.includes('vimeo.com') ? (
                   <iframe 
+                    title={`Recording: ${session.title}`}
                     src={session.recording_url.replace('vimeo.com/', 'player.vimeo.com/video/')} 
                     className="absolute top-0 left-0 w-full h-full"
                     allow="autoplay; fullscreen; picture-in-picture" 
                     allowFullScreen 
                   />
                 ) : (
-                  <div className="flex flex-col items-center gap-2 text-[#52525B]">
+                  <div className="flex flex-col items-center gap-2 text-text-muted">
                     <PlayCircle className="w-12 h-12" />
                     <p className="font-body text-sm">Video cannot be embedded</p>
                     <a href={session.recording_url} target="_blank" rel="noopener noreferrer" className="text-orange hover:underline">Watch Externally →</a>
@@ -138,7 +140,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
               </div>
             ) : (
               <div className="relative w-full aspect-video bg-[#0D0D0D] flex items-center justify-center">
-                <span className="font-body text-[#52525B]">Recording processing...</span>
+                <span className="font-body text-text-muted">Recording processing...</span>
               </div>
             )}
           </div>
@@ -149,7 +151,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
 
   const renderMaterials = () => {
     if (sortedWeeks.length === 0) {
-      return <div className="py-12 text-center text-[#52525B] font-body">No materials available yet.</div>
+      return <div className="py-12 text-center text-text-muted font-body">No materials available yet.</div>
     }
 
     return (
@@ -197,7 +199,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
 
   const renderAnnouncements = () => {
     if (announcements.length === 0) {
-      return <div className="py-12 text-center text-[#52525B] font-body">No announcements yet.</div>
+      return <div className="py-12 text-center text-text-muted font-body">No announcements yet.</div>
     }
 
     return (
@@ -205,7 +207,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
         {announcements.map((post) => (
           <div key={post.id} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5">
             <div className="font-body text-[#A1A1AA] text-xs mb-2">
-              {new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })}
+              {formatDateTime(post.created_at)}
             </div>
             <h3 className="font-body font-medium text-white text-lg mb-2">{post.title}</h3>
             <p className="font-body text-[#A1A1AA] text-[15px] whitespace-pre-wrap leading-relaxed">{post.content}</p>
@@ -222,6 +224,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
+            aria-pressed={activeTab === tab}
             className={clsx(
               "px-6 py-4 font-mono text-sm tracking-widest uppercase whitespace-nowrap transition-colors border-b-2",
               activeTab === tab

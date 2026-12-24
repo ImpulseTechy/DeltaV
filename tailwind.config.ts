@@ -22,7 +22,7 @@ const config: Config = {
         text: {
           primary: '#FFFFFF',
           secondary: '#A1A1AA',
-          muted: '#52525B',
+          muted: '#8E8E98',
         },
         border: {
           DEFAULT: '#3F3F46',

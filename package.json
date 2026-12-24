@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./tests/support/alias.mjs --test tests/unit/*.test.ts tests/database.test.mjs",
+    "test:app": "node tests/run-app-tests.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
@@ -19,23 +21,23 @@
     "clsx": "^2.1.1",
     "dagre": "^0.8.5",
     "lucide-react": "^1.17.0",
-    "next": "16.2.7",
-    "next-sitemap": "^4.2.3",
+    "next": "^16.5.3",
     "pdf-lib": "^1.17.1",
     "razorpay": "^2.9.6",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-hook-form": "^7.78.0",
     "resend": "^6.12.4",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.7",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

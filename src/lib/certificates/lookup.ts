@@ -27,18 +27,12 @@ export async function getCertificateByCertId(certId: string): Promise<Certificat
   }
   const { data, error } = await admin
     .from('certificates')
-    .select('cert_id, issue_date, revoked, user_id, cohorts ( start_date, end_date, courses ( title ) )')
+    .select('cert_id, issue_date, revoked, student_name, cohorts ( start_date, end_date, courses ( title ) )')
     .eq('cert_id', certId)
     .maybeSingle()
 
   if (error) console.error('[certificates] lookup failed:', error.message)
   if (!data) return null
-
-  const { data: profile } = await admin
-    .from('profiles')
-    .select('full_name, name')
-    .eq('id', data.user_id)
-    .maybeSingle()
 
   const cohort = data.cohorts as unknown as {
     start_date: string
@@ -50,7 +44,8 @@ export async function getCertificateByCertId(certId: string): Promise<Certificat
     cert_id: data.cert_id,
     issue_date: data.issue_date,
     revoked: data.revoked,
-    studentName: profile?.full_name || profile?.name || 'Delta V Student',
+    // Fixed at issue time; never read from the profile, which the student can edit.
+    studentName: data.student_name || 'Delta V Student',
     courseTitle: cohort?.courses?.title || 'Delta V Course',
     startDate: cohort?.start_date || data.issue_date,
     endDate: cohort?.end_date || data.issue_date,

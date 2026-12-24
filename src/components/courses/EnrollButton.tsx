@@ -3,8 +3,8 @@
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Button from '@/components/ui/Button'
+import { formatInr } from '@/lib/money'
 import { createClient } from '@/lib/supabase/client'
-
 import EnrollModal from '@/components/enrollment/EnrollModal'
 
 export type EnrollCohort = {
@@ -15,30 +15,17 @@ export type EnrollCohort = {
 
 interface EnrollButtonProps {
   slug: string
-  /** The cohort open for enrollment, or null when enrollment is closed. */
-  cohort: EnrollCohort | null
+  /** The cohort open for enrollment. */
+  cohort: EnrollCohort
   isCompact?: boolean
   courseTitle?: string
   duration?: string
 }
 
-export default function EnrollButton({ slug, cohort, isCompact = false, courseTitle = 'Course', duration = 'Self-paced' }: EnrollButtonProps) {
+export default function EnrollButton({ slug, cohort, isCompact = false, courseTitle = 'Course', duration }: EnrollButtonProps) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [showModal, setShowModal] = useState(false)
-
-  if (!cohort) {
-    return (
-      <Button
-        variant="ghost"
-        size={isCompact ? 'md' : 'lg'}
-        className={isCompact ? '' : 'w-full py-3'}
-        disabled
-      >
-        {isCompact ? 'Opening soon' : 'Enrollment opens soon'}
-      </Button>
-    )
-  }
 
   const handleEnrollClick = async () => {
     setLoading(true)
@@ -58,12 +45,6 @@ export default function EnrollButton({ slug, cohort, isCompact = false, courseTi
     }
   }
 
-  const formattedPrice = new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(cohort.price)
-
   return (
     <>
       <Button
@@ -73,7 +54,7 @@ export default function EnrollButton({ slug, cohort, isCompact = false, courseTi
         onClick={handleEnrollClick}
         loading={loading}
       >
-        {isCompact ? 'Enroll Now →' : `Enroll Now — ${formattedPrice}`}
+        {isCompact ? 'Enroll Now →' : `Enroll Now — ${formatInr(cohort.price)}`}
       </Button>
 
       {showModal && (

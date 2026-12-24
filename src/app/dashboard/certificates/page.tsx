@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { Download, CheckCircle2 } from 'lucide-react'
 import { titleFromSlug } from '@/lib/data/enrollments'
+import { formatDate } from '@/lib/dates'
 
 export const metadata = {
   title: 'My Certificates | Delta V',
@@ -62,15 +63,15 @@ export default async function CertificatesPage() {
                   <span className="font-mono text-[11px] text-orange tracking-widest uppercase">Certificate of Completion</span>
                 </div>
                 
-                <h3 className="font-display font-semibold text-white text-xl sm:text-2xl mb-1 pr-12 line-clamp-2">
+                <h2 className="font-display font-semibold text-white text-xl sm:text-2xl mb-1 pr-12 line-clamp-2">
                   {courseName}
-                </h3>
+                </h2>
                 
                 <p className="font-body text-[#A1A1AA] text-[13px] mb-6">
-                  Issued on {new Date(cert.issue_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                  Issued on {formatDate(cert.issue_date, { day: 'numeric', month: 'long', year: 'numeric' })}
                 </p>
                 
-                <div className="font-mono text-[11px] text-[#52525B] tracking-wider mb-6">
+                <div className="font-mono text-[11px] text-text-muted tracking-wider mb-6">
                   ID: {cert.cert_id}
                 </div>
                 

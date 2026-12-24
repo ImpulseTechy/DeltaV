@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import Link from 'next/link'
 import Button from '@/components/ui/Button'
 import { createClient } from '@/lib/supabase/client'
 import { safeNextPath } from '@/lib/auth/redirect'
+import { BRANCHES, YEARS, nameProblem } from '@/lib/profile'
 
 function OnboardingContent() {
   const router = useRouter()
@@ -43,8 +43,8 @@ function OnboardingContent() {
     fetchUser()
   }, [router, supabase.auth])
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  /** Saves the given fields and marks onboarding finished, so the dashboard lets the student in. */
+  const finish = async (fields: Record<string, string>) => {
     setIsLoading(true)
     setError(null)
 
@@ -60,10 +60,7 @@ function OnboardingContent() {
       .from('profiles')
       .upsert({
         id: user.id,
-        name,
-        college,
-        year,
-        branch,
+        ...fields,
         onboarded: true
       })
 
@@ -74,6 +71,14 @@ function OnboardingContent() {
       const nextUrl = safeNextPath(nextParam)
       router.push(nextUrl)
     }
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const problem = nameProblem(name)
+    if (problem) return setError(problem)
+    // full_name is what certificates print.
+    finish({ name: name.trim(), full_name: name.trim(), college, year, branch })
   }
 
   if (isFetchingUser) {
@@ -140,11 +145,7 @@ function OnboardingContent() {
               className="w-full bg-[#242424] border border-[#3F3F46] text-white rounded-md px-3 py-2 text-sm focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50 appearance-none"
             >
               <option value="" disabled>Select Year</option>
-              <option value="1st Year">1st Year</option>
-              <option value="2nd Year">2nd Year</option>
-              <option value="3rd Year">3rd Year</option>
-              <option value="4th Year">4th Year</option>
-              <option value="Final Year">Final Year</option>
+              {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
             </select>
           </div>
 
@@ -161,11 +162,7 @@ function OnboardingContent() {
               className="w-full bg-[#242424] border border-[#3F3F46] text-white rounded-md px-3 py-2 text-sm focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50 appearance-none"
             >
               <option value="" disabled>Select Branch</option>
-              <option value="ECE">ECE</option>
-              <option value="EEE">EEE</option>
-              <option value="Electrical">Electrical</option>
-              <option value="Electronics">Electronics</option>
-              <option value="Other">Other</option>
+              {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
             </select>
           </div>
 
@@ -179,12 +176,14 @@ function OnboardingContent() {
             </Button>
             
             <div className="text-center">
-              <Link 
-                href="/dashboard" 
-                className="text-sm text-[#A1A1AA] hover:text-white transition-colors"
+              <button
+                type="button"
+                onClick={() => finish({})}
+                disabled={isLoading}
+                className="text-sm text-[#A1A1AA] hover:text-white transition-colors disabled:opacity-50"
               >
                 Skip for now →
-              </Link>
+              </button>
             </div>
           </div>
         </form>

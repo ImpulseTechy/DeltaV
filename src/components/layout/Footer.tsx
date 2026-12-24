@@ -89,9 +89,9 @@ export default function Footer() {
 
           {/* Column 2: Platform Links */}
           <div className="flex flex-col gap-3">
-            <h4 className="font-mono text-xs text-orange uppercase tracking-wider font-semibold">
+            <h2 className="font-mono text-xs text-orange uppercase tracking-wider font-semibold">
               Platform
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-2 font-body text-sm text-text-secondary">
               <li>
                 <Link href="/courses" className="hover:text-white transition-colors">
@@ -105,7 +105,7 @@ export default function Footer() {
               </li>
 
               <li>
-                <Link href="/workshops#book" className="hover:text-white transition-colors">
+                <Link href="/book-workshop" className="hover:text-white transition-colors">
                   Book a Workshop
                 </Link>
               </li>
@@ -114,18 +114,13 @@ export default function Footer() {
 
           {/* Column 3: Company Links */}
           <div className="flex flex-col gap-3">
-            <h4 className="font-mono text-xs text-orange uppercase tracking-wider font-semibold">
+            <h2 className="font-mono text-xs text-orange uppercase tracking-wider font-semibold">
               Company
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-2 font-body text-sm text-text-secondary">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
                   About
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="hover:text-white transition-colors">
-                  Blog
                 </Link>
               </li>
               <li>
@@ -143,9 +138,9 @@ export default function Footer() {
 
           {/* Column 4: Connect Links */}
           <div className="flex flex-col gap-3">
-            <h4 className="font-mono text-xs text-orange uppercase tracking-wider font-semibold">
+            <h2 className="font-mono text-xs text-orange uppercase tracking-wider font-semibold">
               Connect
-            </h4>
+            </h2>
             <div className="flex items-center gap-4 text-text-secondary mb-2">
               <a
                 href="https://www.instagram.com/deltav_club/"
@@ -194,6 +189,9 @@ export default function Footer() {
             </Link>
             <Link href="/terms" className="hover:text-text-secondary transition-colors">
               Terms
+            </Link>
+            <Link href="/refunds" className="hover:text-text-secondary transition-colors">
+              Refunds
             </Link>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/auth/requireAdmin'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { nameProblem } from '@/lib/profile'
 import { newCertId } from '@/lib/certificates/lookup'
 
 export async function POST(request: NextRequest) {
@@ -39,6 +40,26 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    const { data: profile } = await admin
+      .from('profiles')
+      .select('full_name, name')
+      .eq('id', enrollment.user_id)
+      .maybeSingle()
+    const studentName = profile?.full_name?.trim() || profile?.name?.trim()
+    if (!studentName) {
+      return NextResponse.json(
+        { error: 'This student has no name on their profile. Ask them to complete it first.' },
+        { status: 409 }
+      )
+    }
+
+    if (nameProblem(studentName)) {
+      return NextResponse.json(
+        { error: `"${studentName}" cannot be printed. Ask the student to enter their name in English letters on their Profile page.` },
+        { status: 409 }
+      )
+    }
+
     // Retry on the (very unlikely) chance of a cert_id collision.
     for (let attempt = 0; attempt < 3; attempt++) {
       const certId = newCertId()
@@ -48,6 +69,7 @@ export async function POST(request: NextRequest) {
           user_id: enrollment.user_id,
           enrollment_id: enrollment.id,
           cohort_id: enrollment.cohort_id,
+          student_name: studentName,
           cert_id: certId,
           revoked: false,
           // The PDF is rendered on demand from this record, so no file storage is needed.

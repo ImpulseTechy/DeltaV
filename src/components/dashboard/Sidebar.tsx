@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -13,9 +13,11 @@ import {
   LogOut, 
   Menu, 
   X, 
+  Search,
   ShieldCheck 
 } from 'lucide-react'
 import { clsx } from 'clsx'
+import { useEscape } from '@/lib/hooks/useEscape'
 
 type SidebarProps = {
   role?: string
@@ -24,6 +26,8 @@ type SidebarProps = {
 export default function Sidebar({ role }: SidebarProps) {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
+  const close = useCallback(() => setIsOpen(false), [])
+  useEscape(isOpen, close)
   const supabase = createClient()
 
   const handleLogout = async () => {
@@ -36,10 +40,11 @@ export default function Sidebar({ role }: SidebarProps) {
     { name: 'My Courses', href: '/dashboard/courses', icon: BookOpen },
     { name: 'Certificates', href: '/dashboard/certificates', icon: Award },
     { name: 'Profile', href: '/dashboard/profile', icon: User },
+    { name: 'Browse Courses', href: '/courses', icon: Search },
   ]
 
   if (role === 'admin') {
-    links.push({ name: 'Admin', href: '/dashboard/admin', icon: ShieldCheck })
+    links.push({ name: 'Admin', href: '/admin', icon: ShieldCheck })
   }
 
   // Rendered twice (mobile drawer + desktop); a JSX value, not a nested component, so it never remounts.
@@ -68,6 +73,7 @@ export default function Sidebar({ role }: SidebarProps) {
             <Link
               key={link.name}
               href={link.href}
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => setIsOpen(false)}
               className={clsx(
                 'flex items-center gap-3 px-3 py-2.5 rounded-lg font-body text-[15px] transition-colors',
@@ -105,6 +111,8 @@ export default function Sidebar({ role }: SidebarProps) {
         </Link>
         <button
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
           className="text-white p-2 hover:bg-[#1A1A1A] rounded-md transition-colors"
         >
           {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -114,8 +122,8 @@ export default function Sidebar({ role }: SidebarProps) {
       {/* Mobile Drawer */}
       <div
         className={clsx(
-          'lg:hidden fixed inset-0 z-30 transition-opacity',
-          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          'lg:hidden fixed inset-0 z-30 transition-[opacity,visibility] duration-300',
+          isOpen ? 'opacity-100' : 'opacity-0 invisible'
         )}
       >
         <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
