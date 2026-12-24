@@ -1,6 +1,10 @@
 import dagre from 'dagre'
 import { Node, Edge, Position } from '@xyflow/react'
 
+/** Size of a topic box in the diagram. The width matches the box in SkillNode. */
+export const NODE_WIDTH = 240
+const NODE_HEIGHT = 80
+
 export type Direction = 'TB' | 'LR' | 'RL' | 'BT'
 
 export const getLayoutedElements = <T extends Record<string, unknown>>(
@@ -16,16 +20,13 @@ export const getLayoutedElements = <T extends Record<string, unknown>>(
   // ranksep: separation between ranks
   dagreGraph.setGraph({ 
     rankdir: direction,
-    nodesep: 80,
-    ranksep: 120,
-    edgesep: 50,
+    nodesep: 40,
+    ranksep: 90,
+    edgesep: 30,
   })
 
   nodes.forEach((node) => {
-    // Assuming standard node dimensions, adjust these if your nodes are different sizes
-    const width = 240
-    const height = 80
-    dagreGraph.setNode(node.id, { width, height })
+    dagreGraph.setNode(node.id, { width: NODE_WIDTH, height: NODE_HEIGHT })
   })
 
   edges.forEach((edge) => {

@@ -1,12 +1,17 @@
 {
   "id": "computer-vision-engineer",
   "title": "Computer Vision Engineer",
-  "description": "Build intelligent vision systems for robotics and embedded devices.",
+  "description": "Teach machines to see: Python, OpenCV, cameras, deep learning, object detection and running models on small devices.",
   "skills": [
     "python",
+    "engineering-mathematics",
     "opencv",
     "image-processing",
+    "camera-calibration",
+    "machine-learning-basics",
     "deep-learning",
+    "cnn",
+    "dataset-annotation",
     "yolo",
     "edge-ai",
     "nvidia-jetson",
@@ -23,10 +28,38 @@
     },
     {
       "source": "image-processing",
+      "target": "camera-calibration"
+    },
+    {
+      "source": "engineering-mathematics",
+      "target": "camera-calibration"
+    },
+    {
+      "source": "python",
+      "target": "machine-learning-basics"
+    },
+    {
+      "source": "engineering-mathematics",
+      "target": "machine-learning-basics"
+    },
+    {
+      "source": "machine-learning-basics",
       "target": "deep-learning"
     },
     {
       "source": "deep-learning",
+      "target": "cnn"
+    },
+    {
+      "source": "image-processing",
+      "target": "cnn"
+    },
+    {
+      "source": "cnn",
+      "target": "dataset-annotation"
+    },
+    {
+      "source": "dataset-annotation",
       "target": "yolo"
     },
     {
@@ -38,7 +71,7 @@
       "target": "nvidia-jetson"
     },
     {
-      "source": "nvidia-jetson",
+      "source": "edge-ai",
       "target": "raspberry-pi-vision"
     }
   ]

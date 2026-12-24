@@ -1,7 +1,7 @@
 import React from 'react'
 import { createClient } from '@/lib/supabase/server'
-import { Cpu, Wifi, Settings, Bot, Microchip, Gauge } from 'lucide-react'
-import { ROADMAPS } from '@/lib/roadmaps/data'
+import { Cpu, Wifi, Settings, Bot, Microchip, Gauge, type LucideIcon } from 'lucide-react'
+import { ROADMAPS, roadmapSkills } from '@/lib/roadmaps/data'
 import { pageMetadata } from '@/lib/site'
 import Button from '@/components/ui/Button'
 import ComingSoonCard from '@/components/roadmaps/ComingSoonCard'
@@ -18,76 +18,28 @@ const TOPIC_COUNT = new Set(Object.values(ROADMAPS).flatMap((r) => r.skills)).si
 
 export const dynamic = 'force-dynamic'
 
-const liveRoadmaps = [
-  {
-    id: 'eee-automation',
-    icon: Settings,
-    title: 'EEE Industrial Automation',
-    description: 'PLC, SCADA, VFDs, motor drives, and Industry 4.0. The path for EEE students targeting automation roles.'
-  },
-  {
-    id: 'electronics-engineer',
-    icon: Cpu,
-    title: 'Electronics Engineer',
-    description: 'The foundation roadmap for every hardware engineer. Covers electronics fundamentals, circuit design, and practical engineering concepts.'
-  },
-  {
-    id: 'embedded-systems-engineer',
-    icon: Microchip,
-    title: 'Embedded Systems Engineer',
-    description: 'Learn how to build firmware and software for microcontrollers and embedded devices.'
-  },
-  {
-    id: 'iot-engineer',
-    icon: Wifi,
-    title: 'IoT Engineer',
-    description: 'Master connected devices, embedded systems, networking, cloud platforms, and real-world IoT deployments.'
-  },
-  {
-    id: 'robotics-engineer',
-    icon: Bot,
-    title: 'Robotics Engineer',
-    description: 'Design intelligent robotic systems using electronics, embedded systems, AI, and ROS2.'
-  },
-  {
-    id: 'automation-engineer',
-    icon: Settings,
-    title: 'Automation Engineer',
-    description: 'Learn industrial automation using PLCs, SCADA systems, HMIs, and industrial communication.'
-  },
-  {
-    id: 'pcb-design-engineer',
-    icon: Cpu,
-    title: 'PCB Design Engineer',
-    description: 'Master professional PCB design from schematic capture to manufacturing.'
-  },
-  {
-    id: 'vlsi-engineer',
-    icon: Microchip,
-    title: 'VLSI Engineer',
-    description: 'Learn semiconductor chip design from RTL to ASIC implementation.'
-  },
-  {
-    id: 'computer-vision-engineer',
-    icon: Bot,
-    title: 'Computer Vision Engineer',
-    description: 'Build intelligent vision systems for robotics and embedded devices.'
-  }
-]
+const ICONS: Record<string, LucideIcon> = {
+  'eee-automation': Settings,
+  'electronics-engineer': Cpu,
+  'embedded-systems-engineer': Microchip,
+  'iot-engineer': Wifi,
+  'robotics-engineer': Bot,
+  'automation-engineer': Settings,
+  'pcb-design-engineer': Cpu,
+  'vlsi-engineer': Microchip,
+  'computer-vision-engineer': Bot,
+}
+
+const liveRoadmaps = Object.values(ROADMAPS).map((roadmap) => ({
+  id: roadmap.id,
+  icon: ICONS[roadmap.id] ?? Cpu,
+  title: roadmap.title,
+  description: roadmap.description,
+  totalNodes: roadmap.skills.length,
+  hours: roadmapSkills(roadmap).reduce((sum, skill) => sum + skill.hours, 0),
+}))
 
 const comingSoonRoadmaps = [
-  {
-    id: 'robotics-mechatronics',
-    icon: Bot,
-    title: 'Robotics & Mechatronics',
-    description: 'ROS2, kinematics, actuators, autonomous systems.'
-  },
-  {
-    id: 'vlsi-chip-design',
-    icon: Microchip,
-    title: 'VLSI & Chip Design',
-    description: 'Verilog, VHDL, STA, physical design, EDA tools.'
-  },
   {
     id: 'instrumentation-control',
     icon: Gauge,
@@ -136,7 +88,7 @@ export default async function RoadmapsPage() {
   const liveRoadmapsWithCounts = await Promise.all(
     liveRoadmaps.map(async (r) => {
       const count = await getStudentCount(r.id)
-      return { ...r, totalNodes: ROADMAPS[r.id].skills.length, studentCount: count }
+      return { ...r, studentCount: count }
     })
   )
 
@@ -202,14 +154,14 @@ export default async function RoadmapsPage() {
                   {roadmap.title}
                 </h3>
                 
-                <p className="font-body text-[14px] text-[#A1A1AA] line-clamp-2 mb-6 flex-grow">
+                <p className="font-body text-[14px] text-[#A1A1AA] mb-6 flex-grow">
                   {roadmap.description}
                 </p>
                 
                 <div className="border-t border-[#3F3F46] pt-4 mt-auto mb-4 flex justify-between items-center text-xs font-body text-[#A1A1AA]">
                   <div className="flex flex-col gap-1">
                     <span className="text-white font-medium">{roadmap.totalNodes}</span>
-                    <span className="text-text-muted">Nodes</span>
+                    <span className="text-text-muted">Topics</span>
                   </div>
                   {roadmap.studentCount > 0 && (
                     <div className="flex flex-col gap-1">
@@ -218,8 +170,8 @@ export default async function RoadmapsPage() {
                     </div>
                   )}
                   <div className="flex flex-col gap-1">
-                    <span className="text-white font-medium">~3 mos</span>
-                    <span className="text-text-muted">Avg Time</span>
+                    <span className="text-white font-medium">About {roadmap.hours} hours</span>
+                    <span className="text-text-muted">Study and practice</span>
                   </div>
                 </div>
 
@@ -278,9 +230,9 @@ export default async function RoadmapsPage() {
       <section className="w-full bg-[#0D0D0D] border-y border-[#3F3F46] py-8 mb-24">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 text-center text-[14px] font-body text-text-muted">
-            <span>450 nodes of knowledge</span>
+            <span>{TOPIC_COUNT} topics with practice and interview questions</span>
             <span className="hidden md:inline">•</span>
-            <span>6 career paths</span>
+            <span>{Object.keys(ROADMAPS).length} career paths</span>
             <span className="hidden md:inline">•</span>
             <span>Built for India&apos;s hardware engineers</span>
           </div>

@@ -1,15 +1,19 @@
 {
   "id": "pcb-design-engineer",
   "title": "PCB Design Engineer",
-  "description": "Master professional PCB design from schematic capture to manufacturing.",
+  "description": "Go from an idea to a tested board: schematic, footprints, layout, signal and power integrity, EMC and manufacturing.",
   "skills": [
+    "electronic-components",
     "circuit-design",
     "schematic-design",
     "kicad",
     "altium-designer",
     "easyeda",
+    "footprints-libraries",
     "pcb-rules",
     "pcb-layout",
+    "stackup-impedance",
+    "power-integrity",
     "signal-integrity",
     "emi-emc",
     "manufacturing",
@@ -17,6 +21,10 @@
     "testing"
   ],
   "connections": [
+    {
+      "source": "electronic-components",
+      "target": "circuit-design"
+    },
     {
       "source": "circuit-design",
       "target": "schematic-design"
@@ -26,15 +34,19 @@
       "target": "kicad"
     },
     {
-      "source": "kicad",
+      "source": "schematic-design",
       "target": "altium-designer"
     },
     {
-      "source": "altium-designer",
+      "source": "schematic-design",
       "target": "easyeda"
     },
     {
-      "source": "easyeda",
+      "source": "schematic-design",
+      "target": "footprints-libraries"
+    },
+    {
+      "source": "footprints-libraries",
       "target": "pcb-rules"
     },
     {
@@ -43,6 +55,14 @@
     },
     {
       "source": "pcb-layout",
+      "target": "stackup-impedance"
+    },
+    {
+      "source": "stackup-impedance",
+      "target": "power-integrity"
+    },
+    {
+      "source": "stackup-impedance",
       "target": "signal-integrity"
     },
     {
@@ -50,7 +70,11 @@
       "target": "emi-emc"
     },
     {
-      "source": "emi-emc",
+      "source": "power-integrity",
+      "target": "emi-emc"
+    },
+    {
+      "source": "pcb-layout",
       "target": "manufacturing"
     },
     {

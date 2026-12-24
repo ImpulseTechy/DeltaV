@@ -1,12 +1,11 @@
 'use client'
 
-import React, { useState, useEffect, useCallback, Suspense } from 'react'
+import React, { useState, useEffect, useCallback, useMemo, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import {
   ReactFlow,
   Background,
   useNodesState,
-  useEdgesState,
   Node,
   Edge,
   ReactFlowProvider,
@@ -20,18 +19,19 @@ import '@xyflow/react/dist/style.css'
 import { Search, ArrowLeft, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 
-import SkillNode, { SkillNodeData, SkillProgressState } from './SkillNode'
+import SkillNode, { type SkillNodeData, type SkillProgressState } from './SkillNode'
 import AnimatedCircuitEdge from './AnimatedCircuitEdge'
 import SkillPanel from './SkillPanel'
 
-import { getLayoutedElements } from '@/lib/layout/graphLayout'
-import { CareerPath } from '@/types/skills'
-import { getSkill } from '@/data/skills/registry'
+import { getLayoutedElements, NODE_WIDTH } from '@/lib/layout/graphLayout'
+import type { CareerPath, Skill } from '@/types/skills'
 import { useToast } from '@/components/ui/Toast'
 import {
   importGuestProgress, readGuestProgress, toDbStatus, writeGuestProgress,
   type Progress, type SavedStatus,
 } from '@/lib/roadmaps/progress'
+
+const HEADER_HEIGHT = 60
 
 const nodeTypes: NodeTypes = {
   customNode: SkillNode as NodeTypes[string],
@@ -43,74 +43,64 @@ const edgeTypes: EdgeTypes = {
 
 interface RoadmapDiagramProps {
   roadmapData: CareerPath
+  /** The content of this roadmap's topics, in the same order as `roadmapData.skills`. */
+  skills: Skill[]
   /** The signed-in student's progress from their account. */
   savedProgress: Progress
   userLoggedIn: boolean
 }
 
-function DiagramContent({ roadmapData, savedProgress, userLoggedIn }: RoadmapDiagramProps) {
+function layoutRoadmap(roadmap: CareerPath, skills: Skill[]) {
+  const nodes = skills.map((skill): Node<SkillNodeData> => ({
+    id: skill.id,
+    type: 'customNode',
+    position: { x: 0, y: 0 },
+    data: { skill, status: 'available' },
+  }))
+  const edges = roadmap.connections.map(({ source, target }): Edge => ({
+    id: `e-${source}-${target}`, source, target, type: 'circuitEdge',
+  }))
+  return getLayoutedElements(nodes, edges, 'TB')
+}
+
+function DiagramContent({ roadmapData, skills, savedProgress, userLoggedIn }: RoadmapDiagramProps) {
   const { toast } = useToast()
   const searchParams = useSearchParams()
   
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(searchParams.get('skill'))
-  const { setCenter, fitView } = useReactFlow()
+  const { setCenter } = useReactFlow()
   
-  const [nodes, setNodes, onNodesChange] = useNodesState<Node<SkillNodeData>>([])
-  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([])
+  const [layout] = useState(() => layoutRoadmap(roadmapData, skills))
+  // Holds positions and measured sizes only. Lock, search and hover states are added in `shownNodes`;
+  // writing them back here could wipe a size while it is being measured, and the lines would disappear.
+  const [nodes, , onNodesChange] = useNodesState(layout.nodes)
   
   const [searchQuery, setSearchQuery] = useState('')
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null)
   
   const [progress, setProgress] = useState<Record<string, SkillProgressState>>(savedProgress)
 
-  // 1. Initialize Graph Data & Layout
   useEffect(() => {
-    // Create initial nodes
-    const initialNodes: Node<SkillNodeData>[] = roadmapData.skills.map(skillId => {
-      const skill = getSkill(skillId)
-      if (!skill) throw new Error(`Skill ${skillId} not found in registry`)
-      
-      return {
-        id: skillId,
-        type: 'customNode',
-        position: { x: 0, y: 0 }, // Will be set by layout engine
-        data: {
-          skill,
-          status: 'available', // Default, updated later
-        }
+    // Show the full width of the roadmap from its top, or the part around its first topic if that
+    // would make the text too small. A direct link to a topic starts at that topic.
+    const linked = layout.nodes.find((node) => node.id === new URLSearchParams(window.location.search).get('skill'))
+    const timer = setTimeout(() => {
+      if (linked) {
+        setCenter(linked.position.x + 350, linked.position.y + 40, { zoom: 1 })
+        return
       }
-    })
-
-    // Create initial edges
-    const initialEdges: Edge[] = roadmapData.connections.map((conn) => ({
-      id: `e-${conn.source}-${conn.target}`,
-      source: conn.source,
-      target: conn.target,
-      type: 'circuitEdge',
-      data: {}
-    }))
-
-    // Apply auto-layout
-    const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedElements(initialNodes, initialEdges, 'TB')
-    
-    setNodes(layoutedNodes)
-    setEdges(layoutedEdges)
-    
-    // Center on the first/root node at a comfortable zoom level
-    setTimeout(() => {
-      if (layoutedNodes.length > 0) {
-        // Find root nodes (no incoming edges)
-        const rootNodes = layoutedNodes.filter(node => !initialEdges.some(edge => edge.target === node.id));
-        const targetNode = rootNodes.length > 0 ? rootNodes[0] : layoutedNodes[0];
-        
-        // Offset y to place the node near the top, and center x
-        setCenter(targetNode.position.x + 120, targetNode.position.y - 100, { zoom: 1.0, duration: 800 });
-      } else {
-        fitView({ padding: 0.2, duration: 800 });
-      }
+      const xs = layout.nodes.map((node) => node.position.x)
+      const left = Math.min(...xs) - 40
+      const right = Math.max(...xs) + NODE_WIDTH + 40
+      const fit = window.innerWidth / (right - left)
+      const zoom = fit >= 0.6 ? Math.min(1, fit) : 0.8
+      const half = Math.min(window.innerWidth / zoom, right - left) / 2
+      const x = Math.min(right - half, Math.max(left + half, layout.nodes[0].position.x + NODE_WIDTH / 2))
+      const top = Math.min(...layout.nodes.map((node) => node.position.y))
+      setCenter(x, top + (window.innerHeight - HEADER_HEIGHT) / 2 / zoom - 40, { zoom })
     }, 100)
-    
-  }, [roadmapData, setNodes, setEdges, fitView, setCenter])
+    return () => clearTimeout(timer)
+  }, [layout, setCenter])
 
   // Progress made in this browser before signing in. Finished topics win over the saved copy.
   useEffect(() => {
@@ -155,92 +145,54 @@ function DiagramContent({ roadmapData, savedProgress, userLoggedIn }: RoadmapDia
     return parents.some(p => currentProgress[p] !== 'completed' && currentProgress[p] !== 'mastered')
   }, [roadmapData.connections])
 
-  // 2. Apply State (Search, Hover, Progress) to Nodes & Edges
+  const query = searchQuery.trim().toLowerCase()
+
+  // The hovered topic and everything that leads to it.
+  const path = useMemo(
+    () => hoveredNodeId ? getAllAncestors(hoveredNodeId, roadmapData.connections).add(hoveredNodeId) : null,
+    [hoveredNodeId, getAllAncestors, roadmapData.connections],
+  )
+
+  const shownNodes = useMemo(() => nodes.map((n) => {
+    const isMatch = query !== '' && n.data.skill.title.toLowerCase().includes(query)
+    const onPath = path?.has(n.id) ?? false
+    const saved = progress[n.id] ?? 'available'
+    return {
+      ...n,
+      selected: n.id === selectedNodeId,
+      data: {
+        skill: n.data.skill,
+        status: saved === 'available' && isSkillLocked(n.id, progress) ? 'locked' : saved,
+        isHighlighted: isMatch,
+        isDimmed: (query !== '' && !isMatch) || (path !== null && !onPath),
+        isPathHovered: onPath,
+      } satisfies SkillNodeData,
+    }
+  }), [nodes, query, path, progress, selectedNodeId, isSkillLocked])
+
+  const shownEdges = useMemo(() => layout.edges.map((e) => {
+    const onPath = path !== null && path.has(e.source) && path.has(e.target)
+    return { ...e, data: { isHighlighted: onPath, isDimmed: query !== '' || (path !== null && !onPath) } }
+  }), [layout.edges, query, path])
+
+  // Move to the first topic that matches the search.
   useEffect(() => {
-    if (nodes.length === 0) return
-
-    let targetSearchNode: Node | null = null
-    const q = searchQuery.toLowerCase()
-
-    // Determine path highlights if hovering
-    const pathNodes = new Set<string>()
-    const pathEdges = new Set<string>()
-
-    if (hoveredNodeId) {
-      const ancestors = getAllAncestors(hoveredNodeId, roadmapData.connections)
-      ancestors.forEach(a => pathNodes.add(a))
-      pathNodes.add(hoveredNodeId) // Include self
-      
-      roadmapData.connections.forEach(conn => {
-        if (pathNodes.has(conn.source) && pathNodes.has(conn.target)) {
-          pathEdges.add(`e-${conn.source}-${conn.target}`)
-        }
-      })
-    }
-
-    setNodes((nds) => nds.map((n) => {
-      const isSearchMatch = q !== '' && n.data.skill.title.toLowerCase().includes(q)
-      if (isSearchMatch && !targetSearchNode) {
-        targetSearchNode = n
-      }
-
-      // Check lock status
-      let currentStatus = progress[n.id] || 'available'
-      if (currentStatus === 'available' && isSkillLocked(n.id, progress)) {
-        currentStatus = 'locked'
-      }
-
-      const isPathHovered = hoveredNodeId ? pathNodes.has(n.id) : false
-      const isDimmed = (q !== '' && !isSearchMatch) || (hoveredNodeId !== null && !isPathHovered)
-
-      return {
-        ...n,
-        selected: n.id === selectedNodeId,
-        data: {
-          ...n.data,
-          status: currentStatus,
-          isHighlighted: isSearchMatch,
-          isDimmed,
-          isPathHovered
-        }
-      }
-    }))
-
-    setEdges((eds) => eds.map((e) => {
-      const isSearchMatch = q !== ''
-      const isPathHovered = hoveredNodeId ? pathEdges.has(e.id) : false
-      const isDimmed = (isSearchMatch) || (hoveredNodeId !== null && !isPathHovered)
-
-      return {
-        ...e,
-        data: {
-          ...e.data,
-          isHighlighted: isPathHovered,
-          isDimmed
-        }
-      }
-    }))
-
-    if (targetSearchNode) {
-      setCenter((targetSearchNode as Node).position.x + 120, (targetSearchNode as Node).position.y, { zoom: 1.2, duration: 800 })
-    }
-    // nodes.length only guards the first run; adding it would re-run highlighting on every node update.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery, hoveredNodeId, progress, selectedNodeId, setNodes, setEdges, getAllAncestors, roadmapData.connections, isSkillLocked, setCenter])
+    if (query === '') return
+    const match = layout.nodes.find((n) => n.data.skill.title.toLowerCase().includes(query))
+    if (match) setCenter(match.position.x + NODE_WIDTH / 2, match.position.y, { zoom: 1.2, duration: 800 })
+  }, [query, layout.nodes, setCenter])
 
   // Center on selected node when opening sidebar
   useEffect(() => {
     if (selectedNodeId) {
-      const node = nodes.find(n => n.id === selectedNodeId)
+      const node = layout.nodes.find(n => n.id === selectedNodeId)
       if (node) {
         // Offset the center of the viewport to the right of the node
         // so the node itself is pushed to the left side of the screen
         setCenter(node.position.x + 350, node.position.y + 40, { zoom: 1.2, duration: 800 })
       }
     }
-    // Re-center only when the selection changes; depending on `nodes` would re-center on every hover.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedNodeId])
+  }, [selectedNodeId, layout.nodes, setCenter])
 
   const openSkill = useCallback((id: string) => {
     setSelectedNodeId(id)
@@ -284,7 +236,8 @@ function DiagramContent({ roadmapData, savedProgress, userLoggedIn }: RoadmapDia
     }
   }
 
-  const selectedNode = selectedNodeId ? nodes.find(n => n.id === selectedNodeId) : null
+  const titlesOf = (ids: string[]) => skills.filter((s) => ids.includes(s.id)).map(({ id, title }) => ({ id, title }))
+  const selectedNode = shownNodes.find((n) => n.id === selectedNodeId)
 
   return (
     <div className="flex flex-col h-screen w-full bg-[#0A0E1A] overflow-hidden">
@@ -320,10 +273,9 @@ function DiagramContent({ roadmapData, savedProgress, userLoggedIn }: RoadmapDia
       {/* CANVAS */}
       <div className="relative w-full h-full pt-[60px] isolate z-0" onKeyDown={onCanvasKeyDown}>
         <ReactFlow
-          nodes={nodes}
-          edges={edges}
+          nodes={shownNodes}
+          edges={shownEdges}
           onNodesChange={onNodesChange}
-          onEdgesChange={onEdgesChange}
           onNodeClick={onNodeClick}
           onNodeMouseEnter={onNodeMouseEnter}
           onNodeMouseLeave={onNodeMouseLeave}
@@ -331,11 +283,11 @@ function DiagramContent({ roadmapData, savedProgress, userLoggedIn }: RoadmapDia
           edgeTypes={edgeTypes}
           minZoom={0.2}
           maxZoom={2}
-          panOnDrag={!selectedNodeId}
-          panOnScroll={!selectedNodeId}
+          panOnDrag={!selectedNode}
+          panOnScroll={!selectedNode}
           zoomOnScroll={false}
-          zoomOnDoubleClick={!selectedNodeId}
-          zoomOnPinch={!selectedNodeId}
+          zoomOnDoubleClick={!selectedNode}
+          zoomOnPinch={!selectedNode}
           nodesDraggable={false}
           nodesConnectable={false}
           panOnScrollMode={PanOnScrollMode.Free}
@@ -349,11 +301,12 @@ function DiagramContent({ roadmapData, savedProgress, userLoggedIn }: RoadmapDia
       <SkillPanel
         skill={selectedNode?.data.skill || null}
         status={selectedNode?.data.status || 'locked'}
-        isOpen={!!selectedNodeId}
+        isOpen={!!selectedNode}
         onClose={handleCloseSidebar}
         onStatusChange={handleStatusChange}
         onNavigateToSkill={openSkill}
-        getSkillData={getSkill}
+        before={titlesOf(roadmapData.connections.filter((c) => c.target === selectedNodeId).map((c) => c.source))}
+        after={titlesOf(roadmapData.connections.filter((c) => c.source === selectedNodeId).map((c) => c.target))}
       />
     </div>
   )

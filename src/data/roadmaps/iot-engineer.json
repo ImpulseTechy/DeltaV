@@ -1,23 +1,28 @@
 {
   "id": "iot-engineer",
   "title": "IoT Engineer",
-  "description": "Master connected devices, embedded systems, networking, cloud platforms, and real-world IoT deployments.",
+  "description": "Build connected devices end to end: hardware, Wi-Fi, BLE and LoRa, MQTT, cloud, security and over-the-air updates.",
   "skills": [
     "electronics",
     "embedded-systems",
     "communication-protocols",
     "networking",
-    "mqtt",
-    "http",
-    "wi-fi",
+    "sensors",
     "ble",
     "lora",
+    "wi-fi",
+    "cellular-iot",
+    "mqtt",
+    "http",
+    "low-power-design",
+    "edge-ai",
+    "iot-dashboards",
     "cloud-iot",
     "aws-iot",
     "azure-iot",
     "firebase",
-    "edge-ai",
-    "iot-security"
+    "iot-security",
+    "ota-updates"
   ],
   "connections": [
     {
@@ -29,31 +34,55 @@
       "target": "communication-protocols"
     },
     {
-      "source": "communication-protocols",
+      "source": "embedded-systems",
       "target": "networking"
     },
     {
-      "source": "networking",
-      "target": "mqtt"
+      "source": "communication-protocols",
+      "target": "sensors"
     },
     {
-      "source": "mqtt",
-      "target": "http"
-    },
-    {
-      "source": "http",
-      "target": "wi-fi"
-    },
-    {
-      "source": "wi-fi",
+      "source": "communication-protocols",
       "target": "ble"
     },
     {
-      "source": "ble",
+      "source": "communication-protocols",
       "target": "lora"
     },
     {
-      "source": "lora",
+      "source": "networking",
+      "target": "wi-fi"
+    },
+    {
+      "source": "networking",
+      "target": "cellular-iot"
+    },
+    {
+      "source": "wi-fi",
+      "target": "mqtt"
+    },
+    {
+      "source": "wi-fi",
+      "target": "http"
+    },
+    {
+      "source": "sensors",
+      "target": "low-power-design"
+    },
+    {
+      "source": "sensors",
+      "target": "edge-ai"
+    },
+    {
+      "source": "mqtt",
+      "target": "iot-dashboards"
+    },
+    {
+      "source": "mqtt",
+      "target": "cloud-iot"
+    },
+    {
+      "source": "http",
       "target": "cloud-iot"
     },
     {
@@ -61,20 +90,24 @@
       "target": "aws-iot"
     },
     {
-      "source": "aws-iot",
+      "source": "cloud-iot",
       "target": "azure-iot"
     },
     {
-      "source": "azure-iot",
+      "source": "cloud-iot",
       "target": "firebase"
     },
     {
-      "source": "firebase",
-      "target": "edge-ai"
+      "source": "cloud-iot",
+      "target": "iot-security"
     },
     {
-      "source": "edge-ai",
-      "target": "iot-security"
+      "source": "http",
+      "target": "ota-updates"
+    },
+    {
+      "source": "iot-security",
+      "target": "ota-updates"
     }
   ]
 }

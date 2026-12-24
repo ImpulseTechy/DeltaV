@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --import ./tests/support/alias.mjs --test tests/unit/*.test.ts tests/database.test.mjs",
-    "test:app": "node tests/run-app-tests.mjs"
+    "test:app": "node tests/run-app-tests.mjs",
+    "check:links": "node --import ./tests/support/alias.mjs tests/check-links.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

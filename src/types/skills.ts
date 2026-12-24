@@ -1,107 +1,44 @@
 export type SkillDifficulty = 'Beginner' | 'Intermediate' | 'Advanced'
 
-export interface BaseResource {
-  id: string
+export type ResourceKind = 'lab' | 'simulator' | 'course' | 'video' | 'guide' | 'docs' | 'book' | 'tool'
+
+export interface Resource {
+  kind: ResourceKind
   title: string
-  difficulty?: SkillDifficulty
-  estimatedTime?: string
-  description?: string
-  url?: string
+  /** Who publishes it. */
+  source: string
+  url: string
 }
 
-export interface VideoResource extends BaseResource {
-  thumbnail?: string
-  author?: string
-  platform?: string // e.g., YouTube, Udemy
-}
-
-export interface BookResource extends BaseResource {
-  coverImage?: string
-  author?: string
-}
-
-export interface DocResource extends BaseResource {
-  platform?: string
-}
-
-export interface ArticleResource extends BaseResource {
-  author?: string
-}
-
-export interface SimulationResource extends BaseResource {
-  platform?: string
-}
-
-export interface PracticeResource extends BaseResource {
-  completed?: boolean
-}
-
-export interface ProjectResource extends BaseResource {
-  requiredSkills?: string[]
-  projectPreviewImage?: string
-}
-
-export interface InterviewQuestion {
-  id: string
-  question: string
-  answer?: string
-  type: 'Conceptual' | 'Practical' | 'Coding'
-}
-
-export interface QuizResource {
-  id: string
-  questionCount: number
-  passingScore: number
-  difficulty: SkillDifficulty
-  completed?: boolean
-}
-
-export interface SkillResources {
-  videos?: VideoResource[]
-  books?: BookResource[]
-  documentation?: DocResource[]
-  blogs?: ArticleResource[]
-  simulations?: SimulationResource[]
-  exercises?: PracticeResource[]
-  projects?: ProjectResource[]
-  interviewQuestions?: InterviewQuestion[]
-  quiz?: QuizResource
-}
-
+/** One roadmap topic, ready to show. Written as a `Topic` in src/data/skills. */
 export interface Skill {
   id: string
   title: string
-  icon?: string
-  description: string
+  icon: string
   difficulty: SkillDifficulty
-  estimatedTime: string // e.g., "4 hours"
-  
-  // Learning Content
-  whyLearnThis?: string
-  prerequisites?: string[] // array of skill IDs
-  learningOutcomes?: string[]
-  theory?: string
-  
-  // Structured Resources
-  resources?: SkillResources
-  
-  // Metadata
-  relatedSkills?: string[] // array of skill IDs
-  careerPaths?: string[]
-  tags?: string[]
-  lastUpdated?: string
+  /** Study and practice time for someone who knows the topics before it. */
+  hours: number
+  description: string
+  whyLearnThis: string
+  learningOutcomes: string[]
+  /** The facts, formulas and values worth remembering. */
+  keyPoints: string[]
+  exercises: string[]
+  project: { title: string; description: string }
+  questions: { question: string; answer: string }[]
+  resources: Resource[]
 }
 
-// Defines a Career Path (Roadmap) which is just a collection of connections
 export interface CareerPathConnection {
-  source: string // skill ID
-  target: string // skill ID
+  /** The topic to finish first. */
+  source: string
+  target: string
 }
 
 export interface CareerPath {
   id: string
   title: string
   description: string
-  skills: string[] // Array of skill IDs included in this path
+  skills: string[]
   connections: CareerPathConnection[]
 }

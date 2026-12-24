@@ -1,4 +1,5 @@
-import type { CareerPath } from '@/types/skills'
+import type { CareerPath, Skill } from '@/types/skills'
+import { getSkill } from '@/data/skills/registry'
 import automation from '@/data/roadmaps/automation-engineer.json'
 import computerVision from '@/data/roadmaps/computer-vision-engineer.json'
 import eee from '@/data/roadmaps/eee-automation.json'
@@ -24,4 +25,13 @@ export const ROADMAPS: Record<string, CareerPath> = {
 
 export function getRoadmap(slug: unknown): CareerPath | null {
   return typeof slug === 'string' && Object.hasOwn(ROADMAPS, slug) ? ROADMAPS[slug] : null
+}
+
+/** The topics of a roadmap with their content. Server only: the full topic library is large. */
+export function roadmapSkills(roadmap: CareerPath): Skill[] {
+  return roadmap.skills.map((id) => {
+    const skill = getSkill(id)
+    if (!skill) throw new Error(`Roadmap ${roadmap.id}: no content for topic ${id}`)
+    return skill
+  })
 }

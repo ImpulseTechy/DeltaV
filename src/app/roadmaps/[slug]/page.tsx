@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import RoadmapDiagram from '@/components/roadmaps/RoadmapDiagram'
-import { ROADMAPS, getRoadmap } from '@/lib/roadmaps/data'
+import { ROADMAPS, getRoadmap, roadmapSkills } from '@/lib/roadmaps/data'
 import { pageMetadata, shorten } from '@/lib/site'
 import { fromDbRows, type Progress } from '@/lib/roadmaps/progress'
 
@@ -59,8 +59,10 @@ export default async function RoadmapSlugPage({ params }: Props) {
   }
 
   return (
-    <RoadmapDiagram 
+    <RoadmapDiagram
+      key={slug}
       roadmapData={data}
+      skills={roadmapSkills(data)}
       savedProgress={savedProgress}
       userLoggedIn={!!user}
     />
