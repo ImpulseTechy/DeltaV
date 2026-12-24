@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/lib/site'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { requireAdmin, escapeHtml } from '@/lib/auth/requireAdmin'
@@ -54,6 +55,7 @@ export async function updateBookingStatus(id: string, decision: Decision) {
     try {
       const { error: emailError } = await new Resend(process.env.RESEND_API_KEY).emails.send({
         from: 'Delta V Workshops <bookings@deltav.in>',
+        replyTo: CONTACT_EMAIL,
         to: booking.official_email,
         subject:
           decision.status === 'confirmed'

@@ -3,6 +3,15 @@ import type { Metadata } from 'next'
 /** The public address. deltav.in redirects here, so search engines must be given this one. */
 export const SITE_URL = 'https://www.deltav.in'
 
+/**
+ * Where students and colleges write to. deltav.in has no mail server (MX record), so mail to
+ * hello@deltav.in bounces. Change this once that mailbox exists.
+ */
+export const CONTACT_EMAIL = 'deltav.admin@gmail.com'
+
+/** The free virtual electrical lab. */
+export const LAB_URL = 'https://lab.deltav.in'
+
 type PageInfo = {
   title: string
   description: string

@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/lib/site'
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { formatDate } from '@/lib/dates'
@@ -95,7 +96,7 @@ export async function POST(req: NextRequest) {
 
     if (!saved) {
       return NextResponse.json(
-        { error: 'We could not save your request. Please try again, or email hello@deltav.in.' },
+        { error: `We could not save your request. Please try again, or email ${CONTACT_EMAIL}.` },
         { status: 503 }
       )
     }
@@ -107,6 +108,7 @@ export async function POST(req: NextRequest) {
       if (process.env.RESEND_API_KEY) {
         const { error: emailError } = await resend.emails.send({
           from: 'Delta V Workshops <bookings@deltav.in>', // Note: domain must be verified in Resend
+          replyTo: CONTACT_EMAIL,
           to: data.officialEmail,
           subject: 'Your Delta V workshop request has been received',
           html: `

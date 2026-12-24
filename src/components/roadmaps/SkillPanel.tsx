@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React, { useState } from 'react'
 import {
   X, CheckCircle, ExternalLink, BookOpen, Video, FileText, ChevronDown, ChevronRight,
@@ -14,6 +15,8 @@ interface SkillPanelProps {
   isOpen: boolean
   onClose: () => void
   onStatusChange: (status: 'in_progress' | 'completed') => void
+  /** Set for visitors who are not signed in: their progress stays in this browser. */
+  signInHref?: string
   onNavigateToSkill: (skillId: string) => void
   /** The topics directly before and after this one in the roadmap. */
   before: TopicLink[]
@@ -114,7 +117,7 @@ const SmallHeading = ({ children }: { children: React.ReactNode }) => (
 )
 
 export default function SkillPanel({
-  skill, status, isOpen, onClose, onStatusChange, onNavigateToSkill, before, after,
+  skill, status, isOpen, onClose, onStatusChange, onNavigateToSkill, before, after, signInHref,
 }: SkillPanelProps) {
   useEscape(isOpen, onClose)
   if (!skill) return null
@@ -240,6 +243,11 @@ export default function SkillPanel({
             <CheckCircle className="w-5 h-5" />
             {isDone ? 'Mark as Incomplete' : 'Mark Skill as Completed'}
           </button>
+        )}
+        {isDone && signInHref && (
+          <p className="mt-3 text-center font-body text-[13px] text-[#A1A1AA]">
+            Saved in this browser. <Link href={signInHref} className="text-orange underline">Sign in</Link> to keep it on every device.
+          </p>
         )}
       </div>
     </div>

@@ -35,7 +35,6 @@ const loadCourse = cache(async (slug: string) => {
     title: row?.title ?? base?.heading ?? base!.title,
     tagline: row?.description || base?.tagline || DEFAULT_TAGLINE,
     badge: row?.badge || base?.badge || 'Course',
-    price: row?.price ?? base!.price,
     originalPrice: row?.original_price ?? null,
     instructor: row?.instructor_name || null,
   }
@@ -58,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return pageMetadata({
     title: `${course.title} — Live Online Course`,
-    description: shorten(`${course.tagline === DEFAULT_TAGLINE ? `${course.title}.` : course.tagline} Live online course for ECE and EEE students in India, with a verifiable certificate.`),
+    description: shorten(`${course.tagline === DEFAULT_TAGLINE ? `${course.title}.` : course.tagline} Upcoming live online course for ECE and EEE students in India.`),
     path: `/courses/${slug}`,
     type: 'course',
     imageTitle: course.title,
@@ -75,16 +74,12 @@ export default async function CoursePage({ params }: Props) {
   const cohort = openCohort
     ? { id: openCohort.id, price: openCohort.price, dates: formatCohortDates(openCohort.start_date, openCohort.end_date) }
     : null
-  // The price shown and charged is the cohort's; the course record is only a fallback for display.
-  const price: number = openCohort?.price ?? course.price
-
-  const formattedPrice = formatInr(price)
-
-  const formattedOriginalPrice = course.originalPrice && course.originalPrice > price
+  const originalPrice = cohort && course.originalPrice && course.originalPrice > cohort.price
     ? formatInr(course.originalPrice)
     : null
 
-  const stats = [
+  // An upcoming course shows no price, dates or session counts: they are set when a batch opens.
+  const stats = !cohort ? [] : [
     ['Live Sessions', course.sessions],
     ['Duration', course.duration],
     ['Hands-on Projects', course.projects],
@@ -101,14 +96,16 @@ export default async function CoursePage({ params }: Props) {
       "name": "Delta V",
       "url": SITE_URL
     },
-    "offers": {
-      "@type": "Offer",
-      "price": price.toString(),
-      "priceCurrency": "INR",
-      "category": "Paid",
-      "url": `${SITE_URL}/courses/${slug}`,
-      "availability": cohort ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
-    }
+    ...(cohort && {
+      "offers": {
+        "@type": "Offer",
+        "price": cohort.price.toString(),
+        "priceCurrency": "INR",
+        "category": "Paid",
+        "url": `${SITE_URL}/courses/${slug}`,
+        "availability": "https://schema.org/InStock"
+      }
+    })
   }
 
   return (
@@ -188,7 +185,7 @@ export default async function CoursePage({ params }: Props) {
             {/* Syllabus */}
             {course.syllabus ? (
               <div className="mt-12">
-                <h2 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">SYLLABUS</h2>
+                <h2 className="font-mono text-orange text-sm mb-6 tracking-widest uppercase">{cohort ? 'SYLLABUS' : 'PLANNED SYLLABUS'}</h2>
                 <Accordion items={course.syllabus} />
               </div>
             ) : (
@@ -200,8 +197,8 @@ export default async function CoursePage({ params }: Props) {
             {/* On phones the enroll box is hidden, so the waitlist goes here */}
             {!cohort && (
               <div id="notify" className="lg:hidden mt-12">
-                <h2 className="font-mono text-orange text-sm mb-4 tracking-widest uppercase">Next batch</h2>
-                <p className="font-body text-text-secondary text-[15px] mb-4">No batch is open right now. Leave your email and we will tell you when the next one opens.</p>
+                <h2 className="font-mono text-orange text-sm mb-4 tracking-widest uppercase">Upcoming course</h2>
+                <p className="font-body text-text-secondary text-[15px] mb-4">This course is not open yet. Leave your email and we will tell you when it opens.</p>
                 <NotifyForm courseId={slug} />
               </div>
             )}
@@ -224,7 +221,7 @@ export default async function CoursePage({ params }: Props) {
               <div className="flex justify-between items-center mb-4">
                 <div className="flex items-center gap-2">
                   <span className={`w-2 h-2 rounded-full ${cohort ? 'bg-orange animate-pulse' : 'bg-text-muted'}`}></span>
-                  <span className="font-body text-white text-sm">{cohort ? 'Enrollment Open' : 'Next batch to be announced'}</span>
+                  <span className="font-body text-white text-sm">{cohort ? 'Enrollment Open' : 'Upcoming'}</span>
                 </div>
                 {openCohort?.seatsLeft != null && (
                   <span className="font-body text-orange font-medium text-[13px]">{openCohort.seatsLeft} seats remaining</span>
@@ -238,28 +235,26 @@ export default async function CoursePage({ params }: Props) {
 
               <div className="w-full h-[1px] bg-border my-4"></div>
 
-              {/* Pricing */}
-              <div className="flex items-baseline gap-3 mb-6">
-                <span className="font-display font-semibold text-white text-3xl">{formattedPrice}</span>
-                {formattedOriginalPrice && (
-                  <span className="font-body text-text-muted text-sm line-through">{formattedOriginalPrice}</span>
-                )}
-              </div>
-
-              {/* Enroll Button */}
               {cohort ? (
-                <EnrollButton slug={slug} cohort={cohort} courseTitle={course.title} duration={course.duration} />
+                <>
+                  <div className="flex items-baseline gap-3 mb-6">
+                    <span className="font-display font-semibold text-white text-3xl">{formatInr(cohort.price)}</span>
+                    {originalPrice && (
+                      <span className="font-body text-text-muted text-sm line-through">{originalPrice}</span>
+                    )}
+                  </div>
+                  <EnrollButton slug={slug} cohort={cohort} courseTitle={course.title} duration={course.duration} />
+                  <div className="mt-4 flex items-center justify-center gap-1.5 text-text-muted font-body text-[12px]">
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>Secure payment · Razorpay · UPI / Cards / EMI</span>
+                  </div>
+                </>
               ) : (
                 <>
-                  <p className="font-body text-text-secondary text-[13px] mb-3">Leave your email and we will tell you when the next batch opens.</p>
+                  <p className="font-body text-text-secondary text-[13px] mb-3">This course is not open yet. Leave your email and we will tell you when it opens.</p>
                   <NotifyForm courseId={slug} />
                 </>
               )}
-
-              <div className="mt-4 flex items-center justify-center gap-1.5 text-text-muted font-body text-[12px]">
-                <Lock className="w-3.5 h-3.5" />
-                <span>Secure payment · Razorpay · UPI / Cards / EMI</span>
-              </div>
 
               <div className="w-full h-[1px] bg-border my-6"></div>
 
@@ -267,7 +262,7 @@ export default async function CoursePage({ params }: Props) {
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <Award className="w-[16px] h-[16px] text-orange" />
-                  <span className="font-body text-text-secondary text-[13px]">Certificate of Completion issued</span>
+                  <span className="font-body text-text-secondary text-[13px]">Certificate when you complete the course</span>
                 </div>
                 
                 <ShareButton title={course.title} />
@@ -280,7 +275,7 @@ export default async function CoursePage({ params }: Props) {
       </div>
 
       {/* Mobile Fixed Bottom Bar */}
-      <MobileEnrollBar slug={slug} cohort={cohort} seatsLeft={openCohort?.seatsLeft ?? null} displayPrice={price} courseTitle={course.title} duration={course.duration} />
+      <MobileEnrollBar slug={slug} cohort={cohort} seatsLeft={openCohort?.seatsLeft ?? null} courseTitle={course.title} duration={course.duration} />
     </>
   )
 }

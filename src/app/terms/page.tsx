@@ -1,4 +1,4 @@
-import { pageMetadata } from '@/lib/site'
+import { CONTACT_EMAIL, pageMetadata } from '@/lib/site'
 import Link from 'next/link'
 import TextPage, { TextSection } from '@/components/layout/TextPage'
 
@@ -19,6 +19,7 @@ export default function TermsPage() {
       </TextSection>
       <TextSection title="Courses and payment">
         <ul>
+          <li>A course can be bought only while enrollment for a batch is open.</li>
           <li>Prices are in Indian rupees. GST is added and shown before you pay.</li>
           <li>Payments are handled by Razorpay. Your place is confirmed once Razorpay confirms the payment.</li>
           <li>Enrollment is for you and for the batch you chose. Please do not share class links, recordings or materials.</li>
@@ -40,7 +41,7 @@ export default function TermsPage() {
         <p>Roadmaps are free learning guides. They link to other websites that we do not control.</p>
       </TextSection>
       <TextSection title="Questions">
-        <p>Email <a href="mailto:hello@deltav.in">hello@deltav.in</a>.</p>
+        <p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       </TextSection>
     </TextPage>
   )

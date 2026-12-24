@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import Accordion from '@/components/ui/Accordion'
 import Button from '@/components/ui/Button'
 import { formatDate } from '@/lib/dates'
-import { pageMetadata, shorten } from '@/lib/site'
+import { CONTACT_EMAIL, pageMetadata, shorten } from '@/lib/site'
 import { isPlaceholder, publishable } from '@/lib/content/placeholder'
 
 // Hardcoded Workshop Data
@@ -395,7 +395,7 @@ export default async function WorkshopPage({ params }: Props) {
             <p className="mb-4">Have questions about this workshop? Reach out directly:</p>
             <div className="space-y-2 text-text-secondary">
               <p><strong className="text-white">Phone:</strong> 7020139222 (Yogesh Bawane) &middot; 9058192559 (Madhav Agarwal)</p>
-              <p><strong className="text-white">Email:</strong> deltav.admin@gmail.com</p>
+              <p><strong className="text-white">Email:</strong> <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a></p>
             </div>
           </div>
         </div>

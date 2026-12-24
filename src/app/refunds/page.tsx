@@ -1,4 +1,4 @@
-import { pageMetadata } from '@/lib/site'
+import { CONTACT_EMAIL, pageMetadata } from '@/lib/site'
 import TextPage, { TextSection } from '@/components/layout/TextPage'
 
 export const metadata = pageMetadata({
@@ -12,7 +12,7 @@ export default function RefundsPage() {
     <TextPage title="Refunds and cancellation" intro="You can cancel and get a full refund up to 48 hours before the first session of your batch.">
       <TextSection title="How to ask for a refund">
         <p>
-          Email <a href="mailto:hello@deltav.in">hello@deltav.in</a> from the address you signed up with. Tell us the
+          Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from the address you signed up with. Tell us the
           course, the batch and, if you have it, your Razorpay payment ID.
         </p>
       </TextSection>

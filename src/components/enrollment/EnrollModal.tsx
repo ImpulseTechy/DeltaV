@@ -1,5 +1,6 @@
 'use client'
 
+import { CONTACT_EMAIL } from '@/lib/site'
 import React, { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { Lock, X } from 'lucide-react'
@@ -268,7 +269,7 @@ export default function EnrollModal({
               </div>
               <h2 className="text-white font-display text-2xl font-semibold mb-2">Payment Received</h2>
               <p className="text-[#A1A1AA] text-sm mb-6">
-                Your enrollment is still being confirmed, so please do not pay again. Check your dashboard in a few minutes, or email hello@deltav.in if it does not appear.
+                Your enrollment is still being confirmed, so please do not pay again. Check your dashboard in a few minutes, or email {CONTACT_EMAIL} if it does not appear.
               </p>
               <Button href="/dashboard" className="w-full">
                 Go to Dashboard

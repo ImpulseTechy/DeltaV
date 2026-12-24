@@ -62,6 +62,16 @@ export default async function DashboardPage() {
     ? enrollments.find((e) => e.cohort_id === nextSession.cohort_id)?.cohorts?.course_id
     : undefined
 
+  const stats = [
+    ...(enrolledCount > 0
+      ? [{ label: 'Courses Enrolled', value: enrolledCount }, { label: 'Sessions Held', value: sessionsHeld }]
+      : [
+          { label: 'Roadmaps Started', value: roadmapStats.length },
+          { label: 'Topics Completed', value: roadmapStats.reduce((sum, stat) => sum + stat.completed, 0) },
+        ]),
+    { label: 'Certificates Earned', value: certificatesEarned },
+  ]
+
   return (
     <div className="space-y-10">
       {/* Greeting */}
@@ -76,11 +86,7 @@ export default async function DashboardPage() {
 
       {/* Section 1 - Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {[
-          { label: 'Courses Enrolled', value: enrolledCount },
-          { label: 'Sessions Held', value: sessionsHeld },
-          { label: 'Certificates Earned', value: certificatesEarned },
-        ].map((stat, idx) => (
+        {stats.map((stat, idx) => (
           <div key={idx} className="bg-[#1A1A1A] rounded-lg p-5 border border-[#3F3F46]">
             <div className="font-display font-semibold text-white text-3xl mb-1">{stat.value}</div>
             <div className="font-body text-text-muted text-[13px] uppercase tracking-wider">{stat.label}</div>

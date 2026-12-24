@@ -7,6 +7,7 @@ import { Menu, X, ChevronDown, User, LogOut, LayoutDashboard } from 'lucide-reac
 import { createClient } from '@/lib/supabase/client'
 import Button from '../ui/Button'
 import { clsx } from 'clsx'
+import { LAB_URL } from '@/lib/site'
 import { useEscape } from '@/lib/hooks/useEscape'
 import Image from 'next/image'
 import type { User as AuthUser } from '@supabase/supabase-js'
@@ -47,9 +48,10 @@ export default function Navbar() {
   }
 
   const navLinks = [
+    { name: 'Roadmaps', href: '/roadmaps' },
+    { name: 'Lab', href: LAB_URL },
     { name: 'Courses', href: '/courses' },
     { name: 'Workshops', href: '/#workshop-topics' },
-    { name: 'Roadmaps', href: '/roadmaps' },
     { name: 'About', href: '/about' },
   ]
 

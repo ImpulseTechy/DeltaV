@@ -9,16 +9,14 @@ export type CourseCardData = {
   slug: string
   title: string
   topicTag: string
-  duration: string
-  nextBatch: string
-  price: string
-  /** 'open' only while a batch is taking enrollments. */
-  status: 'open' | 'coming-soon'
+  tagline: string
+  /** The batch taking enrollments. Null for an upcoming course, which shows no price or dates. */
+  batch: { starts: string; price: string; duration: string } | null
 }
 
 /**
  * Every course a visitor may see: the built-in catalogue plus courses published in the admin
- * panel, without drafts. Dates, prices and availability come from the open batch.
+ * panel, without drafts.
  */
 export async function getCourseCards(): Promise<CourseCardData[]> {
   const [published, drafts] = await Promise.all([getPublishedCourses(), getDraftCourseIds()])
@@ -35,10 +33,14 @@ export async function getCourseCards(): Promise<CourseCardData[]> {
       slug,
       title: row?.title ?? base!.title,
       topicTag: row?.badge || base?.badge || 'Course',
-      duration: base ? [base.duration, base.sessions && `${base.sessions} sessions`].filter(Boolean).join(' · ') : '',
-      nextBatch: cohort ? formatDate(cohort.start_date) : 'To be announced',
-      price: formatInr(cohort?.price ?? row?.price ?? base!.price),
-      status: cohort ? 'open' : 'coming-soon',
+      tagline: row?.description || base?.tagline || '',
+      batch: cohort
+        ? {
+            starts: formatDate(cohort.start_date),
+            price: formatInr(cohort.price),
+            duration: base ? [base.duration, base.sessions && `${base.sessions} sessions`].filter(Boolean).join(' · ') : '',
+          }
+        : null,
     }
   })
 }

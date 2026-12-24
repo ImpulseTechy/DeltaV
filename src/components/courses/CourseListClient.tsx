@@ -72,9 +72,9 @@ export default function CourseListClient({ courses }: CourseListClientProps) {
 
         {/* CTA Strip Below Grid */}
         <div className="mt-16 lg:mt-24 w-full bg-bg-secondary border border-border rounded-xl p-8 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-6">
-          <span className="font-body text-text-secondary text-lg">Looking for a college workshop instead?</span>
-          <Button variant="ghost" size="lg" href="/#workshop-topics" className="whitespace-nowrap">
-            View Workshop Topics →
+          <span className="font-body text-text-secondary text-lg">Want to start learning today? The roadmaps are free.</span>
+          <Button variant="ghost" size="lg" href="/roadmaps" className="whitespace-nowrap">
+            Open the Roadmaps →
           </Button>
         </div>
       </div>

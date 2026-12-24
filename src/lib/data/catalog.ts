@@ -64,9 +64,9 @@ export const CATALOG: CatalogCourse[] = [
     price: 1999,
     sessions: 15,
   },
-  { slug: 'cubesat-design-build', title: 'CubeSat Design & Build', badge: 'ECE / Space', duration: '6 weeks', price: 2999 },
-  { slug: 'tinyml-edge-ai', title: 'TinyML & Edge AI', badge: 'ECE / AI', duration: '4 weeks', price: 1499 },
-  { slug: 'vfd-motor-drives', title: 'VFD & Motor Drives', badge: 'EEE / Automation', duration: '3 weeks', price: 999 },
+  { slug: 'cubesat-design-build', title: 'CubeSat Design & Build', tagline: 'How a small satellite is designed, built and tested.', badge: 'ECE / Space', duration: '6 weeks', price: 2999 },
+  { slug: 'tinyml-edge-ai', title: 'TinyML & Edge AI', tagline: 'Run small machine learning models on microcontrollers.', badge: 'ECE / AI', duration: '4 weeks', price: 1499 },
+  { slug: 'vfd-motor-drives', title: 'VFD & Motor Drives', tagline: 'How variable frequency drives control motors in industry.', badge: 'EEE / Automation', duration: '3 weeks', price: 999 },
 ]
 
 export const FEATURED_SLUGS = ['esp32-iot-fundamentals', 'embedded-systems-rtos', 'plc-industrial-automation']

@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/lib/site'
 import { getCertificateByCertId } from '@/lib/certificates/lookup'
 import { formatDate } from '@/lib/dates'
 import { ShieldCheck, ShieldX } from 'lucide-react'
@@ -32,7 +33,7 @@ export default async function VerifyCertificatePage({ params }: Props) {
           No certificate exists with this ID. Please check the ID and try again.
         </p>
         <a 
-          href="mailto:hello@deltav.in"
+          href={`mailto:${CONTACT_EMAIL}`}
           className="inline-flex items-center justify-center font-body text-sm font-medium text-[#A1A1AA] hover:text-white border border-[#3F3F46] rounded-lg px-6 py-3 hover:bg-[#1A1A1A] transition-colors"
         >
           Contact Delta V

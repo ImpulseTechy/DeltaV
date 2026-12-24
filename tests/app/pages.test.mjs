@@ -41,11 +41,13 @@ test('private pages are kept out of search engines', async () => {
 
 test('a course is only advertised as open while a batch is open', async () => {
   // The batches in the setup file ended in September 2026.
-  assert.doesNotMatch(await text('/courses'), /Admissions Open|Starting Soon/)
-  const closed = await text('/courses/esp32-iot-fundamentals')
-  assert.match(closed, /Next batch to be announced/)
-  assert.doesNotMatch(closed, /Enroll Now/)
-  assert.doesNotMatch(closed, /4,999/, 'no invented original price')
+  const paths = (await sitemapPaths()).filter((path) => path.startsWith('/courses/'))
+  assert.ok(paths.length >= 6)
+  for (const path of ['/', '/courses', ...paths]) {
+    const { html } = await get(path)
+    assert.match(visibleText(html), /Upcoming/, path)
+    assert.doesNotMatch(html, /₹|"offers"|Admissions Open|Enroll Now|Secure payment/, `${path} sells nothing`)
+  }
 
   await addOpenBatch('open-1')
   assert.match(await text('/courses'), /Admissions Open/)
@@ -83,6 +85,12 @@ test('unknown pages are 404 and retired roadmaps redirect', async () => {
   for (const [from, to] of [['/roadmaps/ece-core/op-amps', 'electronics-engineer'], ['/roadmaps/embedded-iot', 'embedded-systems-engineer']]) {
     assert.match((await get(from)).location, new RegExp(`/roadmaps/${to}$`))
   }
+})
+
+test('a wrong address leads somewhere useful', async () => {
+  const { status, html } = await get('/no-such-page')
+  assert.equal(status, 404)
+  assert.match(html, /href="\/roadmaps"/)
 })
 
 test('share images are drawn', async () => {

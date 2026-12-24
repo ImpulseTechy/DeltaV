@@ -13,7 +13,7 @@ import {
   LogOut, 
   Menu, 
   X, 
-  Search,
+  Search, Map,
   ShieldCheck 
 } from 'lucide-react'
 import { clsx } from 'clsx'
@@ -40,7 +40,8 @@ export default function Sidebar({ role }: SidebarProps) {
     { name: 'My Courses', href: '/dashboard/courses', icon: BookOpen },
     { name: 'Certificates', href: '/dashboard/certificates', icon: Award },
     { name: 'Profile', href: '/dashboard/profile', icon: User },
-    { name: 'Browse Courses', href: '/courses', icon: Search },
+    { name: 'Roadmaps', href: '/roadmaps', icon: Map },
+    { name: 'All Courses', href: '/courses', icon: Search },
   ]
 
   if (role === 'admin') {

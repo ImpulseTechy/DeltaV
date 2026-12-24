@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/lib/site'
 import { NextResponse } from 'next/server'
 import { getCertificateByCertId } from '@/lib/certificates/lookup'
 import { generateCertificatePdf, UnprintableNameError } from '@/lib/certificates/pdf'
@@ -26,7 +27,7 @@ export async function GET(
   } catch (error) {
     if (!(error instanceof UnprintableNameError)) throw error
     return NextResponse.json(
-      { error: 'The name on this certificate is not in English letters, so it cannot be printed. Please email hello@deltav.in to have it reissued.' },
+      { error: `The name on this certificate is not in English letters, so it cannot be printed. Please email ${CONTACT_EMAIL} to have it reissued.` },
       { status: 422 }
     )
   }

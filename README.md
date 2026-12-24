@@ -1,6 +1,6 @@
 # Delta V
 
-The website of Delta V: live online courses, college workshops, career roadmaps and verifiable certificates for ECE and EEE students. Live at [www.deltav.in](https://www.deltav.in).
+The website of Delta V: career roadmaps, a link to DeltaV Lab, upcoming live courses, college workshops and verifiable certificates for ECE and EEE students. Live at [www.deltav.in](https://www.deltav.in).
 
 Built with Next.js (App Router), React, TypeScript and Tailwind CSS. Supabase holds the data and sign-in, Razorpay takes payments, Resend sends email, and Vercel hosts it.
 
@@ -39,7 +39,8 @@ None of them need keys, and none can reach a real service. Stop `npm run dev` be
 
 ## Common jobs
 
-- **Open a batch:** Admin > Courses > Schedule cohort. A course shows "Admissions Open" only while a batch is set to enrolling, has not ended and has seats left.
+- **Start selling a course:** Admin > Courses > Schedule cohort. Until a batch is open, the course shows as "Upcoming" with a "Notify Me" form and no price. It shows a price and "Enroll" only while a batch is set to enrolling, has not ended and has seats left. To stop selling, close the batch.
+- **Change the contact email:** `CONTACT_EMAIL` in `src/lib/site.ts`.
 - **Add a course:** Admin > Courses > New Course. It gets a page and joins the course list and sitemap once published.
 - **Add a syllabus:** fill in `learnItems` and `syllabus` for the course in `src/lib/data/catalog.ts`. Sections with nothing in them stay hidden.
 - **Add roadmap resources:** put a real `https://` link in `src/data/skills/registry.ts`. Entries with `#` as the link are hidden. Do not run `generate_roadmaps.js` afterwards: it overwrites that file.

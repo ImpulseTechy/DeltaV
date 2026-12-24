@@ -32,6 +32,11 @@ test('new students finish onboarding first', async () => {
   await sql(`update profiles set onboarded = true where id = '${bina}'`)
   assert.equal((await get('/dashboard', bina)).status, 200)
   assert.equal((await get('/dashboard/profile', bina)).status, 200)
+  // Someone with no course sees roadmap progress and where to start, not course counters.
+  const dashboard = visibleText((await get('/dashboard', bina)).html)
+  assert.match(dashboard, /Roadmaps Started/)
+  assert.doesNotMatch(dashboard, /Courses Enrolled/)
+  assert.match((await get('/dashboard/courses', bina)).html, /Start a Roadmap/)
 })
 
 test('certificates keep the name they were issued with', async () => {

@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
 import Image from 'next/image'
+import { CONTACT_EMAIL, LAB_URL } from '@/lib/site'
 
 const Instagram = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -94,6 +95,16 @@ export default function Footer() {
             </h2>
             <ul className="flex flex-col gap-2 font-body text-sm text-text-secondary">
               <li>
+                <Link href="/roadmaps" className="hover:text-white transition-colors">
+                  Roadmaps
+                </Link>
+              </li>
+              <li>
+                <Link href={LAB_URL} className="hover:text-white transition-colors">
+                  DeltaV Lab
+                </Link>
+              </li>
+              <li>
                 <Link href="/courses" className="hover:text-white transition-colors">
                   Courses
                 </Link>
@@ -103,7 +114,6 @@ export default function Footer() {
                   Workshops
                 </Link>
               </li>
-
               <li>
                 <Link href="/book-workshop" className="hover:text-white transition-colors">
                   Book a Workshop
@@ -171,11 +181,11 @@ export default function Footer() {
               </a>
             </div>
             <a
-              href="mailto:hello@deltav.in"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="flex items-center gap-2 font-mono text-xs text-text-secondary hover:text-white transition-colors"
             >
               <Mail className="w-4 h-4 text-orange" />
-              hello@deltav.in
+              {CONTACT_EMAIL}
             </a>
           </div>
         </div>

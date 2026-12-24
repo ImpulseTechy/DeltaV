@@ -9,8 +9,8 @@ import Analytics from '@/components/analytics/Analytics'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Delta V | Premium ECE/EEE Engineering Education for Indian Students',
-  description: 'Master VLSI, ASIC, Embedded Systems, FPGA, RTOS, and Electric Vehicle powertrains. Build systems from scratch. An Orbital Research Lab initiative.',
+  title: 'Delta V | Hands-on Learning for ECE and EEE Students',
+  description: 'Free career roadmaps, a virtual electrical lab and college workshops for ECE and EEE students in India. An Orbital Research Lab brand.',
 }
 
 export default function RootLayout({

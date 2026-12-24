@@ -1,4 +1,4 @@
-import { pageMetadata } from '@/lib/site'
+import { CONTACT_EMAIL, pageMetadata } from '@/lib/site'
 import TextPage, { TextSection } from '@/components/layout/TextPage'
 
 export const metadata = pageMetadata({
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
       <TextSection title="Your choices">
         <p>
           You can change your details on your Profile page. To get a copy of your data, correct it, have it deleted, or raise a
-          complaint, email <a href="mailto:hello@deltav.in">hello@deltav.in</a>.
+          complaint, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </TextSection>
     </TextPage>

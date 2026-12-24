@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useState, useEffect, useCallback, useMemo, Suspense } from 'react'
+import React, { useState, useEffect, useCallback, useMemo, useRef, Suspense } from 'react'
+import { flushSync } from 'react-dom'
 import { useSearchParams } from 'next/navigation'
 import {
   ReactFlow,
@@ -16,7 +17,7 @@ import {
   type EdgeTypes,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
-import { Search, ArrowLeft, Loader2 } from 'lucide-react'
+import { Search, ArrowLeft, Loader2, X } from 'lucide-react'
 import Link from 'next/link'
 
 import SkillNode, { type SkillNodeData, type SkillProgressState } from './SkillNode'
@@ -76,6 +77,8 @@ function DiagramContent({ roadmapData, skills, savedProgress, userLoggedIn }: Ro
   const [nodes, , onNodesChange] = useNodesState(layout.nodes)
   
   const [searchQuery, setSearchQuery] = useState('')
+  const [phoneSearch, setPhoneSearch] = useState(false)
+  const searchInput = useRef<HTMLInputElement>(null)
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null)
   
   const [progress, setProgress] = useState<Record<string, SkillProgressState>>(savedProgress)
@@ -244,7 +247,7 @@ function DiagramContent({ roadmapData, skills, savedProgress, userLoggedIn }: Ro
       
       {/* HEADER BAR */}
       <header className="fixed top-0 w-full h-[60px] bg-[#0D0D0D] border-b border-[#3F3F46] z-[1100] px-4 md:px-6 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 md:gap-4 overflow-hidden">
+        <div className={`${phoneSearch ? 'hidden md:flex' : 'flex'} items-center gap-2 md:gap-4 overflow-hidden`}>
           <Link href="/roadmaps" className="font-body text-[13px] text-[#A1A1AA] hover:text-white flex items-center gap-1 transition-colors whitespace-nowrap">
             <ArrowLeft className="w-4 h-4" /> <span className="sr-only md:not-sr-only">All roadmaps</span>
           </Link>
@@ -254,19 +257,31 @@ function DiagramContent({ roadmapData, skills, savedProgress, userLoggedIn }: Ro
           </h1>
         </div>
 
-        <div className="flex items-center gap-4 shrink-0">
-          {/* Global Search */}
-          <div className="relative hidden md:block">
+        <div className={`flex items-center gap-2 shrink-0 ${phoneSearch ? 'w-full md:w-auto' : ''}`}>
+          <div className={`relative ${phoneSearch ? 'flex-1' : 'hidden'} md:block`}>
             <Search className="w-4 h-4 text-[#A1A1AA] absolute left-3 top-1/2 -translate-y-1/2" />
-            <input 
-              type="search" 
+            <input
+              ref={searchInput}
+              type="search"
               aria-label="Search skills"
               placeholder="Search skills (e.g. MQTT)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-[240px] md:w-[300px] bg-[#1A1A1A] border border-[#3F3F46] rounded-full pl-9 pr-4 py-2 font-body text-[13px] text-white focus:outline-none focus:border-orange focus:shadow-[0_0_10px_rgba(255,107,0,0.2)] transition-all"
+              className="w-full md:w-[300px] bg-[#1A1A1A] border border-[#3F3F46] rounded-full pl-9 pr-4 py-2 font-body text-[13px] text-white focus:outline-none focus:border-orange focus:shadow-[0_0_10px_rgba(255,107,0,0.2)] transition-all"
             />
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              flushSync(() => setPhoneSearch(!phoneSearch))
+              if (phoneSearch) setSearchQuery('')
+              else searchInput.current?.focus()
+            }}
+            aria-label={phoneSearch ? 'Close search' : 'Search topics'}
+            className="md:hidden p-2 text-[#A1A1AA] hover:text-white"
+          >
+            {phoneSearch ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
+          </button>
         </div>
       </header>
 
@@ -305,6 +320,7 @@ function DiagramContent({ roadmapData, skills, savedProgress, userLoggedIn }: Ro
         onClose={handleCloseSidebar}
         onStatusChange={handleStatusChange}
         onNavigateToSkill={openSkill}
+        signInHref={userLoggedIn ? undefined : `/auth?next=${encodeURIComponent(`/roadmaps/${roadmapData.id}`)}`}
         before={titlesOf(roadmapData.connections.filter((c) => c.target === selectedNodeId).map((c) => c.source))}
         after={titlesOf(roadmapData.connections.filter((c) => c.source === selectedNodeId).map((c) => c.target))}
       />

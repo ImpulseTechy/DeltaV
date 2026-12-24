@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
+import Button from '@/components/ui/Button'
 import { getMyEnrollments, titleFromSlug, cohortProgress } from '@/lib/data/enrollments'
 import { formatDate } from '@/lib/dates'
 
@@ -25,13 +26,11 @@ export default async function MyCoursesPage() {
 
       {!enrollments || enrollments.length === 0 ? (
         <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-10 text-center">
-          <p className="font-body text-[#A1A1AA] mb-6">You aren&apos;t enrolled in any courses yet.</p>
-          <Link 
-            href="/courses" 
-            className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-white text-sm py-2 px-6 rounded-md"
-          >
-            Browse Courses
-          </Link>
+          <p className="font-body text-[#A1A1AA] mb-6">You have not joined a course yet. See what is coming, or start a free roadmap now.</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button href="/roadmaps">Start a Roadmap</Button>
+            <Button variant="ghost" href="/courses">See Courses</Button>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

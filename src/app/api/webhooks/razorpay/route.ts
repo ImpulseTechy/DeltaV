@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/lib/site'
 import { NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { Resend } from 'resend'
@@ -16,15 +17,16 @@ async function sendEnrollmentEmail(email: string, amount: number) {
   try {
     const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: 'Delta V <hello@deltav.in>', // Domain must be verified in Resend
+      replyTo: CONTACT_EMAIL,
       to: [email],
       subject: "You're enrolled! Here's what's next.",
       html: `
         <h2>Welcome to Delta V!</h2>
         <p>Your payment of ₹${amount} was successful, and your enrollment is confirmed.</p>
         <p>We're excited to have you on board. You can access your course materials and dashboard via the link below:</p>
-        <p><a href="https://deltav.in/dashboard">Go to Dashboard</a></p>
+        <p><a href="https://www.deltav.in/dashboard">Go to Dashboard</a></p>
         <br/>
-        <p>If you have any questions, reply to this email or reach out to support.</p>
+        <p>If you have any questions, reply to this email.</p>
       `,
     })
     // Resend reports most failures in the result instead of throwing.

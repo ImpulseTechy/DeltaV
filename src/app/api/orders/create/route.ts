@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/lib/site'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
 
     if (existingEnrollment?.status === 'suspended') {
       return NextResponse.json(
-        { error: 'Your enrollment in this batch was cancelled. Please email hello@deltav.in to join again.' },
+        { error: `Your enrollment in this batch was cancelled. Please email ${CONTACT_EMAIL} to join again.` },
         { status: 409 }
       )
     }
