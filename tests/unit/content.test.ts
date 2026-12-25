@@ -5,6 +5,7 @@ import { LINKS } from '@/data/skills/links'
 import { TOPIC_FILES, TOPIC_IDS, getSkill } from '@/data/skills/registry'
 import { CATALOG, FEATURED_SLUGS, getCatalogCourse } from '@/lib/data/catalog'
 import { ROADMAPS, getRoadmap, roadmapSkills } from '@/lib/roadmaps/data'
+import { nextStep, roadmapSteps, studyHours } from '@/lib/roadmaps/steps'
 import { SITE_URL, pageMetadata, shorten } from '@/lib/site'
 
 test('every course has its own address and the featured ones exist', () => {
@@ -25,19 +26,35 @@ test('every roadmap uses topics that exist, and every topic is used', () => {
   assert.deepEqual(TOPIC_IDS.filter((id) => !used.has(id)), [])
 })
 
-test('every topic can be reached: no roadmap goes round in a circle', () => {
-  for (const [slug, { skills, connections }] of Object.entries(ROADMAPS)) {
-    const done = new Set<string>()
-    for (let before = -1; before !== done.size;) {
-      before = done.size
-      for (const id of skills) {
-        if (connections.every((c) => c.target !== id || done.has(c.source))) done.add(id)
-      }
+test('going from top to bottom never meets a topic before the ones it builds on', () => {
+  for (const [slug, { stages, skills, connections }] of Object.entries(ROADMAPS)) {
+    for (const { source, target } of connections) {
+      assert.ok(skills.indexOf(source) < skills.indexOf(target), `${slug}: ${target} comes before ${source}`)
+      assert.ok(!stages.some((s) => s.pickOne?.includes(source)), `${slug}: ${target} needs ${source}, which a student may skip`)
     }
-    assert.deepEqual(skills.filter((id) => !done.has(id)), [], slug)
-    // A topic joined to nothing would float beside the diagram.
-    for (const id of skills) assert.ok(connections.some((c) => c.source === id || c.target === id), `${slug}: ${id}`)
+    for (const { title, goal, topics, pickOne } of stages) {
+      assert.ok(goal.length > 10 && topics.length + (pickOne?.length ?? 0) > 0, `${slug}: ${title}`)
+      assert.ok(!pickOne || pickOne.length > 1, `${slug}: ${title} offers no choice`)
+    }
   }
+})
+
+test('the next step follows the page, and one option finishes a "pick one" group', () => {
+  const roadmap = { stages: [
+    { title: 'A', goal: 'a', topics: ['a1', 'a2'], pickOne: ['x', 'y'] },
+    { title: 'B', goal: 'b', topics: ['b1'] },
+  ] }
+  const after = (...ids: string[]) => {
+    const isDone = (id: string) => ids.includes(id)
+    return [nextStep(roadmap, isDone), roadmapSteps(roadmap, isDone).done]
+  }
+  assert.deepEqual(after(), [['a1'], 0])
+  assert.deepEqual(after('a2'), [['a1'], 1])
+  assert.deepEqual(after('a1', 'a2'), [['x', 'y'], 2])
+  assert.deepEqual(after('a1', 'a2', 'y'), [['b1'], 3])
+  assert.deepEqual(after('a1', 'a2', 'x', 'y', 'b1'), [null, 4])
+  assert.equal(roadmapSteps(roadmap, () => false).total, 4)
+  assert.equal(studyHours(roadmap.stages, (id) => (id === 'x' ? 10 : 4)), 19)
 })
 
 test('a topic written in two files would hide one of them', () => {

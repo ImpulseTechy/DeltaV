@@ -2,87 +2,49 @@
   "id": "vlsi-engineer",
   "title": "VLSI Engineer",
   "description": "Design chips from logic to layout: Verilog, RTL, verification, synthesis, timing analysis and physical design.",
-  "skills": [
-    "digital-logic",
-    "tcl-linux",
-    "cmos",
-    "verilog",
-    "rtl-design",
-    "systemverilog",
-    "fpga-basics",
-    "clock-domain-crossing",
-    "functional-verification",
-    "asic-design-flow",
-    "logic-synthesis",
-    "static-timing-analysis",
-    "dft",
-    "low-power-vlsi",
-    "physical-design"
+  "stages": [
+    {
+      "title": "Foundations",
+      "goal": "Know logic, transistors and the tools chip teams use.",
+      "topics": ["digital-logic", "cmos", "tcl-linux"]
+    },
+    {
+      "title": "Describe hardware in code",
+      "goal": "Write Verilog and run it on a real FPGA.",
+      "topics": ["verilog", "rtl-design", "fpga-basics"]
+    },
+    {
+      "title": "Prove that it works",
+      "goal": "Find the bugs before the chip is made.",
+      "topics": ["systemverilog", "clock-domain-crossing", "functional-verification"]
+    },
+    {
+      "title": "From code to gates",
+      "goal": "Turn your design into gates that meet timing.",
+      "topics": ["asic-design-flow", "logic-synthesis", "static-timing-analysis"]
+    },
+    {
+      "title": "Finish the chip",
+      "goal": "Make it testable, low-power and ready to manufacture.",
+      "topics": ["dft", "low-power-vlsi", "physical-design"]
+    }
   ],
   "connections": [
-    {
-      "source": "digital-logic",
-      "target": "cmos"
-    },
-    {
-      "source": "digital-logic",
-      "target": "verilog"
-    },
-    {
-      "source": "verilog",
-      "target": "rtl-design"
-    },
-    {
-      "source": "verilog",
-      "target": "systemverilog"
-    },
-    {
-      "source": "rtl-design",
-      "target": "fpga-basics"
-    },
-    {
-      "source": "rtl-design",
-      "target": "clock-domain-crossing"
-    },
-    {
-      "source": "rtl-design",
-      "target": "functional-verification"
-    },
-    {
-      "source": "systemverilog",
-      "target": "functional-verification"
-    },
-    {
-      "source": "rtl-design",
-      "target": "asic-design-flow"
-    },
-    {
-      "source": "cmos",
-      "target": "asic-design-flow"
-    },
-    {
-      "source": "asic-design-flow",
-      "target": "logic-synthesis"
-    },
-    {
-      "source": "tcl-linux",
-      "target": "logic-synthesis"
-    },
-    {
-      "source": "logic-synthesis",
-      "target": "static-timing-analysis"
-    },
-    {
-      "source": "logic-synthesis",
-      "target": "dft"
-    },
-    {
-      "source": "logic-synthesis",
-      "target": "low-power-vlsi"
-    },
-    {
-      "source": "static-timing-analysis",
-      "target": "physical-design"
-    }
+    { "source": "digital-logic", "target": "cmos" },
+    { "source": "digital-logic", "target": "verilog" },
+    { "source": "verilog", "target": "rtl-design" },
+    { "source": "verilog", "target": "systemverilog" },
+    { "source": "rtl-design", "target": "fpga-basics" },
+    { "source": "rtl-design", "target": "clock-domain-crossing" },
+    { "source": "rtl-design", "target": "functional-verification" },
+    { "source": "systemverilog", "target": "functional-verification" },
+    { "source": "rtl-design", "target": "asic-design-flow" },
+    { "source": "cmos", "target": "asic-design-flow" },
+    { "source": "asic-design-flow", "target": "logic-synthesis" },
+    { "source": "tcl-linux", "target": "logic-synthesis" },
+    { "source": "logic-synthesis", "target": "static-timing-analysis" },
+    { "source": "logic-synthesis", "target": "dft" },
+    { "source": "logic-synthesis", "target": "low-power-vlsi" },
+    { "source": "static-timing-analysis", "target": "physical-design" }
   ]
 }

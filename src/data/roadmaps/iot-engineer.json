@@ -2,112 +2,56 @@
   "id": "iot-engineer",
   "title": "IoT Engineer",
   "description": "Build connected devices end to end: hardware, Wi-Fi, BLE and LoRa, MQTT, cloud, security and over-the-air updates.",
-  "skills": [
-    "electronics",
-    "embedded-systems",
-    "communication-protocols",
-    "networking",
-    "sensors",
-    "ble",
-    "lora",
-    "wi-fi",
-    "cellular-iot",
-    "mqtt",
-    "http",
-    "low-power-design",
-    "edge-ai",
-    "iot-dashboards",
-    "cloud-iot",
-    "aws-iot",
-    "azure-iot",
-    "firebase",
-    "iot-security",
-    "ota-updates"
+  "stages": [
+    {
+      "title": "Build the device",
+      "goal": "Make a small board read the world around it.",
+      "topics": ["electronics", "embedded-systems", "communication-protocols", "sensors"]
+    },
+    {
+      "title": "Get it online",
+      "goal": "Connect with Wi-Fi first, then learn one more wireless link.",
+      "topics": ["networking", "wi-fi"],
+      "pickOne": ["ble", "lora", "cellular-iot"]
+    },
+    {
+      "title": "Send and show data",
+      "goal": "Move readings to a server and see them on a dashboard.",
+      "topics": ["mqtt", "http", "iot-dashboards"]
+    },
+    {
+      "title": "Use the cloud",
+      "goal": "Learn the idea, then one platform.",
+      "topics": ["cloud-iot"],
+      "pickOne": ["aws-iot", "azure-iot", "firebase"]
+    },
+    {
+      "title": "Make it a product",
+      "goal": "Secure it, update it remotely and make the battery last.",
+      "topics": ["iot-security", "ota-updates", "low-power-design", "edge-ai"]
+    }
   ],
   "connections": [
-    {
-      "source": "electronics",
-      "target": "embedded-systems"
-    },
-    {
-      "source": "embedded-systems",
-      "target": "communication-protocols"
-    },
-    {
-      "source": "embedded-systems",
-      "target": "networking"
-    },
-    {
-      "source": "communication-protocols",
-      "target": "sensors"
-    },
-    {
-      "source": "communication-protocols",
-      "target": "ble"
-    },
-    {
-      "source": "communication-protocols",
-      "target": "lora"
-    },
-    {
-      "source": "networking",
-      "target": "wi-fi"
-    },
-    {
-      "source": "networking",
-      "target": "cellular-iot"
-    },
-    {
-      "source": "wi-fi",
-      "target": "mqtt"
-    },
-    {
-      "source": "wi-fi",
-      "target": "http"
-    },
-    {
-      "source": "sensors",
-      "target": "low-power-design"
-    },
-    {
-      "source": "sensors",
-      "target": "edge-ai"
-    },
-    {
-      "source": "mqtt",
-      "target": "iot-dashboards"
-    },
-    {
-      "source": "mqtt",
-      "target": "cloud-iot"
-    },
-    {
-      "source": "http",
-      "target": "cloud-iot"
-    },
-    {
-      "source": "cloud-iot",
-      "target": "aws-iot"
-    },
-    {
-      "source": "cloud-iot",
-      "target": "azure-iot"
-    },
-    {
-      "source": "cloud-iot",
-      "target": "firebase"
-    },
-    {
-      "source": "cloud-iot",
-      "target": "iot-security"
-    },
-    {
-      "source": "http",
-      "target": "ota-updates"
-    },
-    {
-      "source": "iot-security",
-      "target": "ota-updates"
-    }
+    { "source": "electronics", "target": "embedded-systems" },
+    { "source": "embedded-systems", "target": "communication-protocols" },
+    { "source": "embedded-systems", "target": "networking" },
+    { "source": "communication-protocols", "target": "sensors" },
+    { "source": "communication-protocols", "target": "ble" },
+    { "source": "communication-protocols", "target": "lora" },
+    { "source": "networking", "target": "wi-fi" },
+    { "source": "networking", "target": "cellular-iot" },
+    { "source": "wi-fi", "target": "mqtt" },
+    { "source": "wi-fi", "target": "http" },
+    { "source": "sensors", "target": "low-power-design" },
+    { "source": "sensors", "target": "edge-ai" },
+    { "source": "mqtt", "target": "iot-dashboards" },
+    { "source": "mqtt", "target": "cloud-iot" },
+    { "source": "http", "target": "cloud-iot" },
+    { "source": "cloud-iot", "target": "aws-iot" },
+    { "source": "cloud-iot", "target": "azure-iot" },
+    { "source": "cloud-iot", "target": "firebase" },
+    { "source": "cloud-iot", "target": "iot-security" },
+    { "source": "http", "target": "ota-updates" },
+    { "source": "iot-security", "target": "ota-updates" }
   ]
 }

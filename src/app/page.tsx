@@ -147,7 +147,7 @@ export default async function Home() {
                   className="group flex items-center justify-between gap-4 h-full bg-[#1A1A1A] border border-border rounded-lg px-5 py-4 transition-colors hover:border-orange/60 hover:bg-[#1E1E1E]"
                 >
                   <span className="font-display text-white text-lg font-semibold leading-snug group-hover:text-orange-light transition-colors">{roadmap.title}</span>
-                  <span className="shrink-0 font-mono text-xs text-[#A1A1AA]">{roadmap.skills.length} topics</span>
+                  <span className="shrink-0 font-mono text-xs text-[#A1A1AA]">{roadmap.stages.length} stages</span>
                 </Link>
               </li>
             ))}
