@@ -15,8 +15,8 @@ const nextConfig: NextConfig = {
   // These two roadmaps were retired; their old pages were indexed by search engines.
   async redirects() {
     return [
-      { source: "/roadmaps/ece-core/:path*", destination: "/roadmaps/electronics-engineer", permanent: false },
-      { source: "/roadmaps/embedded-iot/:path*", destination: "/roadmaps/embedded-systems-engineer", permanent: false },
+      { source: "/roadmaps/ece-core/:path*", destination: "/roadmaps/electronics-engineer", permanent: true },
+      { source: "/roadmaps/embedded-iot/:path*", destination: "/roadmaps/embedded-systems-engineer", permanent: true },
     ];
   },
   async headers() {

@@ -12,12 +12,21 @@ export const CONTACT_EMAIL = 'deltav.admin@gmail.com'
 /** The free virtual electrical lab. */
 export const LAB_URL = 'https://lab.deltav.in'
 
+export const SOCIAL_URLS = {
+  instagram: 'https://www.instagram.com/deltav_club/',
+  linkedin: 'https://www.linkedin.com/company/126704104',
+  youtube: 'https://www.youtube.com/@DeltaV_labs',
+}
+
+/** Delta V in structured data. The shared @id tells search engines that every page means the same organisation. */
+export const ORGANIZATION = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'Delta V', url: SITE_URL }
+
 type PageInfo = {
   title: string
   description: string
   /** Path of the page, e.g. "/courses". Becomes the canonical address. */
   path: string
-  type?: 'default' | 'course' | 'workshop' | 'roadmap'
+  type?: 'default' | 'course' | 'workshop' | 'roadmap' | 'topic' | 'interview'
   /** Text on the share image, when it differs from the title. */
   imageTitle?: string
 }
@@ -25,11 +34,13 @@ type PageInfo = {
 /** Title, description, canonical address and share image for a public page. */
 export function pageMetadata({ title, description, path, type = 'default', imageTitle = title }: PageInfo): Metadata {
   const image = `/og?title=${encodeURIComponent(imageTitle)}&type=${type}`
+  const fullTitle = `${title} | Delta V`
   return {
-    title: `${title} | Delta V`,
+    // Search results cut titles at about 60 characters, so a long one keeps its own words.
+    title: fullTitle.length <= 65 ? fullTitle : title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, siteName: 'Delta V', images: [{ url: image }], type: 'website' },
+    openGraph: { title, description, url: path, siteName: 'Delta V', locale: 'en_IN', images: [{ url: image }], type: 'website' },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
 }

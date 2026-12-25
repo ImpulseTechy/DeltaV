@@ -269,7 +269,7 @@ export const vlsi: Topics = {
     links: ['jtag', 'cmosBook', 'vlsiNptel'],
   },
   'low-power-vlsi': {
-    title: 'Low-Power Design', icon: 'zap', level: 'Advanced', hours: 12,
+    title: 'Low-Power VLSI Design', icon: 'zap', level: 'Advanced', hours: 12,
     about: 'Clock gating, several voltages, power gating and the UPF files that describe them.',
     why: 'Battery life, heat and data-centre cost make power as important as speed.',
     learn: ['Separate dynamic and leakage power', 'Choose a technique for a block', 'Explain isolation, retention and level shifters'],

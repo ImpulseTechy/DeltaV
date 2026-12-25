@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { Cpu, Wifi, Settings, Bot, Microchip, Gauge, type LucideIcon } from 'lucide-react'
 import { ROADMAPS } from '@/lib/roadmaps/data'
@@ -10,7 +11,7 @@ import ComingSoonCard from '@/components/roadmaps/ComingSoonCard'
 import SuggestRoadmapForm from '@/components/roadmaps/SuggestRoadmapForm'
 
 export const metadata = pageMetadata({
-  title: 'ECE/EEE Engineering Roadmaps',
+  title: 'Engineering Roadmaps for ECE and EEE Students',
   description: 'Free career roadmaps for ECE, EEE, Embedded Systems, and Industrial Automation engineers. Built for Indian engineering students.',
   path: '/roadmaps',
 })
@@ -106,6 +107,9 @@ export default async function RoadmapsPage() {
         </h1>
         <p className="font-body text-[#A1A1AA] text-[18px] max-w-[580px] mx-auto leading-relaxed">
           Community-built paths for hardware engineers in India. No fluff. No course pitching. Just the honest path from student to engineer.
+        </p>
+        <p className="mt-4 font-body text-[15px] text-[#A1A1AA]">
+          Looking for one thing? See <Link href="/topics" className="text-orange underline">all topics</Link> or <Link href="/interview-questions" className="text-orange underline">interview questions</Link>.
         </p>
 
         {/* STATS ROW */}

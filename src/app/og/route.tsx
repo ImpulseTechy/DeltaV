@@ -11,7 +11,7 @@ export async function GET(request: Request) {
       : 'Learn. Build. Launch.'
       
     const requested = searchParams.get('type') ?? ''
-    const type = ['course', 'workshop', 'roadmap'].includes(requested) ? requested : 'default'
+    const type = ['course', 'workshop', 'roadmap', 'topic', 'interview'].includes(requested) ? requested : 'default'
 
     return new ImageResponse(
       (

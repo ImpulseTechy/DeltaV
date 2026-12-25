@@ -5,6 +5,7 @@ import { LINKS } from '@/data/skills/links'
 import { TOPIC_FILES, TOPIC_IDS, getSkill } from '@/data/skills/registry'
 import { CATALOG, FEATURED_SLUGS, getCatalogCourse } from '@/lib/data/catalog'
 import { ROADMAPS, getRoadmap, roadmapSkills } from '@/lib/roadmaps/data'
+import { INTERVIEW_PAGES, TOPIC_FIELDS, interviewPage } from '@/lib/roadmaps/topicPages'
 import { nextStep, roadmapSteps, studyHours } from '@/lib/roadmaps/steps'
 import { SITE_URL, pageMetadata, shorten } from '@/lib/site'
 
@@ -55,6 +56,14 @@ test('the next step follows the page, and one option finishes a "pick one" group
   assert.deepEqual(after('a1', 'a2', 'x', 'y', 'b1'), [null, 4])
   assert.equal(roadmapSteps(roadmap, () => false).total, 4)
   assert.equal(studyHours(roadmap.stages, (id) => (id === 'x' ? 10 : 4)), 19)
+})
+
+test('every topic has a page in one field, and interview pages follow real roadmaps', () => {
+  assert.deepEqual(TOPIC_FIELDS.flatMap((f) => f.topics.map((t) => t.id)).sort(), [...TOPIC_IDS].sort())
+  const titles = TOPIC_IDS.map((id) => getSkill(id)!.title)
+  assert.deepEqual(titles.filter((t, i) => titles.indexOf(t) !== i), [], 'two topics share a title')
+  for (const slug of Object.keys(INTERVIEW_PAGES)) assert.ok(interviewPage(slug)!.count >= 20, slug)
+  assert.equal(interviewPage('constructor'), null)
 })
 
 test('a topic written in two files would hide one of them', () => {

@@ -1,0 +1,40 @@
+import { ROADMAPS } from '@/lib/roadmaps/data'
+import { INTERVIEW_PAGES, TOPIC_FIELDS, interviewPage } from '@/lib/roadmaps/topicPages'
+import { LAB_URL, SITE_URL } from '@/lib/site'
+
+export const dynamic = 'force-static'
+
+/** A plain description of the site for AI assistants (https://llmstxt.org). */
+export function GET() {
+  const link = (title: string, path: string, about: string) => `- [${title}](${SITE_URL}${path}): ${about}`
+  return new Response(`# Delta V
+
+> Delta V helps ECE and EEE students in India learn practical engineering. It offers free step-by-step career roadmaps, topic notes, interview questions, a free virtual electrical lab, and hands-on workshops for colleges.
+
+- The roadmaps, topics and interview questions are free and open without an account. Signing in only saves progress across devices.
+- Live online courses are upcoming. None is on sale until its page shows a batch and a price.
+- Not connected with Emerson's DeltaV distributed control system.
+
+## Start here
+
+${link('All roadmaps', '/roadmaps', 'choose a career and see what to learn, in order')}
+${link('All topics', '/topics', 'every topic, grouped by field')}
+- [DeltaV Lab](${LAB_URL}/): free virtual electrical lab for motor control, switchgear, drives and PLC panels
+${link('Book a college workshop', '/book-workshop', 'hands-on workshops at engineering colleges')}
+${link('Upcoming courses', '/courses', 'live online courses that are planned')}
+${link('About', '/about', 'what Delta V is and what is free')}
+
+## Roadmaps
+
+${Object.values(ROADMAPS).map((r) => link(`${r.title} roadmap`, `/roadmaps/${r.id}`, r.description)).join('\n')}
+
+## Interview questions
+
+${Object.keys(INTERVIEW_PAGES).map((slug) => {
+    const { name, count } = interviewPage(slug)!
+    return link(`${name} interview questions`, `/interview-questions/${slug}`, `${count} questions with answers`)
+  }).join('\n')}
+
+${TOPIC_FIELDS.map(({ name, topics }) => `## Topics: ${name}\n\n${topics.map((t) => link(t.title, `/topics/${t.id}`, t.description)).join('\n')}`).join('\n\n')}
+`, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+}

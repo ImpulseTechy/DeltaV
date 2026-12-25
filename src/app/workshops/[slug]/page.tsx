@@ -206,7 +206,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!workshop) return { title: 'Workshop Not Found | Delta V' }
 
   return pageMetadata({
-    title: `${workshop.title} Workshop for Engineering Colleges`,
+    // "Idea to Product: Rapid…" is shortened, and "Drone Workshop" does not say Workshop twice.
+    title: `${workshop.title.split(':')[0].replace(/ Workshop$/, '')} Workshop for Colleges`,
     description: shorten(`${workshop.tagline} A hands-on workshop for engineering colleges, with equipment, instruction and student certificates.`),
     path: `/workshops/${slug}`,
     type: 'workshop',
