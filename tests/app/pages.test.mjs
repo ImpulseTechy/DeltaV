@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { before, test } from 'node:test'
 import { USERS } from '../support/database.mjs'
 import { addOpenBatch, request, resetServices, visibleText } from '../support/app.mjs'
@@ -97,6 +98,15 @@ test('a wrong address leads somewhere useful', async () => {
   const { status, html } = await get('/no-such-page')
   assert.equal(status, 404)
   assert.match(html, /href="\/roadmaps"/)
+})
+
+test('browser tabs and phones get the Delta V icon', async () => {
+  const { html } = await get('/')
+  for (const file of ['favicon.ico', 'icon.png', 'apple-icon.png']) {
+    const href = html.match(new RegExp(`<link rel="(?:icon|apple-touch-icon)" href="(/${file}[^"]*)"`))?.[1]
+    assert.ok(href, `${file} is not linked`)
+    assert.deepEqual((await get(href.replaceAll('&amp;', '&'))).bytes, readFileSync(`src/app/${file}`))
+  }
 })
 
 test('share images are drawn', async () => {
