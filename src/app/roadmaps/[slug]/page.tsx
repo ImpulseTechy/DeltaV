@@ -3,6 +3,8 @@ import { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import RoadmapPath from '@/components/roadmaps/RoadmapPath'
 import { ROADMAPS, getRoadmap, roadmapSkills } from '@/lib/roadmaps/data'
+import { INTERVIEW_PAGES } from '@/lib/roadmaps/topicPages'
+import Breadcrumbs from '@/components/seo/Breadcrumbs'
 import { pageMetadata, shorten } from '@/lib/site'
 import { fromDbRows, type Progress } from '@/lib/roadmaps/progress'
 
@@ -18,11 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return {}
 
   return pageMetadata({
-    title: `${data.title} — Engineering Career Roadmap`,
+    title: `${data.title} Roadmap, Step by Step`,
     description: shorten(data.description || `Free step-by-step ${data.title.toLowerCase()} roadmap for Indian engineering students.`),
     path: `/roadmaps/${slug}`,
     type: 'roadmap',
-    imageTitle: data.title,
+    imageTitle: `${data.title} Roadmap`,
   })
 }
 
@@ -58,6 +60,8 @@ export default async function RoadmapSlugPage({ params }: Props) {
     }
   }
 
+  const interview = Object.keys(INTERVIEW_PAGES).find((key) => INTERVIEW_PAGES[key].roadmap === slug)
+
   return (
     <RoadmapPath
       key={slug}
@@ -65,6 +69,10 @@ export default async function RoadmapSlugPage({ params }: Props) {
       skills={roadmapSkills(data)}
       savedProgress={savedProgress}
       userLoggedIn={!!user}
+      breadcrumbs={<Breadcrumbs items={[
+        { name: 'Home', path: '/' }, { name: 'Roadmaps', path: '/roadmaps' }, { name: data.title, path: `/roadmaps/${slug}` },
+      ]} />}
+      interviewHref={interview ? `/interview-questions/${interview}` : '/interview-questions'}
     />
   )
 }

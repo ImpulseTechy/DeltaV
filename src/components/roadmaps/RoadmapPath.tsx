@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Check, ChevronRight, Flag } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Flag } from 'lucide-react'
 import { clsx } from 'clsx'
 
 import SkillPanel from './SkillPanel'
@@ -23,12 +23,14 @@ interface RoadmapPathProps {
   /** The signed-in student's progress from their account. */
   savedProgress: Progress
   userLoggedIn: boolean
+  breadcrumbs: React.ReactNode
+  interviewHref: string
 }
 
 const rowId = (topicId: string) => `topic-${topicId}`
 
 /** A roadmap as one path from top to bottom: numbered stages, each with its topics in order. */
-export default function RoadmapPath({ roadmap, skills, savedProgress, userLoggedIn }: RoadmapPathProps) {
+export default function RoadmapPath({ roadmap, skills, savedProgress, userLoggedIn, breadcrumbs, interviewHref }: RoadmapPathProps) {
   const { toast } = useToast()
   const [progress, setProgress] = useState<Progress>(savedProgress)
   const [openId, setOpenId] = useState<string | null>(null)
@@ -104,6 +106,7 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
   const next = nextStep(roadmap, isDone)
   const started = steps.done > 0
   const hours = studyHours(roadmap.stages, (id) => skillOf(id).hours)
+  const months = Math.round(hours / 10 / (52 / 12))
   const nextName = next && (next.length === 1 ? skillOf(next[0]).title : `pick one of ${next.length}`)
 
   const topicRow = (id: string) => {
@@ -133,10 +136,16 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
             <Check className="w-4 h-4" strokeWidth={3} />
           </span>
         </button>
-        <button
-          type="button"
+        {/* A real link, so search engines and "open in new tab" reach the topic's own page. */}
+        <Link
           id={rowId(id)}
-          onClick={() => openTopic(id)}
+          href={`/topics/${id}`}
+          prefetch={false}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            e.preventDefault()
+            openTopic(id)
+          }}
           className="group flex-1 min-w-0 flex items-center gap-3 py-3.5 pr-4 text-left"
         >
           <span className="flex-1 min-w-0">
@@ -154,7 +163,7 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
             <span className="mt-1 block font-body text-xs text-text-muted">{skill.difficulty} · about {skill.hours} hours</span>
           </span>
           <ChevronRight className="shrink-0 w-5 h-5 text-[#71717A] transition-colors group-hover:text-orange" />
-        </button>
+        </Link>
       </li>
     )
   }
@@ -162,15 +171,14 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
   return (
     <div className="min-h-screen bg-bg-primary">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24">
-        <Link href="/roadmaps" className="inline-flex items-center gap-1.5 py-2 font-body text-sm text-[#A1A1AA] hover:text-white transition-colors">
-          <ArrowLeft className="w-4 h-4" /> All roadmaps
-        </Link>
+        {breadcrumbs}
 
         <header className="mt-4 max-w-3xl">
-          <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight text-white">{roadmap.title}</h1>
+          <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight text-white">{roadmap.title} Roadmap</h1>
           <p className="mt-4 font-body text-lg leading-relaxed text-[#D4D4D8]">{roadmap.description}</p>
           <p className="mt-3 font-body text-sm text-[#A1A1AA]">
             {roadmap.stages.length} stages · {steps.total} steps · about {hours} hours of study and practice
+            {' '}({months} months at 10 hours a week)
           </p>
         </header>
 
@@ -255,7 +263,8 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
               <div>
                 <h2 className="font-display text-2xl font-semibold leading-10 text-white">{next ? 'Finish line' : 'You finished this roadmap!'}</h2>
                 <p className="font-body text-[15px] leading-relaxed text-[#D4D4D8]">
-                  Choose your best project from the topics above, put it on GitHub and on your resume, and practise the interview questions.
+                  Choose your best project from the topics above, put it on GitHub and on your resume, and practise the{' '}
+                  <Link href={interviewHref} className="text-orange underline">interview questions</Link>.
                 </p>
               </div>
             </li>

@@ -1,9 +1,10 @@
 import React from 'react'
-import { pageMetadata } from '@/lib/site'
+import Link from 'next/link'
+import { LAB_URL, pageMetadata } from '@/lib/site'
 import SectionHeading from '@/components/ui/SectionHeading'
 
 export const metadata = pageMetadata({
-  title: 'About Delta V',
+  title: 'What Is Delta V? Learning for ECE and EEE',
   description: 'Delta V is an Orbital Research Lab brand dedicated to bringing hands-on engineering education to ECE and EEE students across India.',
   path: '/about',
 })
@@ -26,6 +27,19 @@ export default function AboutPage() {
           <p>
             Born out of Orbital Research Lab, we bring industry-grade tools, workflows, and standards to students through free roadmaps, a virtual electrical lab and in-person college workshops. Live online courses are coming next.
           </p>
+
+          <h2 className="pt-6 font-display text-2xl font-semibold text-white">What is Delta V?</h2>
+          <p>
+            Delta V is an Indian learning site for ECE and EEE students. It shows what to learn for each core engineering career, in what order, and lets you practise it for free.
+          </p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><Link href="/roadmaps" className="text-orange underline">Career roadmaps</Link>: step-by-step paths for embedded, IoT, VLSI, PCB, robotics, automation and more. Free, no account needed.</li>
+            <li><Link href="/topics" className="text-orange underline">Topic notes</Link> and <Link href="/interview-questions" className="text-orange underline">interview questions</Link>: key points, practice and answers. Free.</li>
+            <li><a href={LAB_URL} className="text-orange underline">DeltaV Lab</a>: a virtual electrical lab in your browser for motor control, switchgear, drives and PLC panels. Free.</li>
+            <li><Link href="/book-workshop" className="text-orange underline">College workshops</Link>: hands-on sessions at your college.</li>
+            <li><Link href="/courses" className="text-orange underline">Live courses</Link>: upcoming, not on sale yet.</li>
+          </ul>
+          <p>Delta V is not connected with Emerson&apos;s DeltaV distributed control system.</p>
         </div>
       </div>
     </div>

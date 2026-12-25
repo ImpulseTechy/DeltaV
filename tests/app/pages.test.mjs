@@ -79,7 +79,7 @@ test('courses made in the admin panel appear once published', async () => {
 })
 
 test('unknown pages are 404 and retired roadmaps redirect', async () => {
-  for (const path of ['/courses/nope', '/courses/constructor', '/workshops/nope', '/workshops/constructor', '/roadmaps/nope', '/verify/DV-2026-NOTREAL']) {
+  for (const path of ['/courses/nope', '/courses/constructor', '/workshops/nope', '/workshops/constructor', '/roadmaps/nope', '/topics/nope', '/topics/constructor', '/interview-questions/nope', '/verify/DV-2026-NOTREAL']) {
     const { status, html } = await get(path)
     assert.ok(status === 404 || /Certificate Not Found/.test(html), `${path}: ${status}`)
   }
@@ -107,6 +107,38 @@ test('browser tabs and phones get the Delta V icon', async () => {
     assert.ok(href, `${file} is not linked`)
     assert.deepEqual((await get(href.replaceAll('&amp;', '&'))).bytes, readFileSync(`src/app/${file}`))
   }
+})
+
+test('search engines get one clear title, description and heading per page', async () => {
+  const seen = { title: new Map(), description: new Map() }
+  for (const path of await sitemapPaths()) {
+    const { html } = await get(path)
+    const found = {
+      title: html.match(/<title>(.*?)<\/title>/)?.[1].replaceAll('&amp;', '&'),
+      description: html.match(/<meta name="description" content="(.*?)"/)?.[1].replaceAll('&amp;', '&'),
+    }
+    assert.ok(found.title?.length <= 65, `${path}: "${found.title}"`)
+    assert.ok(found.description?.length >= 65 && found.description.length <= 165, `${path}: "${found.description}"`)
+    for (const [kind, value] of Object.entries(found)) {
+      assert.equal(seen[kind].get(value), undefined, `${path} has the ${kind} of ${seen[kind].get(value)}`)
+      seen[kind].set(value, path)
+    }
+    assert.equal(html.match(/<h1[ >]/g)?.length, 1, `${path}: headings`)
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+      assert.equal(JSON.parse(json)['@context'], 'https://schema.org', path)
+    }
+  }
+})
+
+test('topics are linked from their roadmap, and AI tools get a description of the site', async () => {
+  const roadmap = await get('/roadmaps/iot-engineer')
+  assert.match(roadmap.html, /href="\/topics\/mqtt"/)
+  assert.match(roadmap.html, /"@type":"BreadcrumbList"/)
+  assert.match((await get('/topics/mqtt')).html, /href="\/roadmaps\/iot-engineer"/)
+  const llms = await get('/llms.txt')
+  assert.equal(llms.status, 200)
+  assert.match(llms.html, /\(https:\/\/www\.deltav\.in\/interview-questions\/vlsi\)/)
+  assert.doesNotMatch(llms.html, /undefined|\[object/)
 })
 
 test('share images are drawn', async () => {

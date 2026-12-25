@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import React, { useState } from 'react'
 import {
-  X, CheckCircle, ExternalLink, BookOpen, Video, FileText, ChevronDown, ChevronRight,
-  ArrowRight, PlayCircle, Book, Lightbulb, PenTool, Clock, FlaskConical, GraduationCap, Wrench,
+  X, CheckCircle, ChevronDown, ChevronRight, ArrowRight, Lightbulb, PenTool, Clock,
 } from 'lucide-react'
-import type { Resource, ResourceKind, Skill, SkillDifficulty } from '@/types/skills'
+import { BulletList, DifficultyBadge, ResourceCard } from './TopicParts'
+import type { Skill } from '@/types/skills'
 
 type TopicLink = { id: string; title: string; done: boolean }
 
@@ -43,60 +43,6 @@ const Section = ({ title, children, defaultOpen = true }: { title: string, child
   )
 }
 
-const DifficultyBadge = ({ difficulty }: { difficulty: SkillDifficulty }) => {
-  const colors = {
-    Beginner: 'text-[#4ADE80] bg-[#4ADE80]/10 border-[#4ADE80]/20',
-    Intermediate: 'text-[#FBBF24] bg-[#FBBF24]/10 border-[#FBBF24]/20',
-    Advanced: 'text-[#F87171] bg-[#F87171]/10 border-[#F87171]/20',
-  }
-  return (
-    <span className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider border ${colors[difficulty]}`}>
-      {difficulty}
-    </span>
-  )
-}
-
-const KINDS: Record<ResourceKind, { label: string; icon: React.ElementType }> = {
-  lab: { label: 'Lab', icon: FlaskConical },
-  simulator: { label: 'Simulator', icon: PlayCircle },
-  course: { label: 'Course', icon: GraduationCap },
-  video: { label: 'Video', icon: Video },
-  guide: { label: 'Guide', icon: BookOpen },
-  docs: { label: 'Reference', icon: FileText },
-  book: { label: 'Book', icon: Book },
-  tool: { label: 'Tool', icon: Wrench },
-}
-
-const ResourceCard = ({ kind, title, source, url }: Resource) => {
-  const { label, icon: Icon } = KINDS[kind]
-  return (
-    <a
-      href={url} target="_blank" rel="noopener noreferrer"
-      className="group flex items-center gap-3 p-3 rounded-lg bg-[#1A1A1A] border border-[#27272A] hover:border-orange transition-colors"
-    >
-      <span className="shrink-0 w-10 h-10 rounded bg-[#27272A] flex items-center justify-center text-[#A1A1AA] group-hover:text-orange transition-colors">
-        <Icon className="w-5 h-5" />
-      </span>
-      <span className="flex flex-col flex-grow min-w-0">
-        <span className="font-semibold text-[14px] text-white leading-snug">{title}</span>
-        <span className="text-[12px] text-[#A1A1AA] mt-0.5">{label} · {source}</span>
-      </span>
-      <ExternalLink className="shrink-0 w-4 h-4 text-[#A1A1AA] group-hover:text-orange transition-colors" />
-    </a>
-  )
-}
-
-const BulletList = ({ items, icon: Icon }: { items: string[], icon: React.ElementType }) => (
-  <ul className="space-y-3">
-    {items.map((item) => (
-      <li key={item} className="flex items-start gap-3 text-[14px] text-[#D4D4D8] font-body leading-relaxed">
-        <Icon className="w-4 h-4 text-orange mt-1 shrink-0" />
-        <span className="min-w-0 break-words">{item}</span>
-      </li>
-    ))}
-  </ul>
-)
-
 export default function SkillPanel({
   skill, isDone, onDoneChange, onClose, onOpenTopic, learnFirst, next, signInHref,
 }: SkillPanelProps) {
@@ -108,11 +54,12 @@ export default function SkillPanel({
       <div className="flex-none p-6 border-b border-[#27272A] bg-[#0D0D0D] flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2 min-w-0">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white leading-tight">{skill.title}</h2>
-          <div className="flex items-center gap-3 mt-1">
+          <div className="flex flex-wrap items-center gap-3 mt-1">
             <DifficultyBadge difficulty={skill.difficulty} />
             <span className="flex items-center gap-1.5 font-mono text-[12px] text-[#A1A1AA]">
               <Clock className="w-3.5 h-3.5" /> about {skill.hours} hours
             </span>
+            <Link href={`/topics/${skill.id}`} className="font-body text-[13px] text-[#A1A1AA] underline hover:text-white">Full page</Link>
           </div>
         </div>
         <button

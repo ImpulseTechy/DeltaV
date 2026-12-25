@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
 import Image from 'next/image'
-import { CONTACT_EMAIL, LAB_URL } from '@/lib/site'
+import { CONTACT_EMAIL, LAB_URL, SOCIAL_URLS } from '@/lib/site'
 
 const Instagram = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -100,6 +100,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/topics" className="hover:text-white transition-colors">
+                  Topics
+                </Link>
+              </li>
+              <li>
+                <Link href="/interview-questions" className="hover:text-white transition-colors">
+                  Interview Questions
+                </Link>
+              </li>
+              <li>
                 <Link href={LAB_URL} className="hover:text-white transition-colors">
                   DeltaV Lab
                 </Link>
@@ -153,7 +163,7 @@ export default function Footer() {
             </h2>
             <div className="flex items-center gap-4 text-text-secondary mb-2">
               <a
-                href="https://www.instagram.com/deltav_club/"
+                href={SOCIAL_URLS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-orange transition-colors"
@@ -162,7 +172,7 @@ export default function Footer() {
                 <Instagram className="w-5 h-5" />
               </a>
               <a
-                href="https://www.linkedin.com/company/126704104"
+                href={SOCIAL_URLS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-orange transition-colors"
@@ -171,7 +181,7 @@ export default function Footer() {
                 <Linkedin className="w-5 h-5" />
               </a>
               <a
-                href="https://www.youtube.com/@DeltaV_labs"
+                href={SOCIAL_URLS.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-orange transition-colors"

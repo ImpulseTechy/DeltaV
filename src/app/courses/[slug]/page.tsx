@@ -13,7 +13,9 @@ import { getOpenCohort, formatCohortDates, isDraftCourse } from '@/lib/data/coho
 import { CATALOG, getCatalogCourse } from '@/lib/data/catalog'
 import { getPublishedCourse } from '@/lib/data/courses'
 import { formatInr } from '@/lib/money'
-import { SITE_URL, pageMetadata, shorten } from '@/lib/site'
+import JsonLd from '@/components/seo/JsonLd'
+import Breadcrumbs from '@/components/seo/Breadcrumbs'
+import { ORGANIZATION, SITE_URL, pageMetadata, shorten } from '@/lib/site'
 
 // Cohorts, prices and seats come from the database; refresh the cached page every minute.
 export const revalidate = 60
@@ -56,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!course) return { title: 'Course Not Found | Delta V' }
 
   return pageMetadata({
-    title: `${course.title} — Live Online Course`,
+    title: `${course.title.split(' — ')[0]}: Live Online Course`,
     description: shorten(`${course.tagline === DEFAULT_TAGLINE ? `${course.title}.` : course.tagline} Upcoming live online course for ECE and EEE students in India.`),
     path: `/courses/${slug}`,
     type: 'course',
@@ -86,16 +88,11 @@ export default async function CoursePage({ params }: Props) {
   ].filter(([, value]) => value)
 
   const jsonLd = {
-    "@context": "https://schema.org",
     "@type": "Course",
     "name": course.title,
     "description": course.tagline,
     "url": `${SITE_URL}/courses/${slug}`,
-    "provider": {
-      "@type": "Organization",
-      "name": "Delta V",
-      "url": SITE_URL
-    },
+    "provider": ORGANIZATION,
     ...(cohort && {
       "offers": {
         "@type": "Offer",
@@ -110,17 +107,14 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd data={jsonLd} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         
         {/* Breadcrumb */}
-        <div className="flex items-center text-text-muted font-body text-[13px] mb-6">
-          <Link href="/courses" className="hover:text-text-secondary transition-colors">Courses</Link>
-          <span className="mx-2">›</span>
-          <span className="text-text-secondary truncate">{course.title}</span>
+        <div className="mb-6">
+          <Breadcrumbs items={[
+            { name: 'Home', path: '/' }, { name: 'Courses', path: '/courses' }, { name: course.title, path: `/courses/${slug}` },
+          ]} />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,13fr)_minmax(0,7fr)] gap-12 relative">

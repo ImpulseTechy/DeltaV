@@ -3,7 +3,7 @@ import TextPage, { TextSection } from '@/components/layout/TextPage'
 
 export const metadata = pageMetadata({
   title: 'Refunds and Cancellation',
-  description: 'How to cancel a Delta V course enrollment and get a refund.',
+  description: 'How to cancel a Delta V course enrollment and get a full refund, up to 48 hours before the first session of your batch.',
   path: '/refunds',
 })
 

@@ -4,7 +4,7 @@ import Button from '@/components/ui/Button'
 
 export const metadata = pageMetadata({
   title: 'Verify a Certificate',
-  description: 'Check that a Delta V certificate is genuine by entering its ID.',
+  description: 'Colleges and employers: check that a Delta V certificate is genuine by entering the certificate ID printed on it.',
   path: '/verify',
 })
 

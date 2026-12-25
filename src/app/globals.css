@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @import "tailwindcss";
 
 @config "../../tailwind.config.ts";
@@ -21,9 +19,9 @@
   --color-border: #3F3F46;
   --color-border-light: #52525B;
 
-  --font-display: 'Barlow Condensed', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: var(--barlow-condensed), sans-serif;
+  --font-body: var(--dm-sans), sans-serif;
+  --font-mono: var(--jetbrains-mono), monospace;
 }
 
 /* In the base layer so Tailwind classes on an element always win over these defaults. */
@@ -36,11 +34,11 @@
   body {
     background-color: #121212;
     color: #FFFFFF;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--dm-sans), sans-serif;
   }
 
   h1, h2, h3 {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: var(--barlow-condensed), sans-serif;
     font-weight: 600;
     color: #FFFFFF;
   }

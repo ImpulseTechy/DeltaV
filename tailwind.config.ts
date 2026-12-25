@@ -30,9 +30,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['Barlow Condensed', 'sans-serif'],
-        body: ['DM Sans', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        display: ['var(--barlow-condensed)', 'sans-serif'],
+        body: ['var(--dm-sans)', 'sans-serif'],
+        mono: ['var(--jetbrains-mono)', 'monospace'],
       },
     },
   },

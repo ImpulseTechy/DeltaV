@@ -8,7 +8,8 @@ import { publishable } from '@/lib/content/placeholder'
 import { FEATURED_SLUGS } from '@/lib/data/catalog'
 import { getCourseCards } from '@/lib/data/courseCards'
 import { ROADMAPS } from '@/lib/roadmaps/data'
-import { LAB_URL, pageMetadata } from '@/lib/site'
+import JsonLd from '@/components/seo/JsonLd'
+import { CONTACT_EMAIL, LAB_URL, ORGANIZATION, SITE_URL, SOCIAL_URLS, pageMetadata } from '@/lib/site'
 
 export const metadata = pageMetadata({
   title: 'Free ECE/EEE Roadmaps, Virtual Lab & Workshops',
@@ -84,6 +85,20 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col w-full bg-bg-primary">
+      <JsonLd data={{
+        '@graph': [
+          {
+            ...ORGANIZATION,
+            alternateName: 'DeltaV',
+            description: metadata.description,
+            logo: `${SITE_URL}/icon.png`,
+            email: CONTACT_EMAIL,
+            parentOrganization: { '@type': 'Organization', name: 'Orbital Research Lab' },
+            sameAs: Object.values(SOCIAL_URLS),
+          },
+          { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Delta V', alternateName: 'DeltaV', url: SITE_URL, inLanguage: 'en', publisher: { '@id': ORGANIZATION['@id'] } },
+        ],
+      }} />
       {/* HERO */}
       <section 
         className="relative w-full min-h-[90vh] flex items-center py-20 border-b border-border bg-[#121212]"
@@ -159,12 +174,16 @@ export default async function Home() {
               <div>
                 <h3 className="font-display text-white text-2xl font-semibold mb-2">DeltaV Lab</h3>
                 <p className="font-body text-[#A1A1AA] text-sm leading-relaxed">
-                  Wire motor starters, switchgear, drives and PLC panels in your browser, then press Simulate to see if they work. Free with Google sign-in.
+                  Wire motor starters, switchgear, drives and PLC panels in your browser, then press Simulate to see if they work. Free, and the Motor Control Lab opens without signing in.
                 </p>
               </div>
             </div>
             <Button variant="ghost" size="lg" href={LAB_URL} className="shrink-0">Open DeltaV Lab →</Button>
           </div>
+
+          <p className="mt-6 font-body text-[15px] text-[#A1A1AA]">
+            Preparing for a job? Practise with free <Link href="/interview-questions" className="text-orange underline">interview questions and answers</Link>, or look up any of our <Link href="/topics" className="text-orange underline">topic notes</Link>.
+          </p>
         </div>
       </section>
 
