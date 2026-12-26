@@ -75,7 +75,7 @@ export const electronics: Topics = {
       ['Why is a MOSFET with VGS(th) = 2 V not necessarily fine for a 3.3 V pin?', 'The threshold is where it only begins to conduct, often at 250 µA. Check that RDS(on) is specified at a gate voltage you can actually supply, such as 2.5 V or 3.3 V.'],
       ['How do you choose the power rating of a resistor?', 'Calculate the worst-case I²R or V²/R and choose a part rated for at least twice that, because the rating falls as the surroundings get hotter.'],
     ],
-    links: ['resistors', 'capacitors', 'diodes'],
+    links: ['practicalElectronics', 'resistors', 'capacitors', 'diodes'],
   },
   'circuit-simulation': {
     title: 'Circuit Simulation', icon: 'code', level: 'Beginner', hours: 10,
@@ -94,7 +94,7 @@ export const electronics: Topics = {
       ['Your simulation works but the board oscillates. What did you leave out?', 'Probably parasitics: supply impedance, missing decoupling, lead inductance, load capacitance, or an ideal op-amp model with unlimited bandwidth.'],
       ['Which analysis shows distortion?', 'Transient, usually followed by a Fourier analysis. AC analysis is linear and cannot show it.'],
     ],
-    links: ['falstad', 'phetAc', 'vlabElectronics'],
+    links: ['ltspice', 'falstad', 'phetAc', 'vlabElectronics'],
   },
   'signals-and-systems': {
     title: 'Signals & Systems', icon: 'activity', level: 'Intermediate', hours: 35,
@@ -132,7 +132,7 @@ export const electronics: Topics = {
       ['BJT or MOSFET for switching a 2 A load from a 3.3 V microcontroller?', 'A logic-level MOSFET. It needs almost no steady drive current and drops very little voltage. Check that RDS(on) is specified at about 3.3 V or below.'],
       ['What does saturation mean for a BJT used as a switch?', 'Both junctions are forward biased: extra base current no longer raises collector current, and VCE falls to about 0.2 V.'],
     ],
-    links: ['devicesNptel', 'transistors', 'devicesMit'],
+    links: ['analogVideos', 'devicesNptel', 'transistors', 'devicesMit'],
   },
   'analog-electronics': {
     title: 'Analog Electronics', icon: 'activity', level: 'Intermediate', hours: 35,
@@ -151,7 +151,7 @@ export const electronics: Topics = {
       ['Why do we bias a transistor?', 'To place it in the active region with room to swing both ways, so the signal is amplified without clipping, whatever the transistor’s β.'],
       ['What are the benefits and the cost of negative feedback?', 'Gain set by resistors, more bandwidth, less distortion and controlled impedances. The cost is lower gain and a risk of oscillation if phase shift adds up.'],
     ],
-    links: ['analogText', 'analogLabMit', 'basicElectronics'],
+    links: ['analogVideos', 'analogText', 'analogLabMit', 'basicElectronics'],
   },
   'op-amps': {
     title: 'Op-Amps & Signal Conditioning', icon: 'activity', level: 'Intermediate', hours: 20,
@@ -171,7 +171,7 @@ export const electronics: Topics = {
       ['Why use an instrumentation amplifier for a bridge sensor?', 'The signal is a few millivolts on top of a large common voltage. An instrumentation amplifier amplifies only the difference, with high common-mode rejection and high input resistance.'],
       ['Can you use an op-amp as a comparator?', 'It works at low speed, but it recovers slowly from saturation and some parts have input clamp diodes. A real comparator is faster and drives logic levels directly. Add hysteresis for noisy inputs.'],
     ],
-    links: ['opampBasics', 'analogText', 'falstad'],
+    links: ['opampVideos', 'opampBasics', 'analogText', 'falstad'],
   },
   'digital-electronics': {
     title: 'Digital Electronics', icon: 'cpu', level: 'Beginner', hours: 30,
@@ -190,7 +190,7 @@ export const electronics: Topics = {
       ['What is the difference between a latch and a flip-flop?', 'A latch is level-sensitive: it follows the input while enabled. A flip-flop is edge-triggered: it samples only at the clock edge.'],
       ['Moore or Mealy machine: what changes?', 'A Moore output depends only on the state. A Mealy output depends on state and input, so it can react one clock earlier and may need fewer states, but it can glitch with the input.'],
     ],
-    links: ['digitalLogic', 'logicGates', 'nand2tetris'],
+    links: ['digitalVideos', 'digitalLogic', 'logicGates', 'nand2tetris'],
   },
   'test-measurement': {
     title: 'Test & Measurement', icon: 'gauge', level: 'Beginner', hours: 12,
@@ -247,6 +247,6 @@ export const electronics: Topics = {
       ['Why use a ground plane?', 'It gives every signal a short, low-impedance return path, which lowers noise and radiation, and it spreads heat.'],
       ['What files does a manufacturer need?', 'Gerber files for each copper, mask and silkscreen layer and the board outline, plus a drill file. For assembly, also a bill of materials and a placement file.'],
     ],
-    links: ['pcbBasics', 'kicadStart', 'soldering'],
+    links: ['kicadVideos', 'pcbBasics', 'kicadStart', 'soldering'],
   },
 }

@@ -4,6 +4,12 @@
   "description": "Go from an idea to a tested board: schematic, footprints, layout, signal and power integrity, EMC and manufacturing.",
   "summary": "Turn a circuit into a real, tested board.",
   "bestFor": ["ece"],
+  "learnWith": [
+    { "label": "First videos", "link": "kicadVideos", "note": "Under 1 hour and 10 minutes in all, for stages 2 to 4." },
+    { "label": "Next videos", "link": "philsLab", "note": "Real boards for stages 3 and 5. Some use Altium, but the ideas are the same." },
+    { "label": "Book", "link": "bogatin", "note": "By Eric Bogatin, 3rd edition. For stage 5 only, not for beginners. It is a paid book." },
+    { "label": "Software", "link": "kicadDownload", "note": "Free for any use, on Windows, Mac and Linux." }
+  ],
   "stages": [
     {
       "title": "Circuits first",
@@ -24,12 +30,14 @@
     {
       "title": "Get it made",
       "goal": "Order it, solder it and prove that it works.",
-      "topics": ["manufacturing", "assembly", "testing"]
+      "topics": ["manufacturing", "assembly", "testing"],
+      "projects": ["usb-c-supply", "sensor-board"]
     },
     {
       "title": "High-speed design",
       "goal": "Design fast boards that stay quiet and reliable.",
-      "topics": ["stackup-impedance", "signal-integrity", "power-integrity", "emi-emc"]
+      "topics": ["stackup-impedance", "signal-integrity", "power-integrity", "emi-emc"],
+      "projects": ["esp32-board"]
     }
   ],
   "connections": [

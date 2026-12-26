@@ -41,7 +41,7 @@ export async function request(method, path, { body, user, headers } = {}) {
   try {
     json = JSON.parse(html)
   } catch {}
-  return { status: res.status, location: res.headers.get('location') ?? '', html, json, bytes }
+  return { status: res.status, location: res.headers.get('location') ?? '', html, json, bytes, headers: Object.fromEntries(res.headers) }
 }
 
 /** What a visitor reads on a page: no tags, no scripts. */

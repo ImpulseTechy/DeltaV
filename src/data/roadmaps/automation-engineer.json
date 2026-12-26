@@ -4,6 +4,12 @@
   "description": "The direct path to PLC and SCADA work: starters, sensors, ladder logic, HMI, drives, industrial networks and safety.",
   "summary": "Make factory machines run with PLCs, drives and screens.",
   "bestFor": ["eee"],
+  "learnWith": [
+    { "label": "PLC videos", "link": "plcHindiCourse", "note": "52 free lessons for stage 3." },
+    { "label": "Drive videos", "link": "vfdHindi", "note": "For the VFD topic in stage 4." },
+    { "label": "Book", "link": "boltonPlc", "note": "By W. Bolton, 6th edition. It is a paid book, so check your college library first." },
+    { "label": "Software", "link": "tiaTrial", "note": "Download it only from Siemens." }
+  ],
   "stages": [
     {
       "title": "Electrical basics",
@@ -19,17 +25,20 @@
       "title": "PLC programming",
       "goal": "Write the programs that run a machine.",
       "topics": ["plc-programming", "ladder-logic", "timers-counters", "structured-text"],
+      "projects": ["motor-starter", "packing-conveyor"],
       "skill": "plc"
     },
     {
       "title": "Control real machines",
       "goal": "Set motor speed, hold a process steady, stop safely and find faults.",
-      "topics": ["vfd", "analog-inputs-outputs", "pid-control", "machine-safety", "commissioning"]
+      "topics": ["vfd", "analog-inputs-outputs", "pid-control", "machine-safety", "commissioning"],
+      "projects": ["two-pump-tank"]
     },
     {
       "title": "Screens and networks",
       "goal": "Let operators see the plant, and let devices talk to each other.",
       "topics": ["hmi", "modbus", "scada"],
+      "projects": ["filling-station"],
       "pickOne": ["profinet", "ethercat"]
     },
     {

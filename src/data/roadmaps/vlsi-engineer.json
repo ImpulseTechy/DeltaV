@@ -4,6 +4,12 @@
   "description": "Design chips from logic to layout: Verilog, RTL, verification, synthesis, timing analysis and physical design.",
   "summary": "Design chips, from logic to layout.",
   "bestFor": ["ece"],
+  "learnWith": [
+    { "label": "Verilog videos", "link": "verilogVideos", "note": "For stage 2." },
+    { "label": "Chip flow videos", "link": "chipFlowVideos", "note": "For stages 3 to 5." },
+    { "label": "Book", "link": "cmosBook", "note": "CMOS VLSI Design. It is a paid book, so check your college library first." },
+    { "label": "Practice", "link": "hdlbits", "note": "Small Verilog problems, checked in your browser." }
+  ],
   "stages": [
     {
       "title": "Foundations",
@@ -13,12 +19,14 @@
     {
       "title": "Describe hardware in code",
       "goal": "Write Verilog and run it on a real FPGA.",
-      "topics": ["verilog", "rtl-design", "fpga-basics"]
+      "topics": ["verilog", "rtl-design", "fpga-basics"],
+      "projects": ["alu"]
     },
     {
       "title": "Prove that it works",
       "goal": "Find the bugs before the chip is made.",
-      "topics": ["systemverilog", "clock-domain-crossing", "functional-verification"]
+      "topics": ["systemverilog", "clock-domain-crossing", "functional-verification"],
+      "projects": ["uart-core", "async-fifo"]
     },
     {
       "title": "From code to gates",

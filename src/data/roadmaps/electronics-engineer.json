@@ -4,6 +4,12 @@
   "description": "The foundation for every hardware engineer: circuits, semiconductor devices, op-amps, digital logic, measurement and your first PCB.",
   "summary": "Design, build and test electronic circuits.",
   "bestFor": ["ece"],
+  "learnWith": [
+    { "label": "Analog videos", "link": "analogVideos", "note": "For stages 2 and 3. Skip the videos named “Quiz” the first time." },
+    { "label": "Digital videos", "link": "digitalVideos", "note": "For stage 4." },
+    { "label": "Book", "link": "practicalElectronics", "note": "By Scherz and Monk, 4th edition. It is a paid book, so check your college library first." },
+    { "label": "Software", "link": "ltspice", "note": "For stage 3. For quick tries, use the Falstad simulator in your browser." }
+  ],
   "stages": [
     {
       "title": "Foundations",
@@ -18,7 +24,8 @@
     {
       "title": "Analog electronics",
       "goal": "Design amplifiers and power supplies, and simulate them first.",
-      "topics": ["circuit-simulation", "analog-electronics", "op-amps", "power-supplies"]
+      "topics": ["circuit-simulation", "analog-electronics", "op-amps", "power-supplies"],
+      "projects": ["bench-supply", "temperature-alarm"]
     },
     {
       "title": "Signals and digital",
@@ -28,7 +35,8 @@
     {
       "title": "Build your own board",
       "goal": "Turn a circuit into a real printed board.",
-      "topics": ["pcb-basics"]
+      "topics": ["pcb-basics"],
+      "projects": ["electronic-load"]
     }
   ],
   "connections": [

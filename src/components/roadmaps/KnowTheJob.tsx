@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { BulletList } from './TopicParts'
-import type { JobFacts } from '@/data/jobs'
+import { JOBS_CHECKED, type JobFacts } from '@/data/jobs'
 
 const Heading = ({ children }: { children: React.ReactNode }) => (
   <h3 className="mb-3 font-display text-base font-semibold text-text-primary">{children}</h3>
@@ -40,9 +40,11 @@ export default function KnowTheJob({ job }: { job: JobFacts }) {
           ))}
         </dl>
         <p className="mt-3 font-body text-[13px] leading-relaxed text-text-secondary">
-          {job.source.text}{' '}
-          <a href={job.source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-text-primary">{job.source.name}</a>,
-          {' '}checked on {job.source.checked}. Adverts change, and some of them are for sales or service work. Ask about pay, travel and site work in your interview.
+          From job adverts on{' '}
+          {job.sources.map(({ name, url }, i) => (
+            <span key={url}>{i > 0 && (i === job.sources.length - 1 ? ' and ' : ', ')}<a href={url} target="_blank" rel="noopener noreferrer" className="underline hover:text-text-primary">{name}</a></span>
+          ))}
+          , checked on {JOBS_CHECKED}. Adverts change, and some of them are for sales or service work. Ask about pay, travel and site work in your interview.
         </p>
       </div>
     </details>

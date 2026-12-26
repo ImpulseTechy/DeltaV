@@ -12,7 +12,7 @@ export function SiteHeader({ children }: { children: React.ReactNode }) {
   return (
     <>
       {children}
-      <div className="h-16 shrink-0" />
+      <div className="h-16 shrink-0 print:hidden" />
     </>
   )
 }

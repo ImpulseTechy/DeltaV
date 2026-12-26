@@ -4,6 +4,12 @@
   "description": "Build connected devices end to end: hardware, Wi-Fi, BLE and LoRa, MQTT, cloud, security and over-the-air updates.",
   "summary": "Connect devices to the internet and the cloud.",
   "bestFor": ["ece"],
+  "learnWith": [
+    { "label": "ESP32 videos", "link": "esp32Videos", "note": "For stages 1 to 3." },
+    { "label": "Theory videos", "link": "iotVideos", "note": "From IIT Kharagpur. Watch the networking lectures for stage 2." },
+    { "label": "Read", "link": "mqttEssentials", "note": "A free guide for stage 3." },
+    { "label": "Simulator", "link": "wokwi", "note": "Runs an ESP32 in your browser, so you can start without a board." }
+  ],
   "stages": [
     {
       "title": "Build the device",
@@ -19,18 +25,21 @@
     {
       "title": "Send and show data",
       "goal": "Move readings to a server and see them on a dashboard.",
-      "topics": ["mqtt", "http", "iot-dashboards"]
+      "topics": ["mqtt", "http", "iot-dashboards"],
+      "projects": ["room-monitor"]
     },
     {
       "title": "Use the cloud",
       "goal": "Learn the idea, then one platform.",
       "topics": ["cloud-iot"],
+      "projects": ["smart-tank"],
       "pickOne": ["aws-iot", "azure-iot", "firebase"]
     },
     {
       "title": "Make it a product",
       "goal": "Secure it, update it remotely and make the battery last.",
-      "topics": ["iot-security", "ota-updates", "low-power-design", "edge-ai"]
+      "topics": ["iot-security", "ota-updates", "low-power-design", "edge-ai"],
+      "projects": ["secure-node"]
     }
   ],
   "connections": [

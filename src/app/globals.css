@@ -182,3 +182,16 @@
   .scene-light { opacity: 0; animation: light-up 0.3s var(--at) ease-out forwards; }
   .scene-fan { transform-box: fill-box; transform-origin: center; animation: spin-down 2.3s 2.7s cubic-bezier(0.3, 0, 0.3, 1) forwards; }
 }
+
+/* Paper is white, whichever theme is chosen. */
+@media print {
+  @page { size: A4; margin: 11mm; }
+  :root, :root[data-theme='light'] {
+    --color-bg-primary: #FFFFFF;
+    --color-bg-secondary: #FFFFFF;
+    --color-text-primary: #18212D;
+    --color-text-body: #18212D;
+    --color-text-secondary: #42516A;
+    --color-border: #C7D0DC;
+  }
+}

@@ -19,7 +19,7 @@ export const vlsi: Topics = {
       ['Can a hold violation be fixed by a slower clock?', 'No. Hold concerns the same clock edge at both flip-flops. Add delay to the short path or reduce clock skew.'],
       ['How do you divide a clock by three with 50% duty?', 'Combine a divide-by-three made on the rising edge with a copy shifted by the falling edge, using OR. In a real chip, prefer a clock-enable or a PLL.'],
     ],
-    links: ['computationMit', 'nand2tetris', 'hdlbits'],
+    links: ['digitalVideos', 'computationMit', 'nand2tetris', 'hdlbits'],
   },
   'tcl-linux': {
     title: 'Linux, Tcl & Scripting', icon: 'code', level: 'Beginner', hours: 14,
@@ -80,7 +80,7 @@ export const vlsi: Topics = {
       ['What is the difference between blocking and non-blocking assignment?', 'Blocking takes effect at once, in order. Non-blocking reads all right-hand sides first and updates together at the end of the time step, just as flip-flops do.'],
       ['How does an unwanted latch arise?', 'When a combinational block does not assign an output on some path, such as an if without else, so the old value must be kept. Give defaults at the top.'],
     ],
-    links: ['hdlbits', 'verilogNptel', 'icarus'],
+    links: ['verilogVideos', 'hdlbits', 'verilogNptel', 'icarus'],
   },
   'rtl-design': {
     title: 'RTL Design', icon: 'cpu', level: 'Intermediate', hours: 30,
@@ -101,7 +101,7 @@ export const vlsi: Topics = {
       ['How do you calculate FIFO depth?', 'From the longest burst: words written minus words read during the burst time. Example: 100 words at 100 MHz, read at 80 MHz, take 1 µs. 80 are read, so at least 20, plus margin.'],
       ['Synchronous or asynchronous reset?', 'Synchronous is simple for timing but needs a running clock. Asynchronous works without a clock but its release must be synchronised to avoid metastability.'],
     ],
-    links: ['hdlbits', 'verilator', 'zipcpu'],
+    links: ['verilogVideos', 'hdlbits', 'verilator', 'zipcpu'],
   },
   'systemverilog': {
     title: 'SystemVerilog', icon: 'code', level: 'Intermediate', hours: 25,
@@ -204,7 +204,7 @@ export const vlsi: Topics = {
       ['What are LVS and DRC?', 'DRC checks that the layout obeys the foundry’s manufacturing rules. LVS checks that the circuit extracted from the layout equals the netlist.'],
       ['What is an ECO?', 'An engineering change order: a small late change made directly in the netlist or layout, so the whole flow need not be repeated.'],
     ],
-    links: ['librelane', 'sky130', 'tinytapeout'],
+    links: ['chipFlowVideos', 'librelane', 'sky130', 'tinytapeout'],
   },
   'logic-synthesis': {
     title: 'Logic Synthesis', icon: 'cpu', level: 'Advanced', hours: 16,
@@ -224,7 +224,7 @@ export const vlsi: Topics = {
       ['What is a false path and what is a multicycle path?', 'A false path can never be used in operation, so its timing is ignored. A multicycle path has more than one clock cycle by design. Declaring either wrongly hides real errors.'],
       ['Setup slack is negative after synthesis. What can you do?', 'Check the constraints, then restructure the logic or add a pipeline stage, let the tool retime or use faster cells, and finally review the clock target.'],
     ],
-    links: ['yosys', 'openroad', 'sky130'],
+    links: ['chipFlowVideos', 'yosys', 'openroad', 'sky130'],
   },
   'static-timing-analysis': {
     title: 'Static Timing Analysis', icon: 'gauge', level: 'Advanced', hours: 24,
@@ -245,7 +245,7 @@ export const vlsi: Topics = {
       ['The chip came back with a hold violation. Can it be used?', 'Not by lowering the clock frequency, because hold does not depend on the period. A change of voltage or temperature might help a little, but normally the chip needs a fix. A setup violation can be avoided with a slower clock.'],
       ['What is clock skew, and when is it useful?', 'The difference in clock arrival at two flip-flops. Useful skew delays the capture clock on purpose to give a slow path more time, as long as hold and the next path allow it.'],
     ],
-    links: ['staSynopsys', 'openroad', 'digitalIcMit'],
+    links: ['chipFlowVideos', 'staSynopsys', 'openroad', 'digitalIcMit'],
   },
   'dft': {
     title: 'Design for Test', icon: 'wrench', level: 'Advanced', hours: 14,
@@ -266,7 +266,7 @@ export const vlsi: Topics = {
       ['Verification or test: what is the difference?', 'Verification checks once, before manufacture, that the design is correct. Test checks every chip after manufacture for defects.'],
       ['Why is power high during scan shift?', 'Many more flip-flops switch at once than in normal use. Slower shifting, low-power filling of patterns and splitting chains reduce it.'],
     ],
-    links: ['jtag', 'cmosBook', 'vlsiNptel'],
+    links: ['chipFlowVideos', 'jtag', 'cmosBook', 'vlsiNptel'],
   },
   'low-power-vlsi': {
     title: 'Low-Power VLSI Design', icon: 'zap', level: 'Advanced', hours: 12,
@@ -309,6 +309,6 @@ export const vlsi: Topics = {
       ['The design is congested. What do you do?', 'Look for the place and cause first: memory channels, pin density or high utilisation. Then change the floorplan, spread cells, use blockages, or restructure the logic.'],
       ['Why is hold fixed after clock tree synthesis?', 'Hold depends on actual clock skew, which is only known when the tree exists. Earlier fixes would add buffers based on guesses.'],
     ],
-    links: ['physicalNptel', 'openroad', 'klayout'],
+    links: ['chipFlowVideos', 'physicalNptel', 'openroad', 'klayout'],
   },
 }

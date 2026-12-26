@@ -43,6 +43,8 @@ export interface RoadmapStage {
   topics: string[]
   /** Options shown after the topics. Finishing any one of them is enough. */
   pickOne?: string[]
+  /** Projects from src/data/projects.ts to build once the topics are done. */
+  projects?: string[]
   /** The skill roadmap that covers this stage in more depth. */
   skill?: string
 }

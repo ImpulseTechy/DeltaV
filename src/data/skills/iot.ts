@@ -18,7 +18,7 @@ export const iot: Topics = {
       ['What makes a system embedded?', 'It is a computer built into a product to do a specific job, usually with limits on memory, power, cost and timing.'],
       ['Why is a non-blocking loop better?', 'The program can keep reading buttons, sensors and network messages while it waits, so nothing is missed.'],
     ],
-    links: ['wokwi', 'espStart', 'microprocessorsNptel'],
+    links: ['esp32Videos', 'wokwi', 'espStart', 'microprocessorsNptel'],
   },
   'communication-protocols': {
     title: 'UART, SPI & I2C', icon: 'message-square', level: 'Beginner', hours: 12,
@@ -57,7 +57,7 @@ export const iot: Topics = {
       ['What happens in the TCP handshake?', 'The client sends SYN, the server answers SYN-ACK, and the client sends ACK. Both then agree on starting sequence numbers.'],
       ['Why can you not open a connection to a sensor at home from outside?', 'It has a private address behind NAT. Let the device connect out to a broker or cloud service, rather than opening a router port.'],
     ],
-    links: ['beejNet', 'wireshark', 'missingSemester'],
+    links: ['iotVideos', 'beejNet', 'wireshark', 'missingSemester'],
   },
   'ble': {
     title: 'Bluetooth Low Energy', icon: 'wifi', level: 'Intermediate', hours: 14,
@@ -117,7 +117,7 @@ export const iot: Topics = {
       ['The device connects but cannot reach the server. How do you find the cause?', 'Check the IP address and gateway, then DNS, then a TCP connection to the port, then TLS and the clock. Test the same from a laptop on the same network.'],
       ['What is Wi-Fi provisioning?', 'Giving a new device its network name and password without reprogramming it, for example with a phone over BLE or a temporary access point.'],
     ],
-    links: ['espWifi', 'espStart'],
+    links: ['esp32Wifi', 'espWifi', 'espStart'],
   },
   'cellular-iot': {
     title: 'Cellular IoT', icon: 'wifi', level: 'Intermediate', hours: 12,
@@ -175,7 +175,7 @@ export const iot: Topics = {
       ['MQTT or HTTP for a sensor?', 'MQTT for frequent small data and instant commands over one open connection. HTTP for occasional uploads or existing web services.'],
       ['Is it safe to repeat a POST after a time-out?', 'Not by itself, because the first may have succeeded. Send a unique request ID so the server can ignore the repeat.'],
     ],
-    links: ['httpMdn', 'httpbin', 'espWifi'],
+    links: ['esp32Web', 'httpMdn', 'httpbin', 'espWifi'],
   },
   'iot-dashboards': {
     title: 'Dashboards & Data', icon: 'activity', level: 'Beginner', hours: 12,
@@ -194,7 +194,7 @@ export const iot: Topics = {
       ['Why use a time-series database?', 'It writes time-stamped data quickly, compresses it well, and has built-in functions for averages by time and for deleting old data.'],
       ['How do you stop an alert from flapping?', 'Require the condition to last some time and clear it at a different value from the one that set it.'],
     ],
-    links: ['nodeRed', 'grafana'],
+    links: ['esp32Dashboard', 'nodeRed', 'grafana'],
   },
   'cloud-iot': {
     title: 'Cloud IoT Concepts', icon: 'cloud', level: 'Intermediate', hours: 10,
@@ -270,7 +270,7 @@ export const iot: Topics = {
       ['Is it safe that the Firebase API key is visible in the app?', 'Yes, it only identifies the project. What protects the data is the security rules together with authentication.'],
       ['Realtime Database or Firestore for sensor data?', 'Realtime Database suits small, frequently changing values. Firestore suits structured records and richer queries. Long high-rate history belongs in a time-series database.'],
     ],
-    links: ['firebaseDb', 'firebaseRules'],
+    links: ['esp32Firebase', 'firebaseDb', 'firebaseRules'],
   },
   'iot-security': {
     title: 'IoT Security', icon: 'shield', level: 'Advanced', hours: 18,

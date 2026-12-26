@@ -4,6 +4,12 @@
   "description": "Teach machines to see: Python, OpenCV, cameras, deep learning, object detection and running models on small devices.",
   "summary": "Teach machines to see, with cameras and AI.",
   "bestFor": [],
+  "learnWith": [
+    { "label": "OpenCV videos", "link": "opencvHindi", "note": "For stage 2." },
+    { "label": "Theory videos", "link": "visionVideos", "note": "From IIT Guwahati, for stages 2 and 3." },
+    { "label": "Book", "link": "szeliski", "note": "By Richard Szeliski, 2nd edition. The author offers a free PDF for personal use." },
+    { "label": "Software", "link": "colab", "note": "Runs Python in your browser, so you do not need a powerful computer." }
+  ],
   "stages": [
     {
       "title": "Python and maths",
@@ -13,12 +19,14 @@
     {
       "title": "Work with images",
       "goal": "Load, clean and measure images in code.",
-      "topics": ["opencv", "image-processing", "camera-calibration"]
+      "topics": ["opencv", "image-processing", "camera-calibration"],
+      "projects": ["measure-parts"]
     },
     {
       "title": "Machine learning",
       "goal": "Train models that learn from examples.",
-      "topics": ["machine-learning-basics", "deep-learning", "cnn"]
+      "topics": ["machine-learning-basics", "deep-learning", "cnn"],
+      "projects": ["defect-check"]
     },
     {
       "title": "Detect objects",
@@ -29,6 +37,7 @@
       "title": "Run it on a device",
       "goal": "Move your model from a laptop to a small computer.",
       "topics": ["edge-ai"],
+      "projects": ["object-counter"],
       "pickOne": ["nvidia-jetson", "raspberry-pi-vision"]
     }
   ],

@@ -29,8 +29,8 @@ const STATS = [
 const HOW = [
   ['Choose a job', 'See the work, the pay and who can apply.'],
   ['Learn in order', 'One topic at a time, basics first.'],
-  ['Practise it', 'Exercises, projects and a virtual lab.'],
-  ['Get interview ready', 'Questions with short, clear answers.'],
+  ['Build and test', 'Projects with parts, steps and a test sheet.'],
+  ['Get interview ready', 'Notes, questions and a resume template.'],
 ]
 
 export default function Home() {
@@ -74,7 +74,7 @@ export default function Home() {
               ))}
             </div>
             <p className="mt-4 font-body text-sm text-white/75">
-              Another branch, or not sure? <BranchLink branch="all" className="font-semibold text-white underline underline-offset-4">See all roadmaps</BranchLink>
+              Another branch? <BranchLink branch="all" className="font-semibold text-white underline underline-offset-4">See all roadmaps</BranchLink>
             </p>
             <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5">
               {STATS.map(([number, name]) => (
@@ -103,7 +103,9 @@ export default function Home() {
 
         <section className="mt-14">
           <h2 className="font-display text-xl font-bold text-text-primary sm:text-2xl">Already know the job you want?</h2>
-          <p className="mt-1 font-body text-[15px] text-text-secondary">Open its roadmap and start from the first step.</p>
+          <p className="mt-1 font-body text-[15px] text-text-secondary">
+            Open its roadmap and start from the first step. Don’t know yet? <Link href="/find-your-roadmap" className={link}>Answer 5 questions</Link>.
+          </p>
           <ul className="mt-5 grid gap-3 md:grid-cols-2">
             {roadmapsOf('job').map(({ id, title, summary }) => <li key={id}><RoadmapCard id={id} title={title} summary={summary} /></li>)}
           </ul>
