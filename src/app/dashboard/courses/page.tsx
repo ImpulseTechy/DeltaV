@@ -16,17 +16,17 @@ export default async function MyCoursesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display font-semibold text-white text-3xl sm:text-4xl tracking-wide mb-2">
+        <h1 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl tracking-wide mb-2">
           My Courses
         </h1>
-        <p className="font-body text-[#A1A1AA] text-[15px]">
+        <p className="font-body text-text-secondary text-[15px]">
           Access your enrolled cohorts, live sessions, and materials.
         </p>
       </div>
 
       {!enrollments || enrollments.length === 0 ? (
-        <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-10 text-center">
-          <p className="font-body text-[#A1A1AA] mb-6">You have not joined a course yet. See what is coming, or start a free roadmap now.</p>
+        <div className="bg-bg-secondary border border-border rounded-lg p-10 text-center">
+          <p className="font-body text-text-secondary mb-6">You have not joined a course yet. See what is coming, or start a free roadmap now.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button href="/roadmaps">Start a Roadmap</Button>
             <Button variant="ghost" href="/courses">See Courses</Button>
@@ -43,26 +43,26 @@ export default async function MyCoursesPage() {
             const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
             
             return (
-              <div key={enrollment.id} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col">
-                <h2 className="font-display font-semibold text-white text-2xl mb-1 line-clamp-2">
+              <div key={enrollment.id} className="bg-bg-secondary border border-border rounded-lg p-5 flex flex-col">
+                <h2 className="font-display font-semibold text-text-primary text-2xl mb-1 line-clamp-2">
                   {title}
                 </h2>
-                <p className="font-body text-[#A1A1AA] text-sm mb-6">
+                <p className="font-body text-text-secondary text-sm mb-6">
                   Cohort started {startDate}
                 </p>
                 
                 <div className="mt-auto">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="font-body text-[13px] text-[#A1A1AA]">Course Progress</span>
-                    <span className="font-mono text-[11px] text-orange">{progress}%</span>
+                    <span className="font-body text-[13px] text-text-secondary">Course Progress</span>
+                    <span className="font-mono text-[11px] text-accent">{progress}%</span>
                   </div>
-                  <div className="w-full h-1.5 bg-[#242424] rounded-full overflow-hidden mb-6">
+                  <div className="w-full h-1.5 bg-bg-tertiary rounded-full overflow-hidden mb-6">
                     <div className="h-full bg-orange" style={{ width: `${progress}%` }} />
                   </div>
                   
                   <Link 
                     href={`/dashboard/courses/${courseId}`}
-                    className="flex items-center justify-center w-full font-body font-medium transition-colors bg-transparent border border-[#3F3F46] text-white hover:bg-[#242424] text-sm py-2.5 px-4 rounded-md"
+                    className="flex items-center justify-center w-full font-body font-medium transition-colors bg-transparent border border-border text-text-primary hover:bg-bg-tertiary text-sm py-2.5 px-4 rounded-md"
                   >
                     Open Classroom →
                   </Link>

@@ -82,7 +82,7 @@ export default function Modal({
         aria-label={label}
         tabIndex={-1}
         className={clsx(
-          'relative w-full bg-[#1A1A1A] border-[#3F3F46] shadow-2xl outline-none',
+          'relative w-full bg-bg-secondary border-border shadow-2xl outline-none',
           drawer ? 'h-full max-w-md overflow-y-auto border-l' : 'm-auto rounded-xl border',
           className
         )}

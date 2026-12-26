@@ -2,6 +2,8 @@
   "id": "vlsi-engineer",
   "title": "VLSI Engineer",
   "description": "Design chips from logic to layout: Verilog, RTL, verification, synthesis, timing analysis and physical design.",
+  "summary": "Design chips, from logic to layout.",
+  "bestFor": ["ece"],
   "stages": [
     {
       "title": "Foundations",

@@ -1,4 +1,4 @@
-import { ROADMAPS } from '@/lib/roadmaps/data'
+import { roadmapsOf } from '@/lib/roadmaps/data'
 import { INTERVIEW_PAGES, TOPIC_FIELDS, interviewPage } from '@/lib/roadmaps/topicPages'
 import { LAB_URL, SITE_URL } from '@/lib/site'
 
@@ -7,6 +7,8 @@ export const dynamic = 'force-static'
 /** A plain description of the site for AI assistants (https://llmstxt.org). */
 export function GET() {
   const link = (title: string, path: string, about: string) => `- [${title}](${SITE_URL}${path}): ${about}`
+  const roadmaps = (kind: 'job' | 'skill') =>
+    roadmapsOf(kind).map((r) => link(`${r.title} roadmap`, `/roadmaps/${r.id}`, r.description)).join('\n')
   return new Response(`# Delta V
 
 > Delta V helps ECE and EEE students in India learn practical engineering. It offers free step-by-step career roadmaps, topic notes, interview questions, a free virtual electrical lab, and hands-on workshops for colleges.
@@ -17,16 +19,20 @@ export function GET() {
 
 ## Start here
 
-${link('All roadmaps', '/roadmaps', 'choose a career and see what to learn, in order')}
+${link('All roadmaps', '/roadmaps', 'choose a job or a skill and see what to learn, in order')}
 ${link('All topics', '/topics', 'every topic, grouped by field')}
 - [DeltaV Lab](${LAB_URL}/): free virtual electrical lab for motor control, switchgear, drives and PLC panels
-${link('Book a college workshop', '/book-workshop', 'hands-on workshops at engineering colleges')}
+${link('College workshops', '/workshops', 'hands-on workshops at engineering colleges, and how to book one')}
 ${link('Upcoming courses', '/courses', 'live online courses that are planned')}
 ${link('About', '/about', 'what Delta V is and what is free')}
 
-## Roadmaps
+## Roadmaps by job
 
-${Object.values(ROADMAPS).map((r) => link(`${r.title} roadmap`, `/roadmaps/${r.id}`, r.description)).join('\n')}
+${roadmaps('job')}
+
+## Roadmaps by skill
+
+${roadmaps('skill')}
 
 ## Interview questions
 

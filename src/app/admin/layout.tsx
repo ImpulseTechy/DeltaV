@@ -28,7 +28,7 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#121212] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-bg-primary flex flex-col lg:flex-row">
       <AdminSidebar />
       <div className="flex-1 lg:ml-64 flex flex-col min-h-screen overflow-x-hidden">
         <div className="flex-1 p-4 lg:p-8">

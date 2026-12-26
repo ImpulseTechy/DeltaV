@@ -83,27 +83,27 @@ function OnboardingContent() {
 
   if (isFetchingUser) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#121212]">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-orange"></div>
+      <div className="min-h-screen flex items-center justify-center bg-bg-primary">
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-accent"></div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen flex items-start justify-center pt-20 px-4 bg-[#121212]">
-      <div className="w-full max-w-[420px] bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-8 shadow-xl">
+    <div className="min-h-screen flex items-start justify-center pt-20 px-4 bg-bg-primary">
+      <div className="w-full max-w-[420px] bg-bg-secondary border border-border rounded-xl p-8 shadow-xl">
         <div className="flex flex-col mb-8 text-center">
-          <h1 className="text-white text-2xl font-display font-semibold mb-2">
+          <h1 className="text-text-primary text-2xl font-display font-semibold mb-2">
             Complete your profile
           </h1>
-          <p className="text-[#A1A1AA] text-[13px]">
+          <p className="text-text-secondary text-[13px]">
             This helps us personalize your experience.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-white mb-1.5">
+            <label htmlFor="name" className="block text-sm font-medium text-text-primary mb-1.5">
               Full Name
             </label>
             <input
@@ -113,12 +113,12 @@ function OnboardingContent() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               disabled={isLoading}
-              className="w-full bg-[#242424] border border-[#3F3F46] text-white rounded-md px-3 py-2 text-sm focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50"
+              className="w-full bg-bg-tertiary border border-border text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
             />
           </div>
 
           <div>
-            <label htmlFor="college" className="block text-sm font-medium text-white mb-1.5">
+            <label htmlFor="college" className="block text-sm font-medium text-text-primary mb-1.5">
               College Name
             </label>
             <input
@@ -128,12 +128,12 @@ function OnboardingContent() {
               value={college}
               onChange={(e) => setCollege(e.target.value)}
               disabled={isLoading}
-              className="w-full bg-[#242424] border border-[#3F3F46] text-white rounded-md px-3 py-2 text-sm focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50"
+              className="w-full bg-bg-tertiary border border-border text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
             />
           </div>
 
           <div>
-            <label htmlFor="year" className="block text-sm font-medium text-white mb-1.5">
+            <label htmlFor="year" className="block text-sm font-medium text-text-primary mb-1.5">
               Year of Study
             </label>
             <select
@@ -142,7 +142,7 @@ function OnboardingContent() {
               value={year}
               onChange={(e) => setYear(e.target.value)}
               disabled={isLoading}
-              className="w-full bg-[#242424] border border-[#3F3F46] text-white rounded-md px-3 py-2 text-sm focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50 appearance-none"
+              className="w-full bg-bg-tertiary border border-border text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50 appearance-none"
             >
               <option value="" disabled>Select Year</option>
               {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
@@ -150,7 +150,7 @@ function OnboardingContent() {
           </div>
 
           <div>
-            <label htmlFor="branch" className="block text-sm font-medium text-white mb-1.5">
+            <label htmlFor="branch" className="block text-sm font-medium text-text-primary mb-1.5">
               Branch
             </label>
             <select
@@ -159,7 +159,7 @@ function OnboardingContent() {
               value={branch}
               onChange={(e) => setBranch(e.target.value)}
               disabled={isLoading}
-              className="w-full bg-[#242424] border border-[#3F3F46] text-white rounded-md px-3 py-2 text-sm focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50 appearance-none"
+              className="w-full bg-bg-tertiary border border-border text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50 appearance-none"
             >
               <option value="" disabled>Select Branch</option>
               {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
@@ -180,7 +180,7 @@ function OnboardingContent() {
                 type="button"
                 onClick={() => finish({})}
                 disabled={isLoading}
-                className="text-sm text-[#A1A1AA] hover:text-white transition-colors disabled:opacity-50"
+                className="text-sm text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50"
               >
                 Skip for now →
               </button>
@@ -195,8 +195,8 @@ function OnboardingContent() {
 export default function OnboardingPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-[#121212]">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-orange"></div>
+      <div className="min-h-screen flex items-center justify-center bg-bg-primary">
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-accent"></div>
       </div>
     }>
       <OnboardingContent />

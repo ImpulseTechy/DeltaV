@@ -2,6 +2,8 @@
   "id": "robotics-engineer",
   "title": "Robotics Engineer",
   "description": "Make machines that move by themselves: motors, sensors, kinematics, control, ROS 2, SLAM and navigation.",
+  "summary": "Build machines that sense and move by themselves.",
+  "bestFor": ["eee"],
   "stages": [
     {
       "title": "Foundations",

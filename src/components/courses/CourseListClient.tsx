@@ -44,8 +44,8 @@ export default function CourseListClient({ courses }: CourseListClientProps) {
                 className={clsx(
                   "whitespace-nowrap font-body text-[13px] rounded-full px-4 py-1 transition-colors border",
                   activeFilter === topic 
-                    ? "bg-orange-dim border-orange text-orange" 
-                    : "bg-transparent border-border text-text-secondary hover:text-white hover:border-border-light"
+                    ? "bg-orange-dim border-accent text-accent" 
+                    : "bg-transparent border-border text-text-secondary hover:text-text-primary hover:border-border-light"
                 )}
               >
                 {topic}

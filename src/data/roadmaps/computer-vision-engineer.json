@@ -2,6 +2,8 @@
   "id": "computer-vision-engineer",
   "title": "Computer Vision Engineer",
   "description": "Teach machines to see: Python, OpenCV, cameras, deep learning, object detection and running models on small devices.",
+  "summary": "Teach machines to see, with cameras and AI.",
+  "bestFor": [],
   "stages": [
     {
       "title": "Python and maths",

@@ -2,6 +2,8 @@
   "id": "embedded-systems-engineer",
   "title": "Embedded Systems Engineer",
   "description": "Write firmware that works in real products: C, microcontroller peripherals, UART, SPI, I2C, CAN, FreeRTOS, bootloaders and embedded Linux.",
+  "summary": "Write the code that runs inside electronic devices.",
+  "bestFor": ["ece", "eee"],
   "stages": [
     {
       "title": "Programming",

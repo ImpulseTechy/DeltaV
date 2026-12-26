@@ -29,16 +29,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const Heading = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-display text-2xl font-semibold text-white mb-4">{children}</h2>
+  <h2 className="font-display text-2xl font-semibold text-text-primary mb-4">{children}</h2>
 )
 
 const TopicLinks = ({ title, topics }: { title: string; topics: { id: string; title: string }[] }) => topics.length > 0 && (
   <div>
-    <h2 className="font-body text-sm font-semibold text-[#A1A1AA] mb-3">{title}</h2>
+    <h2 className="font-body text-sm font-semibold text-text-secondary mb-3">{title}</h2>
     <ul className="flex flex-wrap gap-2">
       {topics.map(({ id, title }) => (
         <li key={id}>
-          <Link href={`/topics/${id}`} className="block px-4 py-2 rounded-lg bg-[#1A1A1A] border border-[#3F3F46] hover:border-orange font-body text-sm text-white transition-colors">{title}</Link>
+          <Link href={`/topics/${id}`} className="block px-4 py-2 rounded-lg bg-bg-secondary border border-border hover:border-accent font-body text-sm text-text-primary transition-colors">{title}</Link>
         </li>
       ))}
     </ul>
@@ -71,11 +71,11 @@ export default async function TopicPage({ params }: Props) {
       ]} />
 
       <header className="mt-6">
-        <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight text-white">{topic.title}</h1>
-        <p className="mt-4 font-body text-lg leading-relaxed text-[#D4D4D8]">{topic.description}</p>
+        <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight text-text-primary">{topic.title}</h1>
+        <p className="mt-4 font-body text-lg leading-relaxed text-text-body">{topic.description}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <DifficultyBadge difficulty={topic.difficulty} />
-          <span className="flex items-center gap-1.5 font-body text-sm text-[#A1A1AA]"><Clock className="w-4 h-4" /> about {topic.hours} hours</span>
+          <span className="flex items-center gap-1.5 font-body text-sm text-text-secondary"><Clock className="w-4 h-4" /> about {topic.hours} hours</span>
         </div>
       </header>
 
@@ -84,7 +84,7 @@ export default async function TopicPage({ params }: Props) {
 
         <section>
           <Heading>Why learn {topic.title}?</Heading>
-          <p className="font-body text-[15px] leading-relaxed text-[#D4D4D8]">{topic.whyLearnThis}</p>
+          <p className="font-body text-[15px] leading-relaxed text-text-body">{topic.whyLearnThis}</p>
         </section>
         <section>
           <Heading>After this you can</Heading>
@@ -98,7 +98,7 @@ export default async function TopicPage({ params }: Props) {
         {labs.length > 0 && (
           <section>
             <Heading>Practise on DeltaV Lab</Heading>
-            <p className="font-body text-sm leading-relaxed text-[#A1A1AA] mb-4">
+            <p className="font-body text-sm leading-relaxed text-text-secondary mb-4">
               Wire and test real circuits in your browser. It prepares you for real equipment but does not replace supervised practice.
             </p>
             <div className="flex flex-col gap-3">{labs.map((r) => <ResourceCard key={r.url} {...r} />)}</div>
@@ -108,9 +108,9 @@ export default async function TopicPage({ params }: Props) {
         <section>
           <Heading>Practice</Heading>
           <BulletList items={topic.exercises} icon={PenTool} />
-          <div className="mt-6 rounded-xl border border-[#3F3F46] bg-[#1A1A1A] p-5">
-            <h3 className="font-display text-lg font-semibold text-white mb-1">Project: {topic.project.title}</h3>
-            <p className="font-body text-[15px] leading-relaxed text-[#D4D4D8]">{topic.project.description}</p>
+          <div className="mt-6 rounded-xl border border-border bg-bg-secondary p-5">
+            <h3 className="font-display text-lg font-semibold text-text-primary mb-1">Project: {topic.project.title}</h3>
+            <p className="font-body text-[15px] leading-relaxed text-text-body">{topic.project.description}</p>
           </div>
         </section>
 
@@ -119,8 +119,8 @@ export default async function TopicPage({ params }: Props) {
           <div className="space-y-6">
             {topic.questions.map(({ question, answer }) => (
               <div key={question}>
-                <h3 className="font-body text-base font-semibold text-white">{question}</h3>
-                <p className="mt-1.5 font-body text-[15px] leading-relaxed text-[#D4D4D8]">{answer}</p>
+                <h3 className="font-body text-base font-semibold text-text-primary">{question}</h3>
+                <p className="mt-1.5 font-body text-[15px] leading-relaxed text-text-body">{answer}</p>
               </div>
             ))}
           </div>
@@ -133,13 +133,13 @@ export default async function TopicPage({ params }: Props) {
 
         <TopicLinks title="Learn next" topics={after} />
 
-        <section className="rounded-xl border border-[#3F3F46] bg-[#1A1A1A] p-5 sm:p-6">
-          <h2 className="font-display text-xl font-semibold text-white mb-1">See where {topic.title} fits</h2>
-          <p className="font-body text-sm text-[#A1A1AA] mb-4">Open it in a roadmap to tick it off and see what comes next.</p>
+        <section className="rounded-xl border border-border bg-bg-secondary p-5 sm:p-6">
+          <h2 className="font-display text-xl font-semibold text-text-primary mb-1">See where {topic.title} fits</h2>
+          <p className="font-body text-sm text-text-secondary mb-4">Open it in a roadmap to tick it off and see what comes next.</p>
           <ul className="space-y-2">
             {roadmaps.map(({ slug, title }) => (
               <li key={slug}>
-                <Link href={`/roadmaps/${slug}`} className="inline-flex items-center gap-2 py-1 font-body text-[15px] font-semibold text-orange hover:text-orange-light">
+                <Link href={`/roadmaps/${slug}`} className="inline-flex items-center gap-2 py-1 font-body text-[15px] font-semibold text-accent hover:text-accent-light">
                   {title} roadmap <ArrowRight className="w-4 h-4" />
                 </Link>
               </li>

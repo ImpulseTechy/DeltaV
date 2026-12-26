@@ -13,14 +13,14 @@ export default function CourseCard({ title, topicTag, tagline, batch, slug }: Co
   return (
     <div className="flex flex-col bg-bg-secondary border border-border hover:border-border-light rounded-lg p-5 transition-all duration-300 min-h-[260px]">
       <div className="flex items-start justify-between gap-3 mb-4">
-        <span className="font-mono text-[10px] text-orange border border-orange/30 bg-orange/5 px-2.5 py-0.5 rounded tracking-wider uppercase">
+        <span className="font-mono text-[10px] text-accent border border-accent/30 bg-orange/5 px-2.5 py-0.5 rounded tracking-wider uppercase">
           {topicTag}
         </span>
         <Badge variant={batch ? 'open' : 'upcoming'} label={batch ? 'Admissions Open' : 'Upcoming'} />
       </div>
 
-      <h3 className="font-display text-white text-[1.4rem] font-semibold leading-snug mb-3">
-        <Link href={`/courses/${slug}`} className="hover:text-orange-light transition-colors">{title}</Link>
+      <h3 className="font-display text-text-primary text-[1.4rem] font-semibold leading-snug mb-3">
+        <Link href={`/courses/${slug}`} className="hover:text-accent-light transition-colors">{title}</Link>
       </h3>
 
       {tagline && <p className="font-body text-[13px] text-text-secondary leading-relaxed mb-6 line-clamp-3">{tagline}</p>}
@@ -38,9 +38,9 @@ export default function CourseCard({ title, topicTag, tagline, batch, slug }: Co
         ) : (
           <>
             {batch ? (
-              <span className="font-body font-bold text-white text-base">{batch.price}</span>
+              <span className="font-body font-bold text-text-primary text-base">{batch.price}</span>
             ) : (
-              <Link href={`/courses/${slug}`} className="font-body text-sm font-medium text-text-secondary hover:text-white transition-colors">
+              <Link href={`/courses/${slug}`} className="font-body text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
                 About this course
               </Link>
             )}
@@ -48,7 +48,7 @@ export default function CourseCard({ title, topicTag, tagline, batch, slug }: Co
             {batch ? (
               <Link
                 href={`/courses/${slug}`}
-                className="font-body text-sm font-medium text-orange hover:text-orange-light transition-colors flex items-center gap-1 group"
+                className="font-body text-sm font-medium text-accent hover:text-accent-light transition-colors flex items-center gap-1 group"
               >
                 Enroll <span className="transform translate-x-0 group-hover:translate-x-1 transition-transform">→</span>
               </Link>

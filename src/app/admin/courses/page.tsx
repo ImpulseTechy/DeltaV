@@ -12,7 +12,7 @@ import type { AdminCourse, AdminCohort } from '@/lib/data/admin'
 import { errorMessage } from '@/lib/errors'
 
 const inputCls =
-  'w-full bg-[#121212] border border-[#3F3F46] rounded p-2.5 text-white focus:border-orange outline-none'
+  'w-full bg-bg-primary border border-border rounded p-2.5 text-text-primary focus:border-accent outline-none'
 
 const inr = (n: number) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n)
@@ -169,23 +169,23 @@ export default function CourseManagerPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-display font-semibold text-3xl text-white">Course Manager</h1>
-          <p className="font-body text-[#A1A1AA] mt-1">
+          <h1 className="font-display font-semibold text-3xl text-text-primary">Course Manager</h1>
+          <p className="font-body text-text-secondary mt-1">
             Manage courses and cohorts. Batch dates, prices and seats here drive the public course pages and checkout.
           </p>
         </div>
         <button
           onClick={openNewCourse}
-          className="bg-orange text-white px-4 py-2 rounded-lg font-body text-sm font-bold flex items-center gap-2 shrink-0 whitespace-nowrap hover:bg-[#E66000] transition-colors"
+          className="bg-orange text-on-orange px-4 py-2 rounded-lg font-body text-sm font-bold flex items-center gap-2 shrink-0 whitespace-nowrap hover:bg-orange-dark transition-colors"
         >
           <Plus className="w-4 h-4" /> New Course
         </button>
       </div>
 
-      <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl overflow-hidden">
+      <div className="bg-bg-secondary border border-border rounded-xl overflow-hidden">
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Courses table">
           <table className="w-full text-left font-body text-sm">
-            <thead className="bg-[#121212] text-[#A1A1AA]">
+            <thead className="bg-bg-primary text-text-secondary">
               <tr>
                 <th className="px-6 py-4 font-medium">Title</th>
                 <th className="px-6 py-4 font-medium">Topic</th>
@@ -195,20 +195,20 @@ export default function CourseManagerPage() {
                 <th className="px-6 py-4 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#3F3F46]">
+            <tbody className="divide-y divide-border">
               {(loading || loadError) && (
                 <tr>
-                  <td colSpan={6} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-[#A1A1AA]'}`}>
+                  <td colSpan={6} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-text-secondary'}`}>
                     {loadError ? `Could not load courses: ${loadError}` : 'Loading…'}
                   </td>
                 </tr>
               )}
               {!loading && !loadError && courses.length === 0 && (
-                <tr><td colSpan={6} className="px-6 py-8 text-center text-[#A1A1AA]">No courses yet.</td></tr>
+                <tr><td colSpan={6} className="px-6 py-8 text-center text-text-secondary">No courses yet.</td></tr>
               )}
               {courses.map((course) => (
                 <React.Fragment key={course.id}>
-                  <tr className="hover:bg-[#121212]/50 transition-colors">
+                  <tr className="hover:bg-bg-primary/50 transition-colors">
                     <td className="px-6 py-4">
                       <button
                         onClick={() => setExpanded(expanded === course.id ? null : course.id)}
@@ -216,19 +216,19 @@ export default function CourseManagerPage() {
                         className="flex items-start gap-2 text-left"
                       >
                         {expanded === course.id
-                          ? <ChevronDown className="w-4 h-4 text-[#A1A1AA] mt-0.5" />
-                          : <ChevronRight className="w-4 h-4 text-[#A1A1AA] mt-0.5" />}
+                          ? <ChevronDown className="w-4 h-4 text-text-secondary mt-0.5" />
+                          : <ChevronRight className="w-4 h-4 text-text-secondary mt-0.5" />}
                         <span>
-                          <span className="block text-white font-medium">{course.title}</span>
-                          <span className="block text-xs text-[#A1A1AA] font-mono mt-1">/{course.id}</span>
+                          <span className="block text-text-primary font-medium">{course.title}</span>
+                          <span className="block text-xs text-text-secondary font-mono mt-1">/{course.id}</span>
                         </span>
                       </button>
                     </td>
-                    <td className="px-6 py-4 text-[#D4D4D8]">
-                      {course.badge && <span className="bg-[#27272A] px-2 py-1 rounded text-xs">{course.badge}</span>}
+                    <td className="px-6 py-4 text-text-body">
+                      {course.badge && <span className="bg-bg-raised px-2 py-1 rounded text-xs">{course.badge}</span>}
                     </td>
-                    <td className="px-6 py-4 text-[#D4D4D8]">{course.cohorts.length}</td>
-                    <td className="px-6 py-4 text-[#D4D4D8]">{course.enrollments}</td>
+                    <td className="px-6 py-4 text-text-body">{course.cohorts.length}</td>
+                    <td className="px-6 py-4 text-text-body">{course.enrollments}</td>
                     <td className="px-6 py-4">
                       <Badge variant={course.status === 'published' ? 'success' : 'default'}>
                         {course.status.toUpperCase()}
@@ -244,7 +244,7 @@ export default function CourseManagerPage() {
                       </button>
                       <button
                         onClick={() => openEditCourse(course)}
-                        className="p-2 text-[#A1A1AA] hover:text-white bg-[#27272A] hover:bg-[#3F3F46] rounded transition-colors"
+                        className="p-2 text-text-secondary hover:text-text-primary bg-bg-raised hover:bg-border rounded transition-colors"
                         title="Edit"
                       >
                         <Edit2 className="w-4 h-4" />
@@ -265,10 +265,10 @@ export default function CourseManagerPage() {
                   </tr>
 
                   {expanded === course.id && (
-                    <tr className="bg-[#121212]">
+                    <tr className="bg-bg-primary">
                       <td colSpan={6} className="px-6 py-4">
                         {course.cohorts.length === 0 ? (
-                          <p className="text-[#A1A1AA]">
+                          <p className="text-text-secondary">
                             No cohorts yet. Schedule one with the calendar button; until then the site shows
                             &ldquo;Enrollment opens soon&rdquo;.
                           </p>
@@ -284,22 +284,22 @@ export default function CourseManagerPage() {
                                 <th className="py-2 font-medium text-right">Classroom</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#27272A]">
+                            <tbody className="divide-y divide-border-subtle">
                               {course.cohorts.map((h) => (
                                 <tr key={h.id}>
-                                  <td className="py-2 pr-4 font-mono text-xs text-white">{h.id}</td>
-                                  <td className="py-2 pr-4 text-[#D4D4D8]">
+                                  <td className="py-2 pr-4 font-mono text-xs text-text-primary">{h.id}</td>
+                                  <td className="py-2 pr-4 text-text-body">
                                     {fmtDate(h.start_date)} – {fmtDate(h.end_date)}
                                     {h.schedule_text && <span className="block text-xs text-text-muted">{h.schedule_text}</span>}
                                   </td>
-                                  <td className="py-2 pr-4 text-[#D4D4D8]">{inr(h.price)}</td>
-                                  <td className="py-2 pr-4 text-[#D4D4D8]">{h.enrolled}{h.seats ? ` / ${h.seats}` : ''}</td>
+                                  <td className="py-2 pr-4 text-text-body">{inr(h.price)}</td>
+                                  <td className="py-2 pr-4 text-text-body">{h.enrolled}{h.seats ? ` / ${h.seats}` : ''}</td>
                                   <td className="py-2 pr-4">
                                     <select
                                       aria-label={`Status of ${h.id}`}
                                       value={h.status}
                                       onChange={(e) => handleCohortStatus(h, e.target.value as AdminCohort['status'])}
-                                      className="bg-[#1A1A1A] border border-[#3F3F46] rounded px-2 py-1 text-white text-xs"
+                                      className="bg-bg-secondary border border-border rounded px-2 py-1 text-text-primary text-xs"
                                     >
                                       <option value="enrolling">Enrolling</option>
                                       <option value="active">Active (closed)</option>
@@ -307,7 +307,7 @@ export default function CourseManagerPage() {
                                     </select>
                                   </td>
                                   <td className="py-2 text-right">
-                                    <Link href={`/admin/cohorts/${encodeURIComponent(h.id)}`} className="text-orange hover:underline">
+                                    <Link href={`/admin/cohorts/${encodeURIComponent(h.id)}`} className="text-accent hover:underline">
                                       Manage →
                                     </Link>
                                   </td>
@@ -329,19 +329,19 @@ export default function CourseManagerPage() {
       {/* Course Drawer (create / edit) */}
       {courseForm && (
         <Modal label={editingId ? 'Edit course' : 'New course'} drawer onClose={() => setCourseForm(null)} dismissible={!saving}>
-            <div className="p-6 border-b border-[#3F3F46] flex justify-between items-center sticky top-0 bg-[#121212] z-10">
-              <h2 className="font-display font-semibold text-xl text-white">{editingId ? 'Edit Course' : 'New Course'}</h2>
-              <button onClick={() => setCourseForm(null)} className="text-[#A1A1AA] hover:text-white" aria-label="Close">
+            <div className="p-6 border-b border-border flex justify-between items-center sticky top-0 bg-bg-primary z-10">
+              <h2 className="font-display font-semibold text-xl text-text-primary">{editingId ? 'Edit Course' : 'New Course'}</h2>
+              <button onClick={() => setCourseForm(null)} className="text-text-secondary hover:text-text-primary" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleSaveCourse} className="p-6 space-y-4 font-body text-sm">
               <label className="block">
-                <span className="block text-[#A1A1AA] mb-1">Title</span>
+                <span className="block text-text-secondary mb-1">Title</span>
                 <input required value={courseForm.title} onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })} className={inputCls} />
               </label>
               <label className="block">
-                <span className="block text-[#A1A1AA] mb-1">Slug</span>
+                <span className="block text-text-secondary mb-1">Slug</span>
                 <input
                   required
                   disabled={!!editingId}
@@ -356,39 +356,39 @@ export default function CourseManagerPage() {
               </label>
               <div className="grid grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="block text-[#A1A1AA] mb-1">Topic tag</span>
+                  <span className="block text-text-secondary mb-1">Topic tag</span>
                   <input value={courseForm.badge} onChange={(e) => setCourseForm({ ...courseForm, badge: e.target.value })} className={inputCls} placeholder="ECE / IoT" />
                 </label>
                 <label className="block">
-                  <span className="block text-[#A1A1AA] mb-1">Instructor</span>
+                  <span className="block text-text-secondary mb-1">Instructor</span>
                   <input value={courseForm.instructor_name} onChange={(e) => setCourseForm({ ...courseForm, instructor_name: e.target.value })} className={inputCls} />
                 </label>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="block text-[#A1A1AA] mb-1">Default price (₹)</span>
+                  <span className="block text-text-secondary mb-1">Default price (₹)</span>
                   <input required type="number" min="0" value={courseForm.price} onChange={(e) => setCourseForm({ ...courseForm, price: e.target.value })} className={inputCls} />
                 </label>
                 <label className="block">
-                  <span className="block text-[#A1A1AA] mb-1">Original price (₹)</span>
+                  <span className="block text-text-secondary mb-1">Original price (₹)</span>
                   <input type="number" min="0" value={courseForm.original_price} onChange={(e) => setCourseForm({ ...courseForm, original_price: e.target.value })} className={inputCls} />
                 </label>
               </div>
               <label className="block">
-                <span className="block text-[#A1A1AA] mb-1">Description</span>
+                <span className="block text-text-secondary mb-1">Description</span>
                 <textarea rows={4} value={courseForm.description} onChange={(e) => setCourseForm({ ...courseForm, description: e.target.value })} className={inputCls} />
               </label>
               <div className="flex items-center gap-6 pt-2">
-                <label className="flex items-center gap-2 text-white">
+                <label className="flex items-center gap-2 text-text-primary">
                   <input type="checkbox" checked={courseForm.is_featured} onChange={(e) => setCourseForm({ ...courseForm, is_featured: e.target.checked })} className="w-4 h-4" />
                   Featured
                 </label>
-                <label className="flex items-center gap-2 text-white">
+                <label className="flex items-center gap-2 text-text-primary">
                   <input type="checkbox" checked={courseForm.status === 'published'} onChange={(e) => setCourseForm({ ...courseForm, status: e.target.checked ? 'published' : 'draft' })} className="w-4 h-4" />
                   Published
                 </label>
               </div>
-              <button disabled={saving} type="submit" className="w-full bg-orange text-white font-bold py-3 rounded hover:bg-[#E66000] transition-colors disabled:opacity-50">
+              <button disabled={saving} type="submit" className="w-full bg-orange text-on-orange font-bold py-3 rounded hover:bg-orange-dark transition-colors disabled:opacity-50">
                 {saving ? 'Saving…' : editingId ? 'Save Changes' : 'Create Course'}
               </button>
             </form>
@@ -398,17 +398,17 @@ export default function CourseManagerPage() {
       {/* Cohort Drawer */}
       {cohortForm && (
         <Modal label="Schedule cohort" drawer onClose={() => setCohortForm(null)} dismissible={!saving}>
-            <div className="p-6 border-b border-[#3F3F46] flex justify-between items-center sticky top-0 bg-[#121212] z-10">
-              <h2 className="font-display font-semibold text-xl text-white">Schedule Cohort</h2>
-              <button onClick={() => setCohortForm(null)} className="text-[#A1A1AA] hover:text-white" aria-label="Close">
+            <div className="p-6 border-b border-border flex justify-between items-center sticky top-0 bg-bg-primary z-10">
+              <h2 className="font-display font-semibold text-xl text-text-primary">Schedule Cohort</h2>
+              <button onClick={() => setCohortForm(null)} className="text-text-secondary hover:text-text-primary" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleSaveCohort} className="p-6 space-y-4 font-body text-sm">
-              <p className="text-[#A1A1AA]">For <span className="font-mono text-white">{cohortForm.course_id}</span></p>
+              <p className="text-text-secondary">For <span className="font-mono text-text-primary">{cohortForm.course_id}</span></p>
               <div className="grid grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="block text-[#A1A1AA] mb-1">Start date</span>
+                  <span className="block text-text-secondary mb-1">Start date</span>
                   <input
                     required type="date" value={cohortForm.start_date}
                     onChange={(e) => setCohortForm({
@@ -420,12 +420,12 @@ export default function CourseManagerPage() {
                   />
                 </label>
                 <label className="block">
-                  <span className="block text-[#A1A1AA] mb-1">End date</span>
+                  <span className="block text-text-secondary mb-1">End date</span>
                   <input required type="date" min={cohortForm.start_date || undefined} value={cohortForm.end_date} onChange={(e) => setCohortForm({ ...cohortForm, end_date: e.target.value })} className={inputCls} />
                 </label>
               </div>
               <label className="block">
-                <span className="block text-[#A1A1AA] mb-1">Cohort ID</span>
+                <span className="block text-text-secondary mb-1">Cohort ID</span>
                 <input
                   required value={cohortForm.id}
                   onChange={(e) => { setCohortIdTouched(true); setCohortForm({ ...cohortForm, id: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') }) }}
@@ -433,21 +433,21 @@ export default function CourseManagerPage() {
                 />
               </label>
               <label className="block">
-                <span className="block text-[#A1A1AA] mb-1">Schedule</span>
+                <span className="block text-text-secondary mb-1">Schedule</span>
                 <input value={cohortForm.schedule_text} onChange={(e) => setCohortForm({ ...cohortForm, schedule_text: e.target.value })} placeholder="e.g. Mon/Wed/Fri 8–9 PM IST" className={inputCls} />
               </label>
               <div className="grid grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="block text-[#A1A1AA] mb-1">Seats (blank = unlimited)</span>
+                  <span className="block text-text-secondary mb-1">Seats (blank = unlimited)</span>
                   <input type="number" min="1" value={cohortForm.seats} onChange={(e) => setCohortForm({ ...cohortForm, seats: e.target.value })} className={inputCls} />
                 </label>
                 <label className="block">
-                  <span className="block text-[#A1A1AA] mb-1">Price (₹, before GST)</span>
+                  <span className="block text-text-secondary mb-1">Price (₹, before GST)</span>
                   <input required type="number" min="0" value={cohortForm.price} onChange={(e) => setCohortForm({ ...cohortForm, price: e.target.value })} className={inputCls} />
                 </label>
               </div>
               <label className="block">
-                <span className="block text-[#A1A1AA] mb-1">Status</span>
+                <span className="block text-text-secondary mb-1">Status</span>
                 <select value={cohortForm.status} onChange={(e) => setCohortForm({ ...cohortForm, status: e.target.value as CohortForm['status'] })} className={inputCls}>
                   <option value="enrolling">Enrolling (open for payment)</option>
                   <option value="active">Active (running, closed)</option>
@@ -455,7 +455,7 @@ export default function CourseManagerPage() {
                 </select>
               </label>
               <p className="text-xs text-text-muted">Zoom links are added per session on the cohort&apos;s classroom page, so only enrolled students can see them.</p>
-              <button disabled={saving} type="submit" className="w-full bg-orange text-white font-bold py-3 rounded hover:bg-[#E66000] transition-colors disabled:opacity-50">
+              <button disabled={saving} type="submit" className="w-full bg-orange text-on-orange font-bold py-3 rounded hover:bg-orange-dark transition-colors disabled:opacity-50">
                 {saving ? 'Saving…' : 'Create Cohort'}
               </button>
             </form>

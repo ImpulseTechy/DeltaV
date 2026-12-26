@@ -69,6 +69,4 @@ export const CATALOG: CatalogCourse[] = [
   { slug: 'vfd-motor-drives', title: 'VFD & Motor Drives', tagline: 'How variable frequency drives control motors in industry.', badge: 'EEE / Automation', duration: '3 weeks', price: 999 },
 ]
 
-export const FEATURED_SLUGS = ['esp32-iot-fundamentals', 'embedded-systems-rtos', 'plc-industrial-automation']
-
 export const getCatalogCourse = (slug: string) => CATALOG.find((c) => c.slug === slug)

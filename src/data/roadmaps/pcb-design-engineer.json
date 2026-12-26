@@ -2,6 +2,8 @@
   "id": "pcb-design-engineer",
   "title": "PCB Design Engineer",
   "description": "Go from an idea to a tested board: schematic, footprints, layout, signal and power integrity, EMC and manufacturing.",
+  "summary": "Turn a circuit into a real, tested board.",
+  "bestFor": ["ece"],
   "stages": [
     {
       "title": "Circuits first",

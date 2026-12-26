@@ -33,7 +33,7 @@ export default function NotifyForm({ courseId }: { courseId: string }) {
 
   if (submitted) {
     return (
-      <div role="status" className="text-[13px] text-[#22c55e] font-body text-center py-2 bg-[#22c55e]/10 rounded border border-[#22c55e]/30">
+      <div role="status" className="text-[13px] text-ok font-body text-center py-2 bg-ok/10 rounded border border-ok/30">
         You&apos;re on the list! We&apos;ll notify you.
       </div>
     )
@@ -49,7 +49,7 @@ export default function NotifyForm({ courseId }: { courseId: string }) {
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="flex-1 min-w-0 bg-bg-tertiary border border-border rounded px-3 py-1.5 text-[13px] text-white focus:outline-none focus:border-orange font-body"
+        className="flex-1 min-w-0 bg-bg-tertiary border border-border rounded px-3 py-1.5 text-[13px] text-text-primary focus:outline-none focus:border-accent font-body"
       />
       <Button type="submit" variant="primary" size="sm" loading={loading}>
         Join

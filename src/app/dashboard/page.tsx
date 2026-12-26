@@ -32,16 +32,15 @@ export default async function DashboardPage() {
         .eq('user_id', user.id)
         .in('status', ['in_progress', 'done'])
     : { data: [] }
+  const finished = new Set((progressRows ?? []).filter((r) => r.status === 'done').map((r) => r.node_id))
   const roadmapStats = Object.entries(ROADMAPS)
     .map(([slug, roadmap]) => {
-      const rows = (progressRows ?? []).filter((r) => r.roadmap_slug === slug)
-      const finished = new Set(rows.filter((r) => r.status === 'done').map((r) => r.node_id))
       const { done, total } = roadmapSteps(roadmap, (id) => finished.has(id))
       return {
         slug,
         title: roadmap.title,
         total,
-        started: rows.length > 0,
+        started: (progressRows ?? []).some((r) => r.roadmap_slug === slug),
         completed: done,
       }
     })
@@ -70,7 +69,7 @@ export default async function DashboardPage() {
       ? [{ label: 'Courses Enrolled', value: enrolledCount }, { label: 'Sessions Held', value: sessionsHeld }]
       : [
           { label: 'Roadmaps Started', value: roadmapStats.length },
-          { label: 'Topics Completed', value: roadmapStats.reduce((sum, stat) => sum + stat.completed, 0) },
+          { label: 'Topics Completed', value: finished.size },
         ]),
     { label: 'Certificates Earned', value: certificatesEarned },
   ]
@@ -79,10 +78,10 @@ export default async function DashboardPage() {
     <div className="space-y-10">
       {/* Greeting */}
       <div>
-        <h1 className="font-display font-semibold text-white text-3xl sm:text-4xl tracking-wide mb-2">
+        <h1 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl tracking-wide mb-2">
           Welcome back, {firstName}.
         </h1>
-        <p className="font-body text-[#A1A1AA] text-[15px]">
+        <p className="font-body text-text-secondary text-[15px]">
           Here&apos;s what&apos;s happening with your learning.
         </p>
       </div>
@@ -90,8 +89,8 @@ export default async function DashboardPage() {
       {/* Section 1 - Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {stats.map((stat, idx) => (
-          <div key={idx} className="bg-[#1A1A1A] rounded-lg p-5 border border-[#3F3F46]">
-            <div className="font-display font-semibold text-white text-3xl mb-1">{stat.value}</div>
+          <div key={idx} className="bg-bg-secondary rounded-lg p-5 border border-border">
+            <div className="font-display font-semibold text-text-primary text-3xl mb-1">{stat.value}</div>
             <div className="font-body text-text-muted text-[13px] uppercase tracking-wider">{stat.label}</div>
           </div>
         ))}
@@ -100,12 +99,12 @@ export default async function DashboardPage() {
       {/* Section 2 - Upcoming class */}
       {nextSession && (
         <div>
-          <h2 className="font-mono text-orange text-sm mb-4 tracking-widest uppercase">UPCOMING</h2>
-          <div className="bg-[#1A1A1A] border-l-4 border-orange rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h2 className="font-mono text-accent text-sm mb-4 tracking-widest uppercase">UPCOMING</h2>
+          <div className="bg-bg-secondary border-l-4 border-accent rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="font-mono text-orange text-[11px] uppercase tracking-wider mb-2">Next Live Session</div>
-              <h3 className="font-display font-semibold text-white text-xl sm:text-2xl mb-1">{nextSession.title}</h3>
-              <p className="font-body text-[#A1A1AA] text-sm">
+              <div className="font-mono text-accent text-[11px] uppercase tracking-wider mb-2">Next Live Session</div>
+              <h3 className="font-display font-semibold text-text-primary text-xl sm:text-2xl mb-1">{nextSession.title}</h3>
+              <p className="font-body text-text-secondary text-sm">
                 {formatDateTime(nextSession.start_time)}
               </p>
             </div>
@@ -117,7 +116,7 @@ export default async function DashboardPage() {
                   href={nextSession.join_link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-white text-sm py-2 px-6 rounded-md"
+                  className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-on-orange text-sm py-2 px-6 rounded-md"
                 >
                   {nextSession.status === 'live' ? 'Join Now →' : 'Join Live Session →'}
                 </a>
@@ -125,7 +124,7 @@ export default async function DashboardPage() {
                 <div className="font-body text-text-muted text-sm">Link unlocks 30 min before session</div>
               )}
               {nextSessionCourse && (
-                <Link href={`/dashboard/courses/${nextSessionCourse}`} className="font-body text-[13px] text-[#A1A1AA] hover:text-white">
+                <Link href={`/dashboard/courses/${nextSessionCourse}`} className="font-body text-[13px] text-text-secondary hover:text-text-primary">
                   Open classroom →
                 </Link>
               )}
@@ -138,8 +137,8 @@ export default async function DashboardPage() {
       {enrollments && enrollments.length > 0 && (
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-mono text-orange text-sm tracking-widest uppercase">YOUR COURSES</h2>
-            <Link href="/dashboard/courses" className="font-body text-[#A1A1AA] hover:text-white text-sm transition-colors flex items-center gap-1">
+            <h2 className="font-mono text-accent text-sm tracking-widest uppercase">YOUR COURSES</h2>
+            <Link href="/dashboard/courses" className="font-body text-text-secondary hover:text-text-primary text-sm transition-colors flex items-center gap-1">
               View All <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -150,23 +149,23 @@ export default async function DashboardPage() {
               const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
               
               return (
-                <div key={enrollment.id} className="min-w-[280px] bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col">
-                  <h3 className="font-display font-semibold text-white text-xl mb-4 line-clamp-1">
+                <div key={enrollment.id} className="min-w-[280px] bg-bg-secondary border border-border rounded-lg p-5 flex flex-col">
+                  <h3 className="font-display font-semibold text-text-primary text-xl mb-4 line-clamp-1">
                     {enrollment.cohorts?.courses?.title || titleFromSlug(courseId)}
                   </h3>
                   
                   <div className="mt-auto">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-body text-[13px] text-[#A1A1AA]">Progress</span>
-                      <span className="font-mono text-[11px] text-orange">{progress}%</span>
+                      <span className="font-body text-[13px] text-text-secondary">Progress</span>
+                      <span className="font-mono text-[11px] text-accent">{progress}%</span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#242424] rounded-full overflow-hidden mb-4">
+                    <div className="w-full h-1.5 bg-bg-tertiary rounded-full overflow-hidden mb-4">
                       <div className="h-full bg-orange" style={{ width: `${progress}%` }} />
                     </div>
                     
                     <Link 
                       href={`/dashboard/courses/${courseId}`}
-                      className="font-body text-[14px] text-orange hover:text-orange-light transition-colors flex items-center gap-1"
+                      className="font-body text-[14px] text-accent hover:text-accent-light transition-colors flex items-center gap-1"
                     >
                       Open Classroom →
                     </Link>
@@ -180,34 +179,34 @@ export default async function DashboardPage() {
 
       {/* Section 4 - My Roadmaps */}
       <div>
-        <h2 className="font-mono text-orange text-sm mb-4 tracking-widest uppercase">MY ROADMAPS</h2>
+        <h2 className="font-mono text-accent text-sm mb-4 tracking-widest uppercase">MY ROADMAPS</h2>
         
         {roadmapStats.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {roadmapStats.map(stat => {
               const pct = stat.total > 0 ? Math.round((stat.completed / stat.total) * 100) : 0
               return (
-                <div key={stat.slug} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-5 flex flex-col">
+                <div key={stat.slug} className="bg-bg-secondary border border-border rounded-lg p-5 flex flex-col">
                   <div className="flex items-center gap-3 mb-5">
-                    <Cpu className="w-6 h-6 text-orange" />
-                    <h3 className="font-display font-semibold text-white text-[1.2rem] leading-tight">
+                    <Cpu className="w-6 h-6 text-accent" />
+                    <h3 className="font-display font-semibold text-text-primary text-[1.2rem] leading-tight">
                       {stat.title}
                     </h3>
                   </div>
                   
                   <div className="mt-auto">
-                    <div className="w-full h-1.5 bg-[#242424] rounded-full overflow-hidden mb-2">
+                    <div className="w-full h-1.5 bg-bg-tertiary rounded-full overflow-hidden mb-2">
                       <div className="h-full bg-orange transition-all duration-500" style={{ width: `${pct}%` }} />
                     </div>
                     
                     <div className="flex justify-between items-center mb-4">
                       <span className="font-mono text-[12px] text-text-muted">{stat.completed} / {stat.total} steps done</span>
-                      <span className="font-mono text-[12px] text-orange">{pct}% done</span>
+                      <span className="font-mono text-[12px] text-accent">{pct}% done</span>
                     </div>
                     
                     <Link 
                       href={`/roadmaps/${stat.slug}`}
-                      className="w-full inline-flex items-center justify-center font-body text-[14px] text-white hover:text-orange hover:bg-[#242424] bg-[#121212] border border-[#3F3F46] transition-colors py-2 rounded-md"
+                      className="w-full inline-flex items-center justify-center font-body text-[14px] text-text-primary hover:text-accent hover:bg-bg-tertiary bg-bg-primary border border-border transition-colors py-2 rounded-md"
                     >
                       Continue Roadmap →
                     </Link>
@@ -217,11 +216,11 @@ export default async function DashboardPage() {
             })}
           </div>
         ) : (
-          <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-6 flex flex-col items-center text-center">
-            <p className="font-body text-[#A1A1AA] text-[15px] mb-4">You haven&apos;t started a roadmap yet.</p>
+          <div className="bg-bg-secondary border border-border rounded-lg p-6 flex flex-col items-center text-center">
+            <p className="font-body text-text-secondary text-[15px] mb-4">You haven&apos;t started a roadmap yet.</p>
             <Link 
               href="/roadmaps"
-              className="inline-flex items-center justify-center font-body text-[14px] text-white hover:text-orange hover:bg-[#242424] bg-[#121212] border border-[#3F3F46] transition-colors py-2 px-6 rounded-md"
+              className="inline-flex items-center justify-center font-body text-[14px] text-text-primary hover:text-accent hover:bg-bg-tertiary bg-bg-primary border border-border transition-colors py-2 px-6 rounded-md"
             >
               Explore Roadmaps →
             </Link>

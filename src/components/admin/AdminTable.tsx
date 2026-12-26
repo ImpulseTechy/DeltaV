@@ -13,15 +13,15 @@ export default function AdminTable<T>({ rows, columns, rowKey, loading, error, e
 }) {
   const message = error ? `Could not load this list: ${error}` : loading ? 'Loading…' : rows.length === 0 ? empty : null
   return (
-    <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl overflow-x-auto" tabIndex={0} role="region" aria-label="Table">
+    <div className="bg-bg-secondary border border-border rounded-xl overflow-x-auto" tabIndex={0} role="region" aria-label="Table">
       <table className="w-full text-left font-body text-sm">
-        <thead className="bg-[#121212] text-[#A1A1AA]">
+        <thead className="bg-bg-primary text-text-secondary">
           <tr>{columns.map((c) => <th key={c.header} className="px-6 py-4 font-medium whitespace-nowrap">{c.header}</th>)}</tr>
         </thead>
-        <tbody className="divide-y divide-[#3F3F46] text-[#D4D4D8]">
+        <tbody className="divide-y divide-border text-text-body">
           {message ? (
             <tr>
-              <td colSpan={columns.length} className={`px-6 py-8 text-center ${error ? 'text-red-500' : 'text-[#A1A1AA]'}`}>{message}</td>
+              <td colSpan={columns.length} className={`px-6 py-8 text-center ${error ? 'text-red-500' : 'text-text-secondary'}`}>{message}</td>
             </tr>
           ) : (
             rows.map((row) => (
@@ -37,8 +37,8 @@ export default function AdminTable<T>({ rows, columns, rowKey, loading, error, e
 export function AdminHeading({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h1 className="font-display font-semibold text-3xl text-white">{title}</h1>
-      <p className="font-body text-[#A1A1AA] mt-1">{children}</p>
+      <h1 className="font-display font-semibold text-3xl text-text-primary">{title}</h1>
+      <p className="font-body text-text-secondary mt-1">{children}</p>
     </div>
   )
 }

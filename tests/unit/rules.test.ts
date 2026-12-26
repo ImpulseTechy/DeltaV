@@ -32,6 +32,10 @@ test('roadmap progress converts to and from the database', () => {
     fromDbRows([{ node_id: 'a', status: 'done' }, { node_id: 'b', status: 'in_progress' }, { node_id: 'c', status: 'pending' }]),
     { a: 'completed', b: 'in_progress' }
   )
+  // The same topic in two roadmaps: finished in one is finished, whichever row comes first.
+  const twice = [{ node_id: 'a', status: 'done' }, { node_id: 'a', status: 'in_progress' }]
+  assert.deepEqual(fromDbRows(twice), { a: 'completed' })
+  assert.deepEqual(fromDbRows(twice.reverse()), { a: 'completed' })
 })
 
 test('admin forms refuse a batch that ends before it starts and a bad course id', () => {

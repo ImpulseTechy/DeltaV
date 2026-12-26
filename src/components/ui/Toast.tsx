@@ -44,8 +44,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             className={clsx(
               'flex items-center gap-3 p-4 rounded-lg shadow-lg border w-[340px] max-w-[calc(100vw-2rem)] transform transition-all animate-in slide-in-from-right-8',
               t.type === 'success' 
-                ? 'bg-[#1A1A1A] border-green-500/50 text-white' 
-                : 'bg-[#1A1A1A] border-red-500/50 text-white'
+                ? 'bg-bg-secondary border-green-500/50 text-text-primary' 
+                : 'bg-bg-secondary border-red-500/50 text-text-primary'
             )}
           >
             {t.type === 'success' ? (
@@ -56,7 +56,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <p className="font-body text-sm flex-1">{t.message}</p>
             <button 
               onClick={() => removeToast(t.id)}
-              className="text-[#A1A1AA] hover:text-white transition-colors" aria-label="Close"
+              className="text-text-secondary hover:text-text-primary transition-colors" aria-label="Close"
             >
               <X className="w-4 h-4" />
             </button>

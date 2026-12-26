@@ -62,15 +62,15 @@ export default function PaymentsManagerPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-display font-semibold text-3xl text-white">Payment Logs</h1>
-          <p className="font-body text-[#A1A1AA] mt-1">View and export transaction history</p>
+          <h1 className="font-display font-semibold text-3xl text-text-primary">Payment Logs</h1>
+          <p className="font-body text-text-secondary mt-1">View and export transaction history</p>
         </div>
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <select 
             aria-label="Filter by status"
             value={filter}
             onChange={(e) => setFilter(e.target.value as typeof filter)}
-            className="bg-[#1A1A1A] border border-[#3F3F46] text-white text-sm rounded-lg focus:ring-orange focus:border-orange p-2.5 outline-none"
+            className="bg-bg-secondary border border-border text-text-primary text-sm rounded-lg focus:ring-accent focus:border-accent p-2.5 outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="captured">Captured (Success)</option>
@@ -79,17 +79,17 @@ export default function PaymentsManagerPage() {
           </select>
           <button 
             onClick={handleExportCsv}
-            className="bg-[#27272A] text-white px-4 py-2.5 rounded-lg font-body text-sm font-bold flex items-center gap-2 hover:bg-[#3F3F46] transition-colors whitespace-nowrap"
+            className="bg-bg-raised text-text-primary px-4 py-2.5 rounded-lg font-body text-sm font-bold flex items-center gap-2 hover:bg-border transition-colors whitespace-nowrap"
           >
             <Download className="w-4 h-4" /> Export CSV
           </button>
         </div>
       </div>
 
-      <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl overflow-hidden">
+      <div className="bg-bg-secondary border border-border rounded-xl overflow-hidden">
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Payments table">
           <table className="w-full text-left font-body text-sm">
-            <thead className="bg-[#121212] text-[#A1A1AA]">
+            <thead className="bg-bg-primary text-text-secondary">
               <tr>
                 <th className="px-6 py-4 font-medium whitespace-nowrap">Student</th>
                 <th className="px-6 py-4 font-medium whitespace-nowrap">Course</th>
@@ -99,33 +99,33 @@ export default function PaymentsManagerPage() {
                 <th className="px-6 py-4 font-medium whitespace-nowrap">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#3F3F46]">
+            <tbody className="divide-y divide-border">
               {(loading || loadError) && (
                 <tr>
-                  <td colSpan={6} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-[#A1A1AA]'}`}>
+                  <td colSpan={6} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-text-secondary'}`}>
                     {loadError ? `Could not load payments: ${loadError}` : 'Loading…'}
                   </td>
                 </tr>
               )}
               {loading || loadError ? null : filteredPayments.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-[#A1A1AA]">
+                  <td colSpan={6} className="px-6 py-8 text-center text-text-secondary">
                     No payments found matching the filter.
                   </td>
                 </tr>
               ) : (
                 filteredPayments.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#121212]/50 transition-colors">
-                    <td className="px-6 py-4 font-medium text-white">{row.student_name}</td>
-                    <td className="px-6 py-4 text-[#D4D4D8]">{row.course_name}</td>
-                    <td className="px-6 py-4 text-[#A1A1AA] font-mono text-xs">{row.razorpay_order_id}</td>
-                    <td className="px-6 py-4 text-white font-medium">₹{row.amount.toLocaleString('en-IN')}</td>
+                  <tr key={row.id} className="hover:bg-bg-primary/50 transition-colors">
+                    <td className="px-6 py-4 font-medium text-text-primary">{row.student_name}</td>
+                    <td className="px-6 py-4 text-text-body">{row.course_name}</td>
+                    <td className="px-6 py-4 text-text-secondary font-mono text-xs">{row.razorpay_order_id}</td>
+                    <td className="px-6 py-4 text-text-primary font-medium">₹{row.amount.toLocaleString('en-IN')}</td>
                     <td className="px-6 py-4">
                       <Badge variant={row.status === 'captured' ? 'success' : row.status === 'failed' ? 'destructive' : 'warning'}>
                         {row.status.toUpperCase()}
                       </Badge>
                     </td>
-                    <td className="px-6 py-4 text-[#A1A1AA]">{formatDateTime(row.created_at, STAMP)}</td>
+                    <td className="px-6 py-4 text-text-secondary">{formatDateTime(row.created_at, STAMP)}</td>
                   </tr>
                 ))
               )}

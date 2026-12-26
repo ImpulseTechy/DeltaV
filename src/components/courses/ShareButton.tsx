@@ -26,7 +26,7 @@ export default function ShareButton({ title }: { title: string }) {
     <button
       type="button"
       onClick={share}
-      className="flex items-center gap-3 font-body text-text-secondary hover:text-orange text-[13px] transition-colors"
+      className="flex items-center gap-3 font-body text-text-secondary hover:text-accent text-[13px] transition-colors"
     >
       <Share2 className="w-4 h-4" /> Share this course
     </button>

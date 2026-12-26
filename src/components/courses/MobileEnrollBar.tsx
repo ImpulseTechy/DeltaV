@@ -17,8 +17,8 @@ export default function MobileEnrollBar({ slug, cohort, seatsLeft, courseTitle, 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-bg-secondary border-t border-border px-4 py-3 flex items-center justify-between shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
       <div className="flex flex-col">
-        <span className="text-white font-body font-bold text-lg leading-tight">{cohort ? formatInr(cohort.price) : 'Upcoming'}</span>
-        <span className="text-orange font-body text-xs font-medium">
+        <span className="text-text-primary font-body font-bold text-lg leading-tight">{cohort ? formatInr(cohort.price) : 'Upcoming'}</span>
+        <span className="text-accent font-body text-xs font-medium">
           {!cohort ? 'Not open yet' : seatsLeft !== null ? `${seatsLeft} seats left` : cohort.dates}
         </span>
       </div>

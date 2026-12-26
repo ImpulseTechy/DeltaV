@@ -1,0 +1,30 @@
+{
+  "id": "plc",
+  "title": "PLC Programming",
+  "description": "Learn to program and wire a PLC step by step: inputs and outputs, ladder logic, timers, analog signals, PID, HMI, Modbus, safety and fault finding.",
+  "summary": "Program and wire the controller that runs factory machines.",
+  "bestFor": ["eee"],
+  "learnFirst": ["basic-electrical-engineering", "electrical-safety", "motor-starters", "industrial-sensors"],
+  "stages": [
+    { "title": "Meet the PLC", "goal": "Know what is inside a PLC and connect real devices to it.", "topics": ["plc-programming", "digital-inputs-outputs"] },
+    { "title": "Write ladder logic", "goal": "Program a machine that starts, stops, waits and counts.", "topics": ["ladder-logic", "timers-counters"] },
+    { "title": "Work with real values", "goal": "Read level, pressure or temperature, and hold it steady.", "topics": ["analog-inputs-outputs", "pid-control"] },
+    { "title": "Write bigger programs", "goal": "Build blocks you can reuse instead of copying rungs.", "topics": ["structured-text"] },
+    { "title": "Connect it", "goal": "Give the operator a screen, and read data from other devices.", "topics": ["hmi", "modbus"] },
+    { "title": "Make it safe and keep it running", "goal": "Stop a machine safely, start up a new one and find faults.", "topics": ["machine-safety", "commissioning"] }
+  ],
+  "connections": [
+    { "source": "plc-programming", "target": "digital-inputs-outputs" },
+    { "source": "digital-inputs-outputs", "target": "ladder-logic" },
+    { "source": "ladder-logic", "target": "timers-counters" },
+    { "source": "digital-inputs-outputs", "target": "analog-inputs-outputs" },
+    { "source": "analog-inputs-outputs", "target": "pid-control" },
+    { "source": "ladder-logic", "target": "pid-control" },
+    { "source": "timers-counters", "target": "structured-text" },
+    { "source": "ladder-logic", "target": "hmi" },
+    { "source": "ladder-logic", "target": "modbus" },
+    { "source": "ladder-logic", "target": "machine-safety" },
+    { "source": "timers-counters", "target": "commissioning" },
+    { "source": "machine-safety", "target": "commissioning" }
+  ]
+}

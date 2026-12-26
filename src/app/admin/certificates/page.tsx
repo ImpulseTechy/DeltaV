@@ -74,21 +74,21 @@ export default function CertificatesManagerPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-display font-semibold text-3xl text-white">Certificate Manager</h1>
-          <p className="font-body text-[#A1A1AA] mt-1">Issue and manage student credentials</p>
+          <h1 className="font-display font-semibold text-3xl text-text-primary">Certificate Manager</h1>
+          <p className="font-body text-text-secondary mt-1">Issue and manage student credentials</p>
         </div>
         <button 
           onClick={() => setShowIssueModal(true)}
-          className="bg-orange text-white px-4 py-2 rounded-lg font-body text-sm font-bold flex items-center gap-2 shrink-0 whitespace-nowrap hover:bg-[#E66000] transition-colors"
+          className="bg-orange text-on-orange px-4 py-2 rounded-lg font-body text-sm font-bold flex items-center gap-2 shrink-0 whitespace-nowrap hover:bg-orange-dark transition-colors"
         >
           <Plus className="w-4 h-4" /> Issue Certificate
         </button>
       </div>
 
-      <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl overflow-hidden">
+      <div className="bg-bg-secondary border border-border rounded-xl overflow-hidden">
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Certificates table">
           <table className="w-full text-left font-body text-sm">
-            <thead className="bg-[#121212] text-[#A1A1AA]">
+            <thead className="bg-bg-primary text-text-secondary">
               <tr>
                 <th className="px-6 py-4 font-medium whitespace-nowrap">Student</th>
                 <th className="px-6 py-4 font-medium whitespace-nowrap">Course</th>
@@ -98,23 +98,23 @@ export default function CertificatesManagerPage() {
                 <th className="px-6 py-4 font-medium text-right whitespace-nowrap">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#3F3F46]">
+            <tbody className="divide-y divide-border">
               {(loading || loadError) && (
                 <tr>
-                  <td colSpan={6} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-[#A1A1AA]'}`}>
+                  <td colSpan={6} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-text-secondary'}`}>
                     {loadError ? `Could not load certificates: ${loadError}` : 'Loading…'}
                   </td>
                 </tr>
               )}
               {!loading && !loadError && certificates.length === 0 && (
-                <tr><td colSpan={6} className="px-6 py-8 text-center text-[#A1A1AA]">No certificates issued yet.</td></tr>
+                <tr><td colSpan={6} className="px-6 py-8 text-center text-text-secondary">No certificates issued yet.</td></tr>
               )}
               {certificates.map((row) => (
-                <tr key={row.id} className="hover:bg-[#121212]/50 transition-colors">
-                  <td className="px-6 py-4 font-medium text-white">{row.student_name}</td>
-                  <td className="px-6 py-4 text-[#D4D4D8]">{row.course_name}</td>
-                  <td className="px-6 py-4 text-[#A1A1AA]">{formatDate(row.issue_date)}</td>
-                  <td className="px-6 py-4 text-white font-mono text-xs tracking-wider">{row.cert_id}</td>
+                <tr key={row.id} className="hover:bg-bg-primary/50 transition-colors">
+                  <td className="px-6 py-4 font-medium text-text-primary">{row.student_name}</td>
+                  <td className="px-6 py-4 text-text-body">{row.course_name}</td>
+                  <td className="px-6 py-4 text-text-secondary">{formatDate(row.issue_date)}</td>
+                  <td className="px-6 py-4 text-text-primary font-mono text-xs tracking-wider">{row.cert_id}</td>
                   <td className="px-6 py-4">
                     <Badge variant={row.revoked ? 'destructive' : 'success'}>
                       {row.revoked ? 'REVOKED' : 'VALID'}
@@ -126,7 +126,7 @@ export default function CertificatesManagerPage() {
                         href={`/api/certificates/${encodeURIComponent(row.cert_id)}/pdf`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block p-2 text-[#A1A1AA] hover:text-white bg-[#27272A] hover:bg-[#3F3F46] rounded transition-colors"
+                        className="inline-block p-2 text-text-secondary hover:text-text-primary bg-bg-raised hover:bg-border rounded transition-colors"
                         title="Download PDF"
                       >
                         <Download className="w-4 h-4" />
@@ -152,21 +152,21 @@ export default function CertificatesManagerPage() {
       {/* Issue Certificate Modal */}
       {showIssueModal && (
         <Modal label="Issue certificate" onClose={() => setShowIssueModal(false)} className="max-w-md">
-            <div className="p-6 border-b border-[#3F3F46] flex justify-between items-center">
-              <h2 className="font-display font-semibold text-xl text-white">Issue Certificate</h2>
-              <button onClick={() => setShowIssueModal(false)} className="text-[#A1A1AA] hover:text-white" aria-label="Close">
+            <div className="p-6 border-b border-border flex justify-between items-center">
+              <h2 className="font-display font-semibold text-xl text-text-primary">Issue Certificate</h2>
+              <button onClick={() => setShowIssueModal(false)} className="text-text-secondary hover:text-text-primary" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleIssueCertificate} className="p-6">
               <div className="mb-6">
-                <label htmlFor="enrollment" className="block text-[#A1A1AA] mb-2 font-body text-sm">Select Student Enrollment</label>
+                <label htmlFor="enrollment" className="block text-text-secondary mb-2 font-body text-sm">Select Student Enrollment</label>
                 <select 
                   id="enrollment"
                   required
                   value={selectedEnrollment}
                   onChange={e => setSelectedEnrollment(e.target.value)}
-                  className="w-full bg-[#121212] border border-[#3F3F46] rounded-lg p-3 text-white focus:outline-none focus:border-orange font-body text-sm"
+                  className="w-full bg-bg-primary border border-border rounded-lg p-3 text-text-primary focus:outline-none focus:border-accent font-body text-sm"
                 >
                   <option value="">-- Choose an enrollment --</option>
                   {eligibleEnrollments.map((e) => (
@@ -178,14 +178,14 @@ export default function CertificatesManagerPage() {
                 <button 
                   type="button"
                   onClick={() => setShowIssueModal(false)}
-                  className="px-4 py-2 font-body text-sm font-medium text-white hover:bg-[#27272A] rounded-lg transition-colors"
+                  className="px-4 py-2 font-body text-sm font-medium text-text-primary hover:bg-bg-raised rounded-lg transition-colors"
                   disabled={isLoading}
                 >
                   Cancel
                 </button>
                 <button 
                   type="submit"
-                  className="px-4 py-2 font-body text-sm font-bold bg-orange text-white rounded-lg hover:bg-[#E66000] transition-colors disabled:opacity-50"
+                  className="px-4 py-2 font-body text-sm font-bold bg-orange text-on-orange rounded-lg hover:bg-orange-dark transition-colors disabled:opacity-50"
                   disabled={isLoading || !selectedEnrollment}
                 >
                   {isLoading ? 'Issuing...' : 'Confirm Issue'}
@@ -198,14 +198,14 @@ export default function CertificatesManagerPage() {
       {/* Revoke Confirm Dialog */}
       {revokeId && (
         <Modal label="Revoke certificate" onClose={() => setRevokeId(null)} dismissible={!isLoading} className="max-w-sm p-6">
-            <h2 className="font-display font-semibold text-xl text-white mb-2">Revoke Certificate</h2>
-            <p className="font-body text-[#A1A1AA] text-sm mb-6">
+            <h2 className="font-display font-semibold text-xl text-text-primary mb-2">Revoke Certificate</h2>
+            <p className="font-body text-text-secondary text-sm mb-6">
               Are you sure you want to revoke this certificate? This action cannot be undone and will invalidate the credential publicly.
             </p>
             <div className="flex gap-3 justify-end">
               <button 
                 onClick={() => setRevokeId(null)}
-                className="px-4 py-2 font-body text-sm font-medium text-white hover:bg-[#27272A] rounded-lg transition-colors"
+                className="px-4 py-2 font-body text-sm font-medium text-text-primary hover:bg-bg-raised rounded-lg transition-colors"
                 disabled={isLoading}
               >
                 Cancel

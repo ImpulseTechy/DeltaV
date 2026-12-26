@@ -28,13 +28,13 @@ export default async function VerifyCertificatePage({ params }: Props) {
     return (
       <div className="max-w-[520px] mx-auto py-20 px-4 text-center">
         <ShieldX className="w-14 h-14 text-text-muted mx-auto mb-6" />
-        <h1 className="font-display font-semibold text-[2rem] text-white mb-3">Certificate Not Found</h1>
-        <p className="font-body text-[#A1A1AA] mb-8 leading-relaxed">
+        <h1 className="font-display font-semibold text-[2rem] text-text-primary mb-3">Certificate Not Found</h1>
+        <p className="font-body text-text-secondary mb-8 leading-relaxed">
           No certificate exists with this ID. Please check the ID and try again.
         </p>
         <a 
           href={`mailto:${CONTACT_EMAIL}`}
-          className="inline-flex items-center justify-center font-body text-sm font-medium text-[#A1A1AA] hover:text-white border border-[#3F3F46] rounded-lg px-6 py-3 hover:bg-[#1A1A1A] transition-colors"
+          className="inline-flex items-center justify-center font-body text-sm font-medium text-text-secondary hover:text-text-primary border border-border rounded-lg px-6 py-3 hover:bg-bg-secondary transition-colors"
         >
           Contact Delta V
         </a>
@@ -48,7 +48,7 @@ export default async function VerifyCertificatePage({ params }: Props) {
       <div className="max-w-[520px] mx-auto py-20 px-4 text-center">
         <ShieldX className="w-14 h-14 text-red-500 mx-auto mb-6" />
         <h1 className="font-display font-semibold text-[2rem] text-red-500 mb-3">Certificate Revoked</h1>
-        <p className="font-body text-[#A1A1AA] leading-relaxed">
+        <p className="font-body text-text-secondary leading-relaxed">
           This certificate has been revoked. It is no longer valid.
         </p>
       </div>
@@ -66,35 +66,35 @@ export default async function VerifyCertificatePage({ params }: Props) {
         Certificate Verified
       </h1>
 
-      <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-8 text-left space-y-4 mb-6 shadow-2xl">
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-[#3F3F46] pb-4">
-          <span className="font-body text-sm text-[#A1A1AA] mb-1 sm:mb-0">Student Name</span>
-          <span className="font-body font-medium text-white text-right">{certificate.studentName}</span>
+      <div className="bg-bg-secondary border border-border rounded-xl p-8 text-left space-y-4 mb-6 shadow-2xl">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-border pb-4">
+          <span className="font-body text-sm text-text-secondary mb-1 sm:mb-0">Student Name</span>
+          <span className="font-body font-medium text-text-primary text-right">{certificate.studentName}</span>
         </div>
         
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-[#3F3F46] pb-4">
-          <span className="font-body text-sm text-[#A1A1AA] mb-1 sm:mb-0">Course Completed</span>
-          <span className="font-body text-white text-right">{certificate.courseTitle}</span>
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-border pb-4">
+          <span className="font-body text-sm text-text-secondary mb-1 sm:mb-0">Course Completed</span>
+          <span className="font-body text-text-primary text-right">{certificate.courseTitle}</span>
         </div>
         
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-[#3F3F46] pb-4">
-          <span className="font-body text-sm text-[#A1A1AA] mb-1 sm:mb-0">Cohort</span>
-          <span className="font-body text-[#A1A1AA] text-right">{startDate} – {endDate}</span>
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-border pb-4">
+          <span className="font-body text-sm text-text-secondary mb-1 sm:mb-0">Cohort</span>
+          <span className="font-body text-text-secondary text-right">{startDate} – {endDate}</span>
         </div>
         
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-[#3F3F46] pb-4">
-          <span className="font-body text-sm text-[#A1A1AA] mb-1 sm:mb-0">Issued by</span>
-          <span className="font-body text-[#A1A1AA] text-right">Delta V</span>
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-border pb-4">
+          <span className="font-body text-sm text-text-secondary mb-1 sm:mb-0">Issued by</span>
+          <span className="font-body text-text-secondary text-right">Delta V</span>
         </div>
         
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-[#3F3F46] pb-4">
-          <span className="font-body text-sm text-[#A1A1AA] mb-1 sm:mb-0">Certificate ID</span>
-          <span className="font-mono text-orange text-right tracking-wider">{certificate.cert_id}</span>
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-border pb-4">
+          <span className="font-body text-sm text-text-secondary mb-1 sm:mb-0">Certificate ID</span>
+          <span className="font-mono text-accent text-right tracking-wider">{certificate.cert_id}</span>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pt-2">
-          <span className="font-body text-sm text-[#A1A1AA] mb-1 sm:mb-0">Issued on</span>
-          <span className="font-body text-[#A1A1AA] text-right">
+          <span className="font-body text-sm text-text-secondary mb-1 sm:mb-0">Issued on</span>
+          <span className="font-body text-text-secondary text-right">
             {formatDate(certificate.issue_date, { day: 'numeric', month: 'long', year: 'numeric' })}
           </span>
         </div>

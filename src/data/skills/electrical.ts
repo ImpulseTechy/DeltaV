@@ -41,7 +41,7 @@ export const electrical: Topics = {
       ['Why test the tester before and after?', 'If the tester fails, a live circuit looks dead. Checking it on a known source both times proves that the "dead" reading was real.'],
     ],
     lab: ['s6', 'w5'],
-    links: ['hseElectrical', 'loto', 'cea'],
+    links: ['schneiderGuide', 'hseElectrical', 'loto', 'cea'],
   },
   'electrical-measurements': {
     title: 'Electrical Measurements', icon: 'gauge', level: 'Beginner', hours: 14,
@@ -403,7 +403,7 @@ export const electrical: Topics = {
       ['What is checked before a panel leaves the workshop?', 'Wiring against the drawing, tightness, earth continuity, insulation, correct settings and labels, then a function test with simulated inputs.'],
     ],
     lab: ['m18', 'n25'],
-    links: ['plcSymbols', 'bis', 'hseElectrical'],
+    links: ['schneiderGuide', 'plcSymbols', 'bis', 'hseElectrical'],
   },
   'vfd-basics': {
     title: 'VFD Basics', icon: 'gauge', level: 'Intermediate', hours: 12,
@@ -424,7 +424,7 @@ export const electrical: Topics = {
       ['Can a single-phase supply run a three-phase motor through a VFD?', 'Yes, with a drive made for single-phase input, usually up to a few kilowatts. The output voltage is limited to about the input voltage, so a 230 V delta connection is needed.'],
     ],
     lab: ['v1', 'v2', 'v4', 'v6'],
-    links: ['powerElectronicsNptel', 'igbt', 'labControlWord'],
+    links: ['abbDrivesVideos', 'powerElectronicsNptel', 'igbt', 'labControlWord'],
   },
   'motor-speed-control': {
     title: 'Motor Speed Control', icon: 'gauge', level: 'Intermediate', hours: 10,
@@ -488,7 +488,7 @@ export const electrical: Topics = {
       ['Terminals or fieldbus to control a drive?', 'Terminals are simple and easy to fault-find. A bus needs less wiring and gives current, speed and fault data, but depends on the network. Keep the safety stop hard-wired or on a certified safety protocol.'],
     ],
     lab: ['v1', 'v3', 'v11', 'v17', 'p21'],
-    links: ['labControlWord', 'powerElectronicsNptel', 'automationNptel'],
+    links: ['abbDrivesVideos', 'labControlWord', 'powerElectronicsNptel', 'automationNptel'],
   },
   'servo-motors': {
     title: 'Servo Motors', icon: 'settings', level: 'Intermediate', hours: 12,

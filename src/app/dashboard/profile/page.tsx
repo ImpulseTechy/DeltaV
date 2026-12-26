@@ -20,8 +20,8 @@ export default async function ProfilePage() {
   return (
     <div className="space-y-8 max-w-xl">
       <div>
-        <h1 className="font-display font-semibold text-white text-3xl sm:text-4xl tracking-wide mb-2">Profile</h1>
-        <p className="font-body text-[#A1A1AA] text-[15px]">Signed in as {user.email}</p>
+        <h1 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl tracking-wide mb-2">Profile</h1>
+        <p className="font-body text-text-secondary text-[15px]">Signed in as {user.email}</p>
       </div>
       <ProfileForm
         userId={user.id}

@@ -25,17 +25,17 @@ interface SkillPanelProps {
 const Section = ({ title, children, defaultOpen = true }: { title: string, children: React.ReactNode, defaultOpen?: boolean }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen)
   return (
-    <section className="shrink-0 mb-6 border border-[#27272A] rounded-xl bg-[#121212] overflow-hidden">
+    <section className="shrink-0 mb-6 border border-border-subtle rounded-xl bg-bg-primary overflow-hidden">
       <h3><button
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        className="w-full px-5 py-4 flex items-center justify-between text-left bg-[#18181B] hover:bg-[#27272A] transition-colors focus-visible:-outline-offset-2"
+        className="w-full px-5 py-4 flex items-center justify-between text-left bg-bg-panel hover:bg-bg-raised transition-colors focus-visible:-outline-offset-2"
       >
-        <span className="font-display text-[16px] font-semibold text-white tracking-wide">{title}</span>
-        <ChevronDown className={`w-4 h-4 text-[#A1A1AA] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+        <span className="font-display text-[16px] font-semibold text-text-primary tracking-wide">{title}</span>
+        <ChevronDown className={`w-4 h-4 text-text-secondary transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
       </button></h3>
       {isOpen && (
-        <div className="p-5 border-t border-[#27272A]">
+        <div className="p-5 border-t border-border-subtle">
           {children}
         </div>
       )}
@@ -50,21 +50,21 @@ export default function SkillPanel({
   const others = skill.resources.filter((r) => r.kind !== 'lab')
 
   return (
-    <div className="h-full bg-[#0D0D0D] flex flex-col">
-      <div className="flex-none p-6 border-b border-[#27272A] bg-[#0D0D0D] flex items-start justify-between gap-4">
+    <div className="h-full bg-bg-primary flex flex-col">
+      <div className="flex-none p-6 border-b border-border-subtle bg-bg-primary flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2 min-w-0">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-white leading-tight">{skill.title}</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-text-primary leading-tight">{skill.title}</h2>
           <div className="flex flex-wrap items-center gap-3 mt-1">
             <DifficultyBadge difficulty={skill.difficulty} />
-            <span className="flex items-center gap-1.5 font-mono text-[12px] text-[#A1A1AA]">
+            <span className="flex items-center gap-1.5 font-mono text-[12px] text-text-secondary">
               <Clock className="w-3.5 h-3.5" /> about {skill.hours} hours
             </span>
-            <Link href={`/topics/${skill.id}`} className="font-body text-[13px] text-[#A1A1AA] underline hover:text-white">Full page</Link>
+            <Link href={`/topics/${skill.id}`} className="font-body text-[13px] text-text-secondary underline hover:text-text-primary">Full page</Link>
           </div>
         </div>
         <button
           onClick={onClose}
-          className="shrink-0 p-2 text-[#A1A1AA] hover:text-white bg-[#1A1A1A] border border-[#27272A] transition-colors rounded-full hover:bg-[#27272A]" aria-label="Close"
+          className="shrink-0 p-2 text-text-secondary hover:text-text-primary bg-bg-secondary border border-border-subtle transition-colors rounded-full hover:bg-bg-raised" aria-label="Close"
         >
           <X className="w-5 h-5" />
         </button>
@@ -74,15 +74,15 @@ export default function SkillPanel({
       <div key={skill.id} className="flex-1 overflow-y-auto p-4 md:p-6 flex flex-col custom-scrollbar">
         {learnFirst.length > 0 && (
           <div className="shrink-0 mb-6">
-            <h3 className="font-body text-sm font-semibold text-[#A1A1AA] mb-3">Learn first</h3>
+            <h3 className="font-body text-sm font-semibold text-text-secondary mb-3">Learn first</h3>
             <div className="flex flex-wrap gap-2">
               {learnFirst.map(({ id, title, done }) => (
                 <button
                   key={id}
                   onClick={() => onOpenTopic(id)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#18181B] border border-[#27272A] hover:border-orange text-white text-[13px] font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-bg-panel border border-border-subtle hover:border-accent text-text-primary text-[13px] font-medium transition-colors"
                 >
-                  {done && <CheckCircle aria-label="Done:" className="w-4 h-4 text-[#4ADE80]" />} {title}
+                  {done && <CheckCircle aria-label="Done:" className="w-4 h-4 text-success" />} {title}
                 </button>
               ))}
             </div>
@@ -90,12 +90,12 @@ export default function SkillPanel({
         )}
 
         <Section title="Overview">
-          <p className="font-body text-[15px] text-[#D4D4D8] leading-relaxed mb-4">{skill.description}</p>
-          <div className="p-4 bg-[#1A1A1A] rounded-lg border border-[#27272A]">
-            <h4 className="flex items-center gap-2 font-display text-[13px] font-semibold text-orange uppercase tracking-wider mb-2">
+          <p className="font-body text-[15px] text-text-body leading-relaxed mb-4">{skill.description}</p>
+          <div className="p-4 bg-bg-secondary rounded-lg border border-border-subtle">
+            <h4 className="flex items-center gap-2 font-display text-[13px] font-semibold text-accent uppercase tracking-wider mb-2">
               <Lightbulb className="w-4 h-4" /> Why learn this?
             </h4>
-            <p className="font-body text-[14px] text-[#D4D4D8] leading-relaxed">{skill.whyLearnThis}</p>
+            <p className="font-body text-[14px] text-text-body leading-relaxed">{skill.whyLearnThis}</p>
           </div>
         </Section>
 
@@ -109,7 +109,7 @@ export default function SkillPanel({
 
         {labs.length > 0 && (
           <Section title="Practise on DeltaV Lab">
-            <p className="font-body text-[13px] text-[#A1A1AA] leading-relaxed mb-4">
+            <p className="font-body text-[13px] text-text-secondary leading-relaxed mb-4">
               Wire and test real circuits in your browser. It prepares you for real equipment but does not replace supervised practice.
             </p>
             <div className="flex flex-col gap-3">
@@ -120,21 +120,21 @@ export default function SkillPanel({
 
         <Section title="Practice">
           <BulletList items={skill.exercises} icon={PenTool} />
-          <div className="mt-5 p-4 bg-[#1A1A1A] rounded-lg border border-[#27272A]">
-            <h4 className="font-display text-[13px] font-semibold text-orange uppercase tracking-wider mb-2">Project: {skill.project.title}</h4>
-            <p className="font-body text-[14px] text-[#D4D4D8] leading-relaxed">{skill.project.description}</p>
+          <div className="mt-5 p-4 bg-bg-secondary rounded-lg border border-border-subtle">
+            <h4 className="font-display text-[13px] font-semibold text-accent uppercase tracking-wider mb-2">Project: {skill.project.title}</h4>
+            <p className="font-body text-[14px] text-text-body leading-relaxed">{skill.project.description}</p>
           </div>
         </Section>
 
         <Section title="Interview questions">
           <div className="flex flex-col gap-3">
             {skill.questions.map(({ question, answer }) => (
-              <details key={question} className="group p-4 bg-[#1A1A1A] border border-[#27272A] rounded-lg">
-                <summary className="flex items-start justify-between gap-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-[14px] text-white leading-snug">
+              <details key={question} className="group p-4 bg-bg-secondary border border-border-subtle rounded-lg">
+                <summary className="flex items-start justify-between gap-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-[14px] text-text-primary leading-snug">
                   {question}
-                  <ChevronDown className="shrink-0 w-4 h-4 mt-0.5 text-[#A1A1AA] transition-transform group-open:rotate-180" />
+                  <ChevronDown className="shrink-0 w-4 h-4 mt-0.5 text-text-secondary transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-3 text-[14px] text-[#D4D4D8] leading-relaxed">{answer}</p>
+                <p className="mt-3 text-[14px] text-text-body leading-relaxed">{answer}</p>
               </details>
             ))}
           </div>
@@ -147,12 +147,12 @@ export default function SkillPanel({
         </Section>
       </div>
 
-      <div className="flex-none p-4 md:px-6 border-t border-[#27272A] bg-[#0D0D0D]">
+      <div className="flex-none p-4 md:px-6 border-t border-border-subtle bg-bg-primary">
         {isDone ? (
           <>
             <div className="flex items-center justify-between gap-3 font-body text-[14px]">
-              <span className="flex items-center gap-2 font-semibold text-[#4ADE80]"><CheckCircle className="w-5 h-5" /> Done</span>
-              <button onClick={() => onDoneChange(false)} className="py-1 text-[#A1A1AA] underline hover:text-white">Mark as not done</button>
+              <span className="flex items-center gap-2 font-semibold text-success"><CheckCircle className="w-5 h-5" /> Done</span>
+              <button onClick={() => onDoneChange(false)} className="py-1 text-text-secondary underline hover:text-text-primary">Mark as not done</button>
             </div>
             <button
               onClick={next ? next.open : onClose}
@@ -170,8 +170,8 @@ export default function SkillPanel({
           </button>
         )}
         {isDone && signInHref && (
-          <p className="mt-3 text-center font-body text-[13px] text-[#A1A1AA]">
-            Saved in this browser. <Link href={signInHref} className="text-orange underline">Sign in</Link> to keep it on every device.
+          <p className="mt-3 text-center font-body text-[13px] text-text-secondary">
+            Saved in this browser. <Link href={signInHref} className="text-accent underline">Sign in</Link> to keep it on every device.
           </p>
         )}
       </div>

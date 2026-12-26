@@ -21,7 +21,8 @@ import { createClient } from '@/lib/supabase/client'
 import { useCallback, useState } from 'react'
 import { useEscape } from '@/lib/hooks/useEscape'
 import { useToast } from '@/components/ui/Toast'
-import Image from 'next/image'
+import Logo from '@/components/ui/Logo'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 
 const NAV_LINKS = [
   { name: 'Overview', href: '/admin', icon: LayoutDashboard },
@@ -58,16 +59,16 @@ export default function AdminSidebar() {
   return (
     <>
       {/* Mobile Top Bar */}
-      <div className="lg:hidden flex items-center justify-between p-4 bg-[#0D0D0D] border-b border-[#3F3F46]">
+      <div className="lg:hidden flex items-center justify-between p-4 bg-bg-deep border-b border-border">
         <div className="flex items-center gap-2">
-          <Link href="/admin" className="font-display font-bold text-2xl tracking-wide text-white flex items-center gap-2">
-            <Image src="/logo-cropped.png" alt="Logo" width={299} height={179} className="h-6 w-auto" /> DELTA V
+          <Link href="/admin" className="font-display font-bold text-2xl tracking-wide text-text-primary flex items-center gap-2">
+            <Logo className="h-6" /> DELTA V
           </Link>
           <span className="bg-orange text-black text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
             ADMIN
           </span>
         </div>
-        <button onClick={() => setIsOpen(true)} aria-label="Open menu" aria-expanded={isOpen} className="text-white p-1">
+        <button onClick={() => setIsOpen(true)} aria-label="Open menu" aria-expanded={isOpen} className="text-text-primary p-1">
           <Menu className="w-6 h-6" />
         </button>
       </div>
@@ -82,19 +83,19 @@ export default function AdminSidebar() {
 
       {/* Sidebar */}
       <div className={clsx(
-        "fixed inset-y-0 left-0 z-50 w-64 bg-[#0D0D0D] border-r border-[#3F3F46] flex flex-col transform transition-[transform,visibility] duration-300 lg:translate-x-0 lg:visible",
+        "fixed inset-y-0 left-0 z-50 w-64 bg-bg-deep border-r border-border flex flex-col transform transition-[transform,visibility] duration-300 lg:translate-x-0 lg:visible",
         isOpen ? "translate-x-0" : "-translate-x-full invisible"
       )}>
-        <div className="p-6 flex items-center justify-between lg:justify-start gap-2 border-b border-[#3F3F46] lg:border-none">
+        <div className="p-6 flex items-center justify-between lg:justify-start gap-2 border-b border-border lg:border-none">
           <div className="flex items-center gap-2">
-            <Link href="/admin" className="font-display font-bold text-2xl tracking-wide text-white flex items-center gap-2">
-              <Image src="/logo-cropped.png" alt="Logo" width={299} height={179} className="h-6 w-auto" /> DELTA V
+            <Link href="/admin" className="font-display font-bold text-2xl tracking-wide text-text-primary flex items-center gap-2">
+              <Logo className="h-6" /> DELTA V
             </Link>
             <span className="bg-orange text-black text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
               ADMIN
             </span>
           </div>
-          <button onClick={closeSidebar} className="lg:hidden text-[#A1A1AA]" aria-label="Close">
+          <button onClick={closeSidebar} className="lg:hidden text-text-secondary" aria-label="Close">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -113,8 +114,8 @@ export default function AdminSidebar() {
                     className={clsx(
                       "flex items-center gap-3 px-6 py-3 text-sm transition-colors",
                       isActive 
-                        ? "bg-[rgba(255,107,0,0.12)] border-l-4 border-orange text-white font-medium" 
-                        : "text-[#A1A1AA] hover:text-white hover:bg-[#1A1A1A] border-l-4 border-transparent"
+                        ? "bg-orange-dim border-l-4 border-accent text-text-primary font-medium" 
+                        : "text-text-secondary hover:text-text-primary hover:bg-bg-secondary border-l-4 border-transparent"
                     )}
                   >
                     <Icon className="w-5 h-5" />
@@ -126,14 +127,15 @@ export default function AdminSidebar() {
           </ul>
         </nav>
 
-        <div className="p-4 border-t border-[#3F3F46]">
+        <div className="flex items-center gap-2 p-4 border-t border-border">
           <button 
             onClick={handleLogout}
-            className="flex items-center gap-3 px-2 py-2 text-sm text-[#A1A1AA] hover:text-red-500 transition-colors w-full"
+            className="flex items-center gap-3 px-2 py-2 text-sm text-text-secondary hover:text-red-500 transition-colors w-full"
           >
             <LogOut className="w-5 h-5" />
             Logout
           </button>
+          <ThemeToggle />
         </div>
       </div>
     </>

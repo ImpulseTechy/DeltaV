@@ -179,7 +179,7 @@ export default function EnrollModal({
           <button 
             onClick={onClose}
             disabled={loading}
-            className="absolute top-4 right-4 text-[#A1A1AA] hover:text-white transition-colors" aria-label="Close"
+            className="absolute top-4 right-4 text-text-secondary hover:text-text-primary transition-colors" aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
@@ -188,24 +188,24 @@ export default function EnrollModal({
         <div className="p-6 md:p-8" aria-live="polite">
           {paymentStatus === 'idle' && (
             <>
-              <h2 className="font-display font-semibold text-2xl text-white mb-6">Order Summary</h2>
+              <h2 className="font-display font-semibold text-2xl text-text-primary mb-6">Order Summary</h2>
               
               <div className="mb-6 space-y-1">
-                <h3 className="text-white font-medium text-lg leading-tight">{courseTitle}</h3>
-                <p className="text-[#A1A1AA] text-sm">{cohortDates}{duration ? ` • ${duration}` : ''}</p>
+                <h3 className="text-text-primary font-medium text-lg leading-tight">{courseTitle}</h3>
+                <p className="text-text-secondary text-sm">{cohortDates}{duration ? ` • ${duration}` : ''}</p>
               </div>
 
-              <div className="bg-[#242424] border border-[#3F3F46] rounded-lg p-4 space-y-3 mb-6">
-                <div className="flex justify-between text-[#A1A1AA] text-sm">
+              <div className="bg-bg-tertiary border border-border rounded-lg p-4 space-y-3 mb-6">
+                <div className="flex justify-between text-text-secondary text-sm">
                   <span>Course fee</span>
                   <span>₹{price.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-[#A1A1AA] text-sm">
+                <div className="flex justify-between text-text-secondary text-sm">
                   <span>GST (18%)</span>
                   <span>₹{gst.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="w-full h-[1px] bg-[#3F3F46] my-2"></div>
-                <div className="flex justify-between text-white font-medium text-lg">
+                <div className="w-full h-[1px] bg-border my-2"></div>
+                <div className="flex justify-between text-text-primary font-medium text-lg">
                   <span>Total</span>
                   <span>{formattedTotal}</span>
                 </div>
@@ -232,7 +232,7 @@ export default function EnrollModal({
                 </div>
                 <p className="text-text-muted text-[12px]">
                   Full refund up to 48 hours before the first session.{' '}
-                  <a href="/refunds" target="_blank" className="underline hover:text-white">Refund policy</a>
+                  <a href="/refunds" target="_blank" className="underline hover:text-text-primary">Refund policy</a>
                 </p>
               </div>
             </>
@@ -240,9 +240,9 @@ export default function EnrollModal({
 
           {paymentStatus === 'processing' && (
             <div className="flex flex-col items-center justify-center py-10 text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange mb-6"></div>
-              <h2 className="text-white font-display text-2xl font-semibold mb-2">Processing Payment</h2>
-              <p className="text-[#A1A1AA] text-sm">
+              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent mb-6"></div>
+              <h2 className="text-text-primary font-display text-2xl font-semibold mb-2">Processing Payment</h2>
+              <p className="text-text-secondary text-sm">
                 Please do not close this window or click back.<br/>We are confirming your enrollment.
               </p>
             </div>
@@ -255,20 +255,20 @@ export default function EnrollModal({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h2 className="text-white font-display text-2xl font-semibold mb-2">Enrollment Confirmed!</h2>
-              <p className="text-[#A1A1AA] text-sm mb-6">Redirecting you to the dashboard...</p>
+              <h2 className="text-text-primary font-display text-2xl font-semibold mb-2">Enrollment Confirmed!</h2>
+              <p className="text-text-secondary text-sm mb-6">Redirecting you to the dashboard...</p>
             </div>
           )}
 
           {paymentStatus === 'timeout' && (
             <div className="flex flex-col items-center justify-center py-10 text-center">
-              <div className="w-16 h-16 bg-orange/20 text-orange rounded-full flex items-center justify-center mb-6">
+              <div className="w-16 h-16 bg-orange/20 text-accent rounded-full flex items-center justify-center mb-6">
                 <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h2 className="text-white font-display text-2xl font-semibold mb-2">Payment Received</h2>
-              <p className="text-[#A1A1AA] text-sm mb-6">
+              <h2 className="text-text-primary font-display text-2xl font-semibold mb-2">Payment Received</h2>
+              <p className="text-text-secondary text-sm mb-6">
                 Your enrollment is still being confirmed, so please do not pay again. Check your dashboard in a few minutes, or email {CONTACT_EMAIL} if it does not appear.
               </p>
               <Button href="/dashboard" className="w-full">

@@ -27,12 +27,12 @@ export default function Button({
   id,
   type = 'button',
 }: ButtonProps) {
-  const baseClasses = 'inline-flex items-center justify-center font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange/50 disabled:opacity-50 disabled:pointer-events-none'
+  const baseClasses = 'inline-flex items-center justify-center font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:opacity-50 disabled:pointer-events-none'
 
   const variantClasses = {
-    primary: 'bg-orange hover:bg-orange-light text-white rounded-md',
-    ghost: 'bg-transparent border border-orange text-orange hover:bg-orange-dim rounded-md',
-    text: 'text-orange hover:underline bg-transparent border-none p-0',
+    primary: 'bg-orange hover:bg-orange-light text-on-orange rounded-md',
+    ghost: 'bg-transparent border border-accent text-accent hover:bg-orange-dim rounded-md',
+    text: 'text-accent hover:underline bg-transparent border-none p-0',
   }
 
   const sizeClasses = {
