@@ -17,10 +17,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Invalid status' }, { status: 400 })
     }
 
-    const { error } = await supabase.from('roadmap_progress').upsert(
-      { user_id: user.id, roadmap_slug: roadmapSlug, node_id: nodeId, status, updated_at: new Date().toISOString() },
+    const updated_at = new Date().toISOString()
+    let { error } = await supabase.from('roadmap_progress').upsert(
+      { user_id: user.id, roadmap_slug: roadmapSlug, node_id: nodeId, status, updated_at },
       { onConflict: 'user_id,roadmap_slug,node_id' }
     )
+    // Finished in one roadmap counts in all of them, so unticking a topic must reach the others too.
+    if (!error && status !== 'done') {
+      ({ error } = await supabase.from('roadmap_progress')
+        .update({ status, updated_at })
+        .eq('user_id', user.id).eq('node_id', nodeId).eq('status', 'done'))
+    }
     if (error) {
       console.error('Saving roadmap progress failed:', error)
       return NextResponse.json({ error: 'Database error' }, { status: 500 })

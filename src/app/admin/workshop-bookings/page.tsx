@@ -93,12 +93,12 @@ export default function WorkshopBookingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display font-semibold text-3xl text-white">Workshop Bookings</h1>
-        <p className="font-body text-[#A1A1AA] mt-1">Manage institutional workshop requests</p>
+        <h1 className="font-display font-semibold text-3xl text-text-primary">Workshop Bookings</h1>
+        <p className="font-body text-text-secondary mt-1">Manage institutional workshop requests</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#3F3F46] pb-4">
+      <div className="flex flex-wrap gap-2 border-b border-border pb-4">
         {['all', 'pending', 'confirmed', 'completed', 'rejected'].map((tab) => (
           <button
             key={tab}
@@ -107,8 +107,8 @@ export default function WorkshopBookingsPage() {
             className={clsx(
               "px-4 py-2 text-sm font-medium rounded-full capitalize transition-colors",
               filter === tab 
-                ? "bg-white text-black" 
-                : "text-[#A1A1AA] hover:text-white hover:bg-[#1A1A1A]"
+                ? "bg-text-primary text-bg-primary" 
+                : "text-text-secondary hover:text-text-primary hover:bg-bg-secondary"
             )}
           >
             {tab}
@@ -117,10 +117,10 @@ export default function WorkshopBookingsPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl overflow-hidden">
+      <div className="bg-bg-secondary border border-border rounded-xl overflow-hidden">
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Workshop bookings table">
           <table className="w-full text-left font-body text-sm">
-            <thead className="bg-[#121212] text-[#A1A1AA]">
+            <thead className="bg-bg-primary text-text-secondary">
               <tr>
                 <th className="px-6 py-4 font-medium whitespace-nowrap">College</th>
                 <th className="px-6 py-4 font-medium whitespace-nowrap">Contact</th>
@@ -131,31 +131,31 @@ export default function WorkshopBookingsPage() {
                 <th className="px-6 py-4 font-medium text-right whitespace-nowrap">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#3F3F46]">
+            <tbody className="divide-y divide-border">
               {(loading || loadError) && (
                 <tr>
-                  <td colSpan={7} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-[#A1A1AA]'}`}>
+                  <td colSpan={7} className={`px-6 py-8 text-center ${loadError ? 'text-red-500' : 'text-text-secondary'}`}>
                     {loadError ? `Could not load bookings: ${loadError}` : 'Loading…'}
                   </td>
                 </tr>
               )}
               {loading || loadError ? null : filteredBookings.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-8 text-center text-[#A1A1AA]">
+                  <td colSpan={7} className="px-6 py-8 text-center text-text-secondary">
                     No bookings found.
                   </td>
                 </tr>
               ) : (
                 filteredBookings.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#121212]/50 transition-colors">
-                    <td className="px-6 py-4 font-medium text-white">{row.college_name}</td>
-                    <td className="px-6 py-4 text-[#D4D4D8]">
+                  <tr key={row.id} className="hover:bg-bg-primary/50 transition-colors">
+                    <td className="px-6 py-4 font-medium text-text-primary">{row.college_name}</td>
+                    <td className="px-6 py-4 text-text-body">
                       <div>{row.contact_name}</div>
-                      <div className="text-xs text-[#A1A1AA]">{row.official_email}</div>
+                      <div className="text-xs text-text-secondary">{row.official_email}</div>
                     </td>
-                    <td className="px-6 py-4 text-[#D4D4D8]">{row.workshop_topic}</td>
-                    <td className="px-6 py-4 text-[#A1A1AA]">{formatDate(row.preferred_date)}</td>
-                    <td className="px-6 py-4 text-[#D4D4D8]">{row.expected_students}</td>
+                    <td className="px-6 py-4 text-text-body">{row.workshop_topic}</td>
+                    <td className="px-6 py-4 text-text-secondary">{formatDate(row.preferred_date)}</td>
+                    <td className="px-6 py-4 text-text-body">{row.expected_students}</td>
                     <td className="px-6 py-4">
                       <Badge variant={row.status === 'confirmed' || row.status === 'completed' ? 'success' : row.status === 'rejected' ? 'destructive' : 'warning'}>
                         {row.status.toUpperCase()}
@@ -164,7 +164,7 @@ export default function WorkshopBookingsPage() {
                     <td className="px-6 py-4 text-right space-x-2">
                       <button 
                         onClick={() => setViewBooking(row)}
-                        className="p-2 text-[#A1A1AA] hover:text-white bg-[#27272A] rounded transition-colors"
+                        className="p-2 text-text-secondary hover:text-text-primary bg-bg-raised rounded transition-colors"
                         title="View Details"
                       >
                         <Eye className="w-4 h-4" />
@@ -199,62 +199,62 @@ export default function WorkshopBookingsPage() {
       {/* View Drawer */}
       {viewBooking && (
         <Modal label="Booking details" drawer onClose={() => setViewBooking(null)}>
-            <div className="p-6 border-b border-[#3F3F46] flex justify-between items-center bg-[#121212] sticky top-0 z-10">
-              <h2 className="font-display font-semibold text-xl text-white">Booking Details</h2>
-              <button onClick={() => setViewBooking(null)} className="text-[#A1A1AA] hover:text-white" aria-label="Close">
+            <div className="p-6 border-b border-border flex justify-between items-center bg-bg-primary sticky top-0 z-10">
+              <h2 className="font-display font-semibold text-xl text-text-primary">Booking Details</h2>
+              <button onClick={() => setViewBooking(null)} className="text-text-secondary hover:text-text-primary" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="p-6 space-y-6 font-body text-sm">
               <div>
-                <h3 className="text-[#A1A1AA] uppercase tracking-wider text-xs font-bold mb-2">Institution</h3>
-                <p className="text-white text-lg">{viewBooking.college_name}</p>
+                <h3 className="text-text-secondary uppercase tracking-wider text-xs font-bold mb-2">Institution</h3>
+                <p className="text-text-primary text-lg">{viewBooking.college_name}</p>
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <h3 className="text-[#A1A1AA] uppercase tracking-wider text-xs font-bold mb-1">Contact Name</h3>
-                  <p className="text-white">{viewBooking.contact_name}</p>
+                  <h3 className="text-text-secondary uppercase tracking-wider text-xs font-bold mb-1">Contact Name</h3>
+                  <p className="text-text-primary">{viewBooking.contact_name}</p>
                 </div>
                 <div>
-                  <h3 className="text-[#A1A1AA] uppercase tracking-wider text-xs font-bold mb-1">Designation</h3>
-                  <p className="text-white">{viewBooking.designation}</p>
+                  <h3 className="text-text-secondary uppercase tracking-wider text-xs font-bold mb-1">Designation</h3>
+                  <p className="text-text-primary">{viewBooking.designation}</p>
                 </div>
                 <div>
-                  <h3 className="text-[#A1A1AA] uppercase tracking-wider text-xs font-bold mb-1">Email</h3>
-                  <p className="text-white">{viewBooking.official_email}</p>
+                  <h3 className="text-text-secondary uppercase tracking-wider text-xs font-bold mb-1">Email</h3>
+                  <p className="text-text-primary">{viewBooking.official_email}</p>
                 </div>
                 <div>
-                  <h3 className="text-[#A1A1AA] uppercase tracking-wider text-xs font-bold mb-1">Phone</h3>
-                  <p className="text-white">{viewBooking.whatsapp_number}</p>
+                  <h3 className="text-text-secondary uppercase tracking-wider text-xs font-bold mb-1">Phone</h3>
+                  <p className="text-text-primary">{viewBooking.whatsapp_number}</p>
                 </div>
               </div>
 
-              <div className="border-t border-[#3F3F46] pt-6">
-                <h3 className="text-[#A1A1AA] uppercase tracking-wider text-xs font-bold mb-2">Workshop Details</h3>
+              <div className="border-t border-border pt-6">
+                <h3 className="text-text-secondary uppercase tracking-wider text-xs font-bold mb-2">Workshop Details</h3>
                 <div className="space-y-4">
                   <div>
-                    <span className="text-[#A1A1AA] mr-2">Topic:</span>
-                    <span className="text-white">{viewBooking.workshop_topic}</span>
+                    <span className="text-text-secondary mr-2">Topic:</span>
+                    <span className="text-text-primary">{viewBooking.workshop_topic}</span>
                   </div>
                   <div>
-                    <span className="text-[#A1A1AA] mr-2">Preferred Date:</span>
-                    <span className="text-white">{formatDate(viewBooking.preferred_date)}</span>
+                    <span className="text-text-secondary mr-2">Preferred Date:</span>
+                    <span className="text-text-primary">{formatDate(viewBooking.preferred_date)}</span>
                   </div>
                   {viewBooking.alternate_date && (
                     <div>
-                      <span className="text-[#A1A1AA] mr-2">Alternate Date:</span>
-                      <span className="text-white">{formatDate(viewBooking.alternate_date)}</span>
+                      <span className="text-text-secondary mr-2">Alternate Date:</span>
+                      <span className="text-text-primary">{formatDate(viewBooking.alternate_date)}</span>
                     </div>
                   )}
                   <div>
-                    <span className="text-[#A1A1AA] mr-2">Expected Students:</span>
-                    <span className="text-white">{viewBooking.expected_students}</span>
+                    <span className="text-text-secondary mr-2">Expected Students:</span>
+                    <span className="text-text-primary">{viewBooking.expected_students}</span>
                   </div>
                   {viewBooking.additional_notes && (
                     <div>
-                      <h4 className="text-[#A1A1AA] mt-2 mb-1">Notes:</h4>
-                      <p className="text-[#D4D4D8] bg-[#121212] p-3 rounded border border-[#3F3F46]">
+                      <h4 className="text-text-secondary mt-2 mb-1">Notes:</h4>
+                      <p className="text-text-body bg-bg-primary p-3 rounded border border-border">
                         {viewBooking.additional_notes}
                       </p>
                     </div>
@@ -268,21 +268,21 @@ export default function WorkshopBookingsPage() {
       {/* Approve Confirm Dialog */}
       {confirmApproveId && (
         <Modal label="Confirm workshop" onClose={() => setConfirmApproveId(null)} dismissible={!isLoading} className="max-w-sm p-6">
-            <h2 className="font-display font-semibold text-xl text-white mb-2">Confirm Workshop</h2>
-            <p className="font-body text-[#A1A1AA] text-sm mb-6">
+            <h2 className="font-display font-semibold text-xl text-text-primary mb-2">Confirm Workshop</h2>
+            <p className="font-body text-text-secondary text-sm mb-6">
               Are you sure you want to approve this workshop? This will immediately send a confirmation email to the coordinator.
             </p>
             <div className="flex gap-3 justify-end">
               <button 
                 onClick={() => setConfirmApproveId(null)}
-                className="px-4 py-2 font-body text-sm font-medium text-white hover:bg-[#27272A] rounded-lg transition-colors"
+                className="px-4 py-2 font-body text-sm font-medium text-text-primary hover:bg-bg-raised rounded-lg transition-colors"
                 disabled={isLoading}
               >
                 Cancel
               </button>
               <button 
                 onClick={() => handleApprove(confirmApproveId)}
-                className="px-4 py-2 font-body text-sm font-bold bg-orange text-white rounded-lg hover:bg-[#E66000] transition-colors disabled:opacity-50 flex items-center gap-2"
+                className="px-4 py-2 font-body text-sm font-bold bg-orange text-on-orange rounded-lg hover:bg-orange-dark transition-colors disabled:opacity-50 flex items-center gap-2"
                 disabled={isLoading}
               >
                 {isLoading ? 'Approving...' : 'Confirm Approval'}
@@ -294,22 +294,22 @@ export default function WorkshopBookingsPage() {
       {/* Reject Modal */}
       {rejectId && (
         <Modal label="Reject workshop" onClose={() => setRejectId(null)} dismissible={!isLoading} className="max-w-sm p-6">
-            <h2 className="font-display font-semibold text-xl text-white mb-2">Reject Workshop</h2>
-            <p className="font-body text-[#A1A1AA] text-sm mb-4">
+            <h2 className="font-display font-semibold text-xl text-text-primary mb-2">Reject Workshop</h2>
+            <p className="font-body text-text-secondary text-sm mb-4">
               Please provide a reason for rejecting this request. This will be included in the email sent to the coordinator.
             </p>
             <textarea
               aria-label="Reason for rejecting"
               value={rejectReason}
               onChange={e => setRejectReason(e.target.value)}
-              className="w-full bg-[#121212] border border-[#3F3F46] rounded-lg p-3 text-white focus:outline-none focus:border-orange font-body text-sm mb-6"
+              className="w-full bg-bg-primary border border-border rounded-lg p-3 text-text-primary focus:outline-none focus:border-accent font-body text-sm mb-6"
               rows={3}
               placeholder="E.g., Dates not available, inadequate student count..."
             />
             <div className="flex gap-3 justify-end">
               <button 
                 onClick={() => setRejectId(null)}
-                className="px-4 py-2 font-body text-sm font-medium text-white hover:bg-[#27272A] rounded-lg transition-colors"
+                className="px-4 py-2 font-body text-sm font-medium text-text-primary hover:bg-bg-raised rounded-lg transition-colors"
                 disabled={isLoading}
               >
                 Cancel

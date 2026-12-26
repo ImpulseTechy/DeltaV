@@ -1,8 +1,14 @@
+import React from 'react'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import RoadmapPath from '@/components/roadmaps/RoadmapPath'
-import { ROADMAPS, getRoadmap, roadmapSkills } from '@/lib/roadmaps/data'
+import KnowTheJob from '@/components/roadmaps/KnowTheJob'
+import LabNote from '@/components/roadmaps/LabNote'
+import { JOBS } from '@/data/jobs'
+import { getSkill } from '@/data/skills/registry'
+import { ROADMAPS, getRoadmap, jobsUsing, labExerciseCount, roadmapSkills } from '@/lib/roadmaps/data'
 import { INTERVIEW_PAGES } from '@/lib/roadmaps/topicPages'
 import Breadcrumbs from '@/components/seo/Breadcrumbs'
 import { pageMetadata, shorten } from '@/lib/site'
@@ -52,7 +58,7 @@ export default async function RoadmapSlugPage({ params }: Props) {
         .from('roadmap_progress')
         .select('node_id, status')
         .eq('user_id', user.id)
-        .eq('roadmap_slug', slug)
+        .in('node_id', data.skills)
 
       savedProgress = fromDbRows(progressData ?? [])
     } catch (err) {
@@ -61,6 +67,22 @@ export default async function RoadmapSlugPage({ params }: Props) {
   }
 
   const interview = Object.keys(INTERVIEW_PAGES).find((key) => INTERVIEW_PAGES[key].roadmap === slug)
+
+  const jobs = data.kind === 'skill' ? jobsUsing(slug) : []
+  const links = (items: { href: string; title: string }[]) => items.map(({ href, title }, i) => (
+    <React.Fragment key={href}>{i > 0 && ', '}<Link href={href} className="text-accent underline">{title}</Link></React.Fragment>
+  ))
+  const intro = JOBS[slug] ? <KnowTheJob job={JOBS[slug]} /> : data.kind === 'skill' && (
+    <div className="mt-8 space-y-2 font-body text-[15px] leading-relaxed text-text-body">
+      {data.learnFirst && <p><strong className="text-text-primary">Know these first:</strong> {links(data.learnFirst.map((id) => ({ href: `/topics/${id}`, title: getSkill(id)!.title })))}.</p>}
+      {jobs.length > 0 && <p><strong className="text-text-primary">Jobs that need this skill:</strong> {links(jobs.map((r) => ({ href: `/roadmaps/${r.id}`, title: r.title })))}.</p>}
+    </div>
+  )
+
+  const newer = getRoadmap(data.replacedBy)
+
+  // Two stray exercises are not worth a banner.
+  const labs = labExerciseCount(data)
 
   return (
     <RoadmapPath
@@ -72,6 +94,11 @@ export default async function RoadmapSlugPage({ params }: Props) {
       breadcrumbs={<Breadcrumbs items={[
         { name: 'Home', path: '/' }, { name: 'Roadmaps', path: '/roadmaps' }, { name: data.title, path: `/roadmaps/${slug}` },
       ]} />}
+      intro={<>{newer && (
+        <p className="mt-5 font-body text-[15px] leading-relaxed text-text-body">
+          There is a newer path for this job: <Link href={`/roadmaps/${newer.id}`} className="text-accent underline">{newer.title}</Link>. A topic you finish in one is ticked in both.
+        </p>
+      )}{intro}{labs >= 10 && <LabNote exercises={labs} />}</>}
       interviewHref={interview ? `/interview-questions/${interview}` : '/interview-questions'}
     />
   )

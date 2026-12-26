@@ -2,6 +2,8 @@
   "id": "electronics-engineer",
   "title": "Electronics Engineer",
   "description": "The foundation for every hardware engineer: circuits, semiconductor devices, op-amps, digital logic, measurement and your first PCB.",
+  "summary": "Design, build and test electronic circuits.",
+  "bestFor": ["ece"],
   "stages": [
     {
       "title": "Foundations",

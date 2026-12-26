@@ -5,7 +5,7 @@ import { SITE_URL } from '@/lib/site'
 /** Where this page sits, for visitors and for search engines. The last item is the page itself. */
 export default function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="font-body text-sm text-[#A1A1AA]">
+    <nav aria-label="Breadcrumb" className="font-body text-sm text-text-secondary">
       <JsonLd data={{
         '@type': 'BreadcrumbList',
         itemListElement: items.map(({ name, path }, i) => ({
@@ -17,8 +17,8 @@ export default function Breadcrumbs({ items }: { items: { name: string; path: st
           <li key={path} className="flex items-center gap-2">
             {i > 0 && <span aria-hidden="true">›</span>}
             {i < items.length - 1
-              ? <Link href={path} className="py-1 hover:text-white transition-colors">{name}</Link>
-              : <span aria-current="page" className="text-[#D4D4D8]">{name}</span>}
+              ? <Link href={path} className="py-1 hover:text-text-primary transition-colors">{name}</Link>
+              : <span aria-current="page" className="text-text-body">{name}</span>}
           </li>
         ))}
       </ol>

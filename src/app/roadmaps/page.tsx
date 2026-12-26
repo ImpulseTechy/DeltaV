@@ -1,261 +1,119 @@
-import React from 'react'
 import Link from 'next/link'
+import { cookies } from 'next/headers'
+import { ChevronDown, ChevronRight } from 'lucide-react'
+import { clsx } from 'clsx'
 import { createClient } from '@/lib/supabase/server'
-import { Cpu, Wifi, Settings, Bot, Microchip, Gauge, type LucideIcon } from 'lucide-react'
-import { ROADMAPS } from '@/lib/roadmaps/data'
 import { getSkill } from '@/data/skills/registry'
+import { roadmapsOf } from '@/lib/roadmaps/data'
+import { BRANCHES, BRANCH_COOKIE, chosenBranch } from '@/lib/roadmaps/branch'
 import { roadmapSteps, studyHours } from '@/lib/roadmaps/steps'
 import { pageMetadata } from '@/lib/site'
-import Button from '@/components/ui/Button'
-import ComingSoonCard from '@/components/roadmaps/ComingSoonCard'
+import type { CareerPath } from '@/types/skills'
+import BranchLink from '@/components/roadmaps/BranchLink'
 import SuggestRoadmapForm from '@/components/roadmaps/SuggestRoadmapForm'
 
 export const metadata = pageMetadata({
   title: 'Engineering Roadmaps for ECE and EEE Students',
-  description: 'Free career roadmaps for ECE, EEE, Embedded Systems, and Industrial Automation engineers. Built for Indian engineering students.',
+  description: 'Free roadmaps by job and by skill for ECE and EEE students in India: automation, PLC, embedded systems, IoT, PCB design, VLSI and more.',
   path: '/roadmaps',
 })
 
-// Some topics belong to more than one roadmap; count each once.
-const TOPIC_COUNT = new Set(Object.values(ROADMAPS).flatMap((r) => r.skills)).size
-
-export const dynamic = 'force-dynamic'
-
-const ICONS: Record<string, LucideIcon> = {
-  'eee-automation': Settings,
-  'electronics-engineer': Cpu,
-  'embedded-systems-engineer': Microchip,
-  'iot-engineer': Wifi,
-  'robotics-engineer': Bot,
-  'automation-engineer': Settings,
-  'pcb-design-engineer': Cpu,
-  'vlsi-engineer': Microchip,
-  'computer-vision-engineer': Bot,
+/** The student's profile branch and finished topics. Empty for guests, or when the database cannot be reached. */
+async function getStudent() {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) return null
+    const [{ data: profile }, { data: rows }] = await Promise.all([
+      supabase.from('profiles').select('branch').eq('id', user.id).maybeSingle(),
+      supabase.from('roadmap_progress').select('node_id').eq('user_id', user.id).eq('status', 'done'),
+    ])
+    return { branch: profile?.branch, finished: new Set(rows?.map((r) => r.node_id)) }
+  } catch (err) {
+    console.warn('[RoadmapsPage] Could not fetch the student:', err)
+    return null
+  }
 }
 
-const liveRoadmaps = Object.values(ROADMAPS).map((roadmap) => ({
-  id: roadmap.id,
-  icon: ICONS[roadmap.id] ?? Cpu,
-  title: roadmap.title,
-  description: roadmap.description,
-  stages: roadmap.stages.length,
-  steps: roadmapSteps(roadmap, () => false).total,
-  hours: studyHours(roadmap.stages, (id) => getSkill(id)?.hours ?? 0),
-}))
+type Props = { searchParams: Promise<{ branch?: string | string[] }> }
 
-const comingSoonRoadmaps = [
-  {
-    id: 'instrumentation-control',
-    icon: Gauge,
-    title: 'Instrumentation & Control',
-    description: 'Process control, DCS, sensors, loop tuning.'
+export default async function RoadmapsPage({ searchParams }: Props) {
+  const [{ branch: asked }, cookieStore, student] = await Promise.all([searchParams, cookies(), getStudent()])
+  const branch = chosenBranch(asked, cookieStore.get(BRANCH_COOKIE)?.value, student?.branch)
+  const branchName = BRANCHES.find((b) => b.id === branch)?.name
+
+  const jobs = roadmapsOf('job')
+  const fits = (r: CareerPath) => branch !== 'all' && r.bestFor.includes(branch)
+  const sections = [
+    ...(branchName
+      ? [
+          { title: `Best match for ${branchName}`, text: 'Closest to your college subjects. Pick one and start.', roadmaps: jobs.filter(fits) },
+          { title: 'More jobs', text: 'Open to you too. Many adverts accept both ECE and EEE.', roadmaps: jobs.filter((r) => !fits(r)) },
+        ]
+      : [{ title: 'Roadmaps by job', text: 'Pick the job you want and follow its path from the basics.', roadmaps: jobs }]),
+    { title: 'Roadmaps by skill', text: 'Want to learn one thing well? It also counts towards every job that needs it.', roadmaps: roadmapsOf('skill') },
+  ]
+
+  const row = (roadmap: CareerPath) => {
+    const { done, total } = roadmapSteps(roadmap, (id) => student?.finished.has(id) ?? false)
+    const hours = studyHours(roadmap.stages, (id) => getSkill(id)?.hours ?? 0)
+    return (
+      <li key={roadmap.id}>
+        <Link href={`/roadmaps/${roadmap.id}`} className="group flex items-center gap-4 rounded-lg border border-border bg-bg-secondary px-5 py-4 transition-colors hover:border-accent/60">
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-xl font-semibold leading-snug text-text-primary">{roadmap.title}</span>
+            <span className="mt-0.5 block font-body text-[15px] leading-relaxed text-text-secondary">{roadmap.summary}</span>
+            <span className={clsx('mt-1 block font-body text-[13px]', done > 0 ? 'text-success' : 'text-text-muted')}>
+              {done > 0 ? `${done} of ${total} steps done` : `${total} steps · about ${hours} hours`}
+            </span>
+          </span>
+          <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-text-faint transition-colors group-hover:text-accent" />
+        </Link>
+      </li>
+    )
   }
-]
-
-export default async function RoadmapsPage() {
-  const supabase = await createClient()
-  
-  // 1. Get current user with error handling for offline/network issues
-  let user = null
-  try {
-    const { data } = await supabase.auth.getUser()
-    user = data.user
-  } catch (err) {
-    console.warn('[RoadmapsPage] Could not fetch user:', err)
-  }
-
-  // 2. Student counts are fetched below using getStudentCount
-
-  // 3. Fetch user progress if logged in
-  const userProgress: Record<string, number> = {}
-  if (user) {
-    try {
-      const { data: rows } = await supabase
-        .from('roadmap_progress')
-        .select('roadmap_slug, node_id')
-        .eq('user_id', user.id)
-        .eq('status', 'done')
-      const finished = new Set(rows?.map((r) => `${r.roadmap_slug} ${r.node_id}`))
-      for (const [slug, roadmap] of Object.entries(ROADMAPS)) {
-        userProgress[slug] = roadmapSteps(roadmap, (id) => finished.has(`${slug} ${id}`)).done
-      }
-    } catch (err) {
-      console.warn('[RoadmapsPage] Could not fetch user progress:', err)
-    }
-  }
-
-  const { getStudentCount } = await import('@/lib/roadmaps/getStudentCount')
-  
-  // Use map to fetch all live counts concurrently
-  const liveRoadmapsWithCounts = await Promise.all(
-    liveRoadmaps.map(async (r) => {
-      const count = await getStudentCount(r.id)
-      return { ...r, studentCount: count }
-    })
-  )
 
   return (
-    <div className="min-h-screen bg-[#0A0E1A] pt-[60px]">
-      
-      {/* HERO SECTION */}
-      <section className="py-20 px-6 max-w-[720px] mx-auto text-center">
-        <div className="inline-block font-mono text-[11px] text-orange border border-orange/30 px-3 py-1 rounded mb-6 uppercase tracking-wider">
-          COMMUNITY RESOURCE · FREE FOREVER
-        </div>
-        <h1 className="font-display font-semibold text-white text-[2.25rem] md:text-[3.5rem] leading-tight mb-4">
-          Your career roadmap as an ECE/EEE engineer.
-        </h1>
-        <p className="font-body text-[#A1A1AA] text-[18px] max-w-[580px] mx-auto leading-relaxed">
-          Community-built paths for hardware engineers in India. No fluff. No course pitching. Just the honest path from student to engineer.
-        </p>
-        <p className="mt-4 font-body text-[15px] text-[#A1A1AA]">
-          Looking for one thing? See <Link href="/topics" className="text-orange underline">all topics</Link> or <Link href="/interview-questions" className="text-orange underline">interview questions</Link>.
-        </p>
+    <div className="mx-auto max-w-3xl px-4 sm:px-6 pt-12 pb-24">
+      <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight text-text-primary">Choose your roadmap</h1>
+      <p className="mt-3 font-body text-lg leading-relaxed text-text-body">Free step-by-step paths for ECE and EEE students. What are you studying?</p>
 
-        {/* STATS ROW */}
-        <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 mt-10">
-          <div className="flex flex-col items-center">
-            <span className="font-display font-semibold text-white text-2xl">{TOPIC_COUNT}</span>
-            <span className="font-mono text-text-muted text-[11px] uppercase tracking-wider">TOPICS</span>
-          </div>
-          <div className="w-[1px] h-8 bg-[#2A2A2A] hidden sm:block"></div>
-          <div className="flex flex-col items-center">
-            <span className="font-display font-semibold text-white text-2xl">{Object.keys(ROADMAPS).length}</span>
-            <span className="font-mono text-text-muted text-[11px] uppercase tracking-wider">CAREER ROADMAPS</span>
-          </div>
-          <div className="w-[1px] h-8 bg-[#2A2A2A] hidden sm:block"></div>
-          <div className="flex flex-col items-center">
-            <span className="font-display font-semibold text-white text-2xl">100%</span>
-            <span className="font-mono text-text-muted text-[11px] uppercase tracking-wider">OPEN ACCESS</span>
-          </div>
-        </div>
-      </section>
+      <nav aria-label="Your branch" className="mt-6 grid max-w-sm grid-cols-3 gap-1 rounded-lg border border-border p-1">
+        {[...BRANCHES, { id: 'all' as const, name: 'All' }].map(({ id, name }) => (
+          <BranchLink
+            key={id}
+            branch={id}
+            current={branch === id}
+            className={clsx(
+              'rounded-md py-2.5 text-center font-body text-[15px] font-semibold transition-colors',
+              branch === id ? 'bg-orange text-black' : 'text-text-body hover:bg-bg-secondary hover:text-text-primary',
+            )}
+          >
+            {name}
+          </BranchLink>
+        ))}
+      </nav>
 
-      {/* ROADMAPS GRID */}
-      <section className="px-6 pb-24 max-w-[1200px] mx-auto">
-        <h2 className="sr-only">All roadmaps</h2>
-        <div className="mb-8">
-          <span className="font-mono text-[11px] text-orange tracking-[0.1em] uppercase">
-            AVAILABLE NOW
-          </span>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {liveRoadmapsWithCounts.map((roadmap) => {
-            const Icon = roadmap.icon
-            const progress = user ? (userProgress[roadmap.id] || 0) : null
-            const progressPercent = progress !== null ? Math.round((progress / roadmap.steps) * 100) : 0
-            
-            return (
-              <div key={roadmap.id} className="bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-6 flex flex-col hover:border-orange/50 transition-colors">
-                <div className="flex justify-between items-start mb-6">
-                  <Icon className="w-6 h-6 text-orange" />
-                  <span className="font-mono text-[10px] text-green-400 border border-green-400/30 bg-green-400/10 px-2 py-0.5 rounded tracking-wider uppercase">
-                    LIVE
-                  </span>
-                </div>
-                
-                <h3 className="font-display font-semibold text-[1.4rem] text-white mb-3">
-                  {roadmap.title}
-                </h3>
-                
-                <p className="font-body text-[14px] text-[#A1A1AA] mb-6 flex-grow">
-                  {roadmap.description}
-                </p>
-                
-                <div className="border-t border-[#3F3F46] pt-4 mt-auto mb-4 flex justify-between items-center text-xs font-body text-[#A1A1AA]">
-                  <div className="flex flex-col gap-1">
-                    <span className="text-white font-medium">{roadmap.stages} stages</span>
-                    <span className="text-text-muted">{roadmap.steps} steps</span>
-                  </div>
-                  {roadmap.studentCount > 0 && (
-                    <div className="flex flex-col gap-1">
-                      <span className="text-white font-medium">{roadmap.studentCount}</span>
-                      <span className="text-text-muted">Students</span>
-                    </div>
-                  )}
-                  <div className="flex flex-col gap-1">
-                    <span className="text-white font-medium">About {roadmap.hours} hours</span>
-                    <span className="text-text-muted">Study and practice</span>
-                  </div>
-                </div>
+      {sections.map(({ title, text, roadmaps }) => (
+        <section key={title} className="mt-12">
+          <h2 className="font-display text-2xl font-semibold text-text-primary">{title}</h2>
+          <p className="mt-1 mb-5 font-body text-[15px] text-text-secondary">{text}</p>
+          <ul className="space-y-3">{roadmaps.map(row)}</ul>
+        </section>
+      ))}
 
-                {user && (
-                  <div className="mb-4">
-                    <div className="w-full h-1.5 bg-[#242424] rounded overflow-hidden mb-2">
-                      <div 
-                        className="h-full bg-orange transition-all duration-500 ease-out" 
-                        style={{ width: `${progressPercent}%` }}
-                      ></div>
-                    </div>
-                    <div className="text-right font-mono text-[12px] text-text-muted">
-                      {progress} / {roadmap.steps} steps done
-                    </div>
-                  </div>
-                )}
-
-                <Button 
-                  variant="ghost" 
-                  href={`/roadmaps/${roadmap.id}`}
-                  className="w-full mt-2 border-orange/50 text-orange hover:bg-orange/10"
-                >
-                  Open Roadmap →
-                </Button>
-              </div>
-            )
-          })}
+      <details className="group mt-12 rounded-lg border border-border">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-body text-[15px] font-semibold text-text-primary [&::-webkit-details-marker]:hidden">
+          Can&apos;t find your roadmap?
+          <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-text-faint transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="px-5 pb-5">
+          <p className="mb-4 font-body text-[15px] leading-relaxed text-text-secondary">
+            We plan to add Instrumentation, Electrical Design, Electrical Maintenance, Solar, Battery and Power Electronics. Tell us which one you need first.
+          </p>
+          <SuggestRoadmapForm />
         </div>
-      </section>
-
-      {/* SECTION 3: COMING SOON CARDS */}
-      <section className="max-w-7xl mx-auto px-4 mb-24">
-        <div className="mb-8">
-          <span className="font-mono text-[11px] text-text-muted tracking-[0.1em] uppercase">
-            COMING SOON
-          </span>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {comingSoonRoadmaps.map((roadmap) => {
-            const Icon = roadmap.icon
-            return (
-              <ComingSoonCard 
-                key={roadmap.id}
-                id={roadmap.id}
-                title={roadmap.title}
-                description={roadmap.description}
-                icon={<Icon className="w-6 h-6 text-text-muted" />}
-              />
-            )
-          })}
-        </div>
-      </section>
-
-      {/* SECTION 4: COMMUNITY STATS STRIP */}
-      <section className="w-full bg-[#0D0D0D] border-y border-[#3F3F46] py-8 mb-24">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 text-center text-[14px] font-body text-text-muted">
-            <span>{TOPIC_COUNT} topics with practice and interview questions</span>
-            <span className="hidden md:inline">•</span>
-            <span>{Object.keys(ROADMAPS).length} career paths</span>
-            <span className="hidden md:inline">•</span>
-            <span>Built for India&apos;s hardware engineers</span>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: SUGGEST A ROADMAP */}
-      <section className="max-w-[480px] mx-auto px-4 text-center">
-        <h2 className="font-display font-semibold text-[1.5rem] text-white mb-2">
-          Missing your branch?
-        </h2>
-        <p className="font-body text-[14px] text-[#A1A1AA] mb-8">
-          Tell us what roadmap you need next. When enough engineers request the same path, we build it.
-        </p>
-        
-        <SuggestRoadmapForm />
-      </section>
-      
+      </details>
     </div>
   )
 }

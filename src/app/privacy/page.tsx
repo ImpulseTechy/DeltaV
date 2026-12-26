@@ -15,12 +15,12 @@ export default function PrivacyPage() {
     >
       <TextSection title="What we collect">
         <ul>
-          <li><strong className="text-white">Your account:</strong> name and email, and the phone number, college, year and branch you choose to add.</li>
-          <li><strong className="text-white">Your learning:</strong> enrollments, certificates and roadmap progress.</li>
-          <li><strong className="text-white">Payments:</strong> the course, amount, status and Razorpay reference. We never see or store your card or bank details.</li>
-          <li><strong className="text-white">Workshop requests:</strong> the contact, college and event details you enter in the form.</li>
-          <li><strong className="text-white">Notifications:</strong> your email, if you ask us to tell you when a course or roadmap opens.</li>
-          <li><strong className="text-white">Your IP address:</strong> when you send a form, to block spam and abuse.</li>
+          <li><strong className="text-text-primary">Your account:</strong> name and email, and the phone number, college, year and branch you choose to add.</li>
+          <li><strong className="text-text-primary">Your learning:</strong> enrollments, certificates and roadmap progress.</li>
+          <li><strong className="text-text-primary">Payments:</strong> the course, amount, status and Razorpay reference. We never see or store your card or bank details.</li>
+          <li><strong className="text-text-primary">Workshop requests:</strong> the contact, college and event details you enter in the form.</li>
+          <li><strong className="text-text-primary">Notifications:</strong> your email, if you ask us to tell you when a course or roadmap opens.</li>
+          <li><strong className="text-text-primary">Your IP address:</strong> when you send a form, to block spam and abuse.</li>
         </ul>
       </TextSection>
       <TextSection title="Why we use it">
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
         </ul>
       </TextSection>
       <TextSection title="Cookies and browser storage">
-        <p>We use cookies to keep you signed in. If you use a roadmap without signing in, your progress is stored in your browser until you sign in.</p>
+        <p>We use cookies to keep you signed in. If you use a roadmap without signing in, your progress is stored in your browser until you sign in. If you choose ECE or EEE, your browser remembers that too, and it remembers light or dark mode.</p>
       </TextSection>
       <TextSection title="Your choices">
         <p>

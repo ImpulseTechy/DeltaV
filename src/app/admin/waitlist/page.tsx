@@ -19,7 +19,7 @@ export default function WaitlistPage() {
         error={error}
         empty="Nobody is waiting yet."
         columns={[
-          { header: 'Email', cell: (r) => <span className="text-white">{r.email}</span> },
+          { header: 'Email', cell: (r) => <span className="text-text-primary">{r.email}</span> },
           { header: 'Course', cell: (r) => r.course_id },
           { header: 'Joined', cell: (r) => <span className="whitespace-nowrap">{formatDate(r.created_at)}</span> },
         ]}

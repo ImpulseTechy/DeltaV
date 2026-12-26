@@ -43,12 +43,26 @@ export interface RoadmapStage {
   topics: string[]
   /** Options shown after the topics. Finishing any one of them is enough. */
   pickOne?: string[]
+  /** The skill roadmap that covers this stage in more depth. */
+  skill?: string
 }
+
+export type Branch = 'ece' | 'eee'
 
 export interface CareerPath {
   id: string
+  /** A job title to work towards, or one skill that several jobs share. */
+  kind: 'job' | 'skill'
   title: string
   description: string
+  /** What the engineer does, in one short line, for lists. */
+  summary: string
+  /** The branches whose college subjects lead to it most directly. Anyone may still follow it. */
+  bestFor: Branch[]
+  /** A newer roadmap for the same job. This one keeps its page but is left out of lists. */
+  replacedBy?: string
+  /** Topics a student should know before starting, when the roadmap does not teach them. */
+  learnFirst?: string[]
   stages: RoadmapStage[]
   /** Every topic, in the order of the stages. */
   skills: string[]

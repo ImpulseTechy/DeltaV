@@ -21,7 +21,7 @@ export default function UsersPage() {
         onChange={(e) => setQuery(e.target.value)}
         aria-label="Search users"
         placeholder="Search name, email or college"
-        className="w-full max-w-sm bg-[#121212] border border-[#3F3F46] rounded p-2.5 text-white text-sm font-body outline-none focus:border-orange"
+        className="w-full max-w-sm bg-bg-primary border border-border rounded p-2.5 text-text-primary text-sm font-body outline-none focus:border-accent"
       />
       <AdminTable
         rows={rows}
@@ -30,11 +30,11 @@ export default function UsersPage() {
         error={error}
         empty={q ? 'No users match your search.' : 'No users yet.'}
         columns={[
-          { header: 'Name', cell: (u) => <span className="text-white">{u.name || 'Not set'}</span> },
+          { header: 'Name', cell: (u) => <span className="text-text-primary">{u.name || 'Not set'}</span> },
           { header: 'Email', cell: (u) => u.email },
           { header: 'College', cell: (u) => [u.college, u.branch, u.year].filter(Boolean).join(', ') || 'Not set' },
           { header: 'Courses', cell: (u) => u.enrollments },
-          { header: 'Role', cell: (u) => (u.role === 'admin' ? <span className="text-orange font-medium">Admin</span> : 'Student') },
+          { header: 'Role', cell: (u) => (u.role === 'admin' ? <span className="text-accent font-medium">Admin</span> : 'Student') },
           { header: 'Joined', cell: (u) => <span className="whitespace-nowrap">{formatDate(u.created_at)}</span> },
         ]}
       />

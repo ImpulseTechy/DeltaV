@@ -10,7 +10,7 @@ import { BRANCHES, YEARS, nameProblem } from '@/lib/profile'
 type ProfileFields = { name: string; phone: string; college: string; year: string; branch: string }
 
 const inputCls =
-  'w-full bg-[#242424] border border-[#3F3F46] text-white rounded-md px-3 py-2 text-sm focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50'
+  'w-full bg-bg-tertiary border border-border text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50'
 
 export default function ProfileForm({ userId, initial }: { userId: string; initial: ProfileFields }) {
   const router = useRouter()
@@ -64,13 +64,13 @@ export default function ProfileForm({ userId, initial }: { userId: string; initi
     router.refresh()
   }
 
-  const labelCls = 'block text-sm font-medium text-white mb-1.5'
+  const labelCls = 'block text-sm font-medium text-text-primary mb-1.5'
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-6 font-body">
+    <form onSubmit={handleSubmit} className="space-y-4 bg-bg-secondary border border-border rounded-lg p-6 font-body">
       <div>
         <label htmlFor="name" className={labelCls}>Full name</label>
         <input {...field('name')} type="text" required maxLength={80} autoComplete="name" />
-        <p className="text-[#A1A1AA] text-xs mt-1.5">
+        <p className="text-text-secondary text-xs mt-1.5">
           Printed on certificates, so use English letters. Certificates you already have do not change.
         </p>
       </div>

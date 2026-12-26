@@ -2,6 +2,8 @@
   "id": "automation-engineer",
   "title": "Automation Engineer (PLC & SCADA)",
   "description": "The direct path to PLC and SCADA work: starters, sensors, ladder logic, HMI, drives, industrial networks and safety.",
+  "summary": "Make factory machines run with PLCs, drives and screens.",
+  "bestFor": ["eee"],
   "stages": [
     {
       "title": "Electrical basics",
@@ -10,23 +12,25 @@
     },
     {
       "title": "Motors and sensors",
-      "goal": "Start and stop a motor, and read signals from a machine.",
-      "topics": ["motor-starters", "industrial-electronics", "industrial-sensors"]
+      "goal": "Start and stop a motor, build its panel, and read signals from a machine.",
+      "topics": ["motor-starters", "control-panels", "industrial-electronics", "industrial-sensors"]
     },
     {
       "title": "PLC programming",
       "goal": "Write the programs that run a machine.",
-      "topics": ["plc-programming", "ladder-logic", "structured-text"]
+      "topics": ["plc-programming", "ladder-logic", "timers-counters", "structured-text"],
+      "skill": "plc"
     },
     {
       "title": "Control real machines",
-      "goal": "Set motor speed, hold a process steady and stop safely.",
-      "topics": ["vfd", "machine-safety", "pid-control"]
+      "goal": "Set motor speed, hold a process steady, stop safely and find faults.",
+      "topics": ["vfd", "analog-inputs-outputs", "pid-control", "machine-safety", "commissioning"]
     },
     {
       "title": "Screens and networks",
       "goal": "Let operators see the plant, and let devices talk to each other.",
-      "topics": ["hmi", "modbus", "scada", "ethercat"]
+      "topics": ["hmi", "modbus", "scada"],
+      "pickOne": ["profinet", "ethercat"]
     },
     {
       "title": "The connected factory",
@@ -55,6 +59,14 @@
     { "source": "vfd", "target": "ethercat" },
     { "source": "scada", "target": "opc-ua" },
     { "source": "scada", "target": "industrial-cybersecurity" },
-    { "source": "opc-ua", "target": "industry-40" }
+    { "source": "opc-ua", "target": "industry-40" },
+    { "source": "motor-starters", "target": "control-panels" },
+    { "source": "ladder-logic", "target": "timers-counters" },
+    { "source": "plc-programming", "target": "analog-inputs-outputs" },
+    { "source": "analog-inputs-outputs", "target": "pid-control" },
+    { "source": "control-panels", "target": "commissioning" },
+    { "source": "vfd", "target": "commissioning" },
+    { "source": "machine-safety", "target": "commissioning" },
+    { "source": "modbus", "target": "profinet" }
   ]
 }

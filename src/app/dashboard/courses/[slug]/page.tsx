@@ -29,13 +29,13 @@ export default async function ClassroomPage({ params }: Props) {
     // User is not enrolled in this course
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-        <h1 className="font-display font-semibold text-white text-3xl mb-4">You are not in this course</h1>
-        <p className="font-body text-[#A1A1AA] max-w-md mx-auto mb-8">
-          This account has not joined this course. If you think that is a mistake, <Link href="/contact" className="text-orange underline">contact us</Link>.
+        <h1 className="font-display font-semibold text-text-primary text-3xl mb-4">You are not in this course</h1>
+        <p className="font-body text-text-secondary max-w-md mx-auto mb-8">
+          This account has not joined this course. If you think that is a mistake, <Link href="/contact" className="text-accent underline">contact us</Link>.
         </p>
         <Link
           href="/dashboard/courses"
-          className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-white text-sm py-2 px-6 rounded-md"
+          className="inline-flex items-center justify-center font-body font-medium transition-colors bg-orange hover:bg-orange-light text-on-orange text-sm py-2 px-6 rounded-md"
         >
           Back to My Courses
         </Link>
@@ -50,17 +50,17 @@ export default async function ClassroomPage({ params }: Props) {
   return (
     <div className="space-y-8">
       <div>
-        <div className="flex items-center text-[#A1A1AA] font-body text-[13px] mb-4">
-          <Link href="/dashboard/courses" className="hover:text-white transition-colors">My Courses</Link>
+        <div className="flex items-center text-text-secondary font-body text-[13px] mb-4">
+          <Link href="/dashboard/courses" className="hover:text-text-primary transition-colors">My Courses</Link>
           <span className="mx-2">›</span>
-          <span className="text-white truncate">{title}</span>
+          <span className="text-text-primary truncate">{title}</span>
         </div>
-        <h1 className="font-display font-semibold text-white text-3xl sm:text-4xl tracking-wide">
+        <h1 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl tracking-wide">
           {title}
         </h1>
       </div>
 
-      <div className="bg-[#1A1A1A] border border-[#3F3F46] rounded-lg p-1 sm:p-6">
+      <div className="bg-bg-secondary border border-border rounded-lg p-1 sm:p-6">
         <CourseTabs
           sessions={sessions}
           materials={materials}

@@ -27,7 +27,7 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#121212] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-bg-primary flex flex-col lg:flex-row">
       <Sidebar role={profile?.role} />
       <div className="flex-1 lg:ml-[240px] pt-16 lg:pt-0">
         <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">

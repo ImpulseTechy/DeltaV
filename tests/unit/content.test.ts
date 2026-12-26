@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { test } from 'node:test'
+import { JOBS } from '@/data/jobs'
 import { LINKS } from '@/data/skills/links'
 import { TOPIC_FILES, TOPIC_IDS, getSkill } from '@/data/skills/registry'
-import { CATALOG, FEATURED_SLUGS, getCatalogCourse } from '@/lib/data/catalog'
-import { ROADMAPS, getRoadmap, roadmapSkills } from '@/lib/roadmaps/data'
+import { CATALOG } from '@/lib/data/catalog'
+import { ROADMAPS, getRoadmap, jobsUsing, roadmapSkills, roadmapsOf } from '@/lib/roadmaps/data'
+import { chosenBranch } from '@/lib/roadmaps/branch'
+import { BRANCHES as PROFILE_BRANCHES } from '@/lib/profile'
 import { INTERVIEW_PAGES, TOPIC_FIELDS, interviewPage } from '@/lib/roadmaps/topicPages'
 import { nextStep, roadmapSteps, studyHours } from '@/lib/roadmaps/steps'
 import { SITE_URL, pageMetadata, shorten } from '@/lib/site'
 
-test('every course has its own address and the featured ones exist', () => {
+test('every course has its own address', () => {
   assert.equal(new Set(CATALOG.map((c) => c.slug)).size, CATALOG.length)
-  for (const slug of FEATURED_SLUGS) assert.ok(getCatalogCourse(slug), slug)
 })
 
 test('every roadmap uses topics that exist, and every topic is used', () => {
@@ -25,6 +27,40 @@ test('every roadmap uses topics that exist, and every topic is used', () => {
   }
   const used = new Set(Object.values(ROADMAPS).flatMap((r) => r.skills))
   assert.deepEqual(TOPIC_IDS.filter((id) => !used.has(id)), [])
+})
+
+test('skills and jobs point at each other', () => {
+  for (const { id, stages } of Object.values(ROADMAPS)) {
+    for (const { skill } of stages) if (skill) assert.equal(getRoadmap(skill)?.kind, 'skill', `${id} links to ${skill}`)
+  }
+  for (const { id, skills, learnFirst } of roadmapsOf('skill')) {
+    assert.ok(jobsUsing(id).length > 0, `no job uses ${id}`)
+    // Each job must share topics with the skill, or finishing one would not count in the other.
+    for (const job of jobsUsing(id)) assert.ok(job.skills.some((topic) => skills.includes(topic)), `${job.id} and ${id}`)
+    for (const topic of learnFirst ?? []) assert.ok(getSkill(topic) && !skills.includes(topic), `${id}: ${topic}`)
+  }
+  for (const [slug, job] of Object.entries(JOBS)) {
+    assert.equal(getRoadmap(slug)?.kind, 'job', slug)
+    assert.ok(job.source.url.startsWith('https://') && job.source.checked, slug)
+  }
+})
+
+test('both branches get a match for their subjects, and replaced roadmaps leave the lists but not the site', () => {
+  for (const branch of ['ece', 'eee'] as const) assert.ok(roadmapsOf('job').filter((r) => r.bestFor.includes(branch)).length >= 3, branch)
+  for (const roadmap of Object.values(ROADMAPS)) {
+    assert.ok(roadmap.bestFor.every((b) => b === 'ece' || b === 'eee'), roadmap.id)
+    assert.ok(roadmap.summary.length <= 70, `${roadmap.id}: summary fits one line`)
+    if (roadmap.replacedBy) assert.ok(roadmapsOf(roadmap.kind).some((r) => r.id === roadmap.replacedBy), roadmap.id)
+  }
+  assert.ok(!roadmapsOf('job').some((r) => r.id === 'eee-automation') && getRoadmap('eee-automation'))
+})
+
+test('the address decides the branch, then the saved choice, then the profile', () => {
+  assert.equal(chosenBranch('ece', 'eee', 'EEE'), 'ece')
+  assert.equal(chosenBranch(undefined, 'all', 'EEE'), 'all')
+  assert.equal(chosenBranch(['ece'], 'constructor', 'Electrical'), 'eee')
+  assert.equal(chosenBranch(undefined, undefined, null), 'all')
+  for (const branch of PROFILE_BRANCHES) assert.equal(chosenBranch(branch), { ECE: 'ece', Electronics: 'ece', EEE: 'eee', Electrical: 'eee' }[branch] ?? 'all')
 })
 
 test('going from top to bottom never meets a topic before the ones it builds on', () => {

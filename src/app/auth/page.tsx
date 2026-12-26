@@ -193,16 +193,16 @@ function AuthContent() {
   }
 
   return (
-    <div className="min-h-screen flex items-start justify-center pt-20 px-4 bg-[#121212]">
-      <div className="w-full max-w-[420px] bg-[#1A1A1A] border border-[#3F3F46] rounded-xl p-6 sm:p-8 shadow-xl">
+    <div className="min-h-screen flex items-start justify-center pt-20 px-4 bg-bg-primary">
+      <div className="w-full max-w-[420px] bg-bg-secondary border border-border rounded-xl p-6 sm:p-8 shadow-xl">
         <div className="flex flex-col items-center mb-8">
-          <div className="text-orange text-3xl font-display font-bold flex items-center gap-2 mb-4">
+          <div className="text-accent text-3xl font-display font-bold flex items-center gap-2 mb-4">
             <span className="text-4xl">Δ</span> DELTA V
           </div>
-          <h1 className="text-white text-2xl font-display font-semibold mb-2">
+          <h1 className="text-text-primary text-2xl font-display font-semibold mb-2">
             Sign in to Delta V
           </h1>
-          <p className="text-[#A1A1AA] text-[13px] text-center max-w-[280px]">
+          <p className="text-text-secondary text-[13px] text-center max-w-[280px]">
             New to Delta V? An account is created automatically on your first sign in.
           </p>
         </div>
@@ -210,7 +210,7 @@ function AuthContent() {
         {step === 'EMAIL' && (
           <form onSubmit={handleSendOtp} className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-white mb-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-text-primary mb-1.5">
                 Email address
               </label>
               <input
@@ -221,7 +221,7 @@ function AuthContent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}
-                className="w-full bg-[#242424] border border-[#3F3F46] text-white rounded-md px-3 py-2 text-sm focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50"
+                className="w-full bg-bg-tertiary border border-border text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
               />
             </div>
 
@@ -235,10 +235,10 @@ function AuthContent() {
 
             <div className="relative py-4">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-[#52525B]"></div>
+                <div className="w-full border-t border-border-light"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-[#1A1A1A] text-[#A1A1AA]">or</span>
+                <span className="px-2 bg-bg-secondary text-text-secondary">or</span>
               </div>
             </div>
 
@@ -275,9 +275,9 @@ function AuthContent() {
         {step === 'OTP' && (
           <form onSubmit={handleVerifyOtp} className="space-y-6">
             <div className="text-center">
-              <p className="text-[#A1A1AA] text-sm mb-4">
+              <p className="text-text-secondary text-sm mb-4">
                 We sent a verification code to <br/>
-                <span className="text-white font-medium">{email}</span>
+                <span className="text-text-primary font-medium">{email}</span>
               </p>
 
               <div role="group" aria-label="8-digit code" className="flex justify-center gap-1 sm:gap-2 mb-2">
@@ -297,7 +297,7 @@ function AuthContent() {
                     onKeyDown={(e) => handleKeyDown(index, e)}
                     onPaste={handlePaste}
                     disabled={isLoading}
-                    className="flex-1 min-w-0 max-w-[44px] h-[52px] bg-[#242424] border border-[#3F3F46] rounded-md text-white text-xl text-center font-semibold focus:outline-none focus:border-orange focus:ring-1 focus:ring-orange disabled:opacity-50"
+                    className="flex-1 min-w-0 max-w-[44px] h-[52px] bg-bg-tertiary border border-border rounded-md text-text-primary text-xl text-center font-semibold focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
                   />
                 ))}
               </div>
@@ -316,13 +316,13 @@ function AuthContent() {
                 <button
                   type="button"
                   onClick={handleSendOtp}
-                  className="text-orange hover:underline"
+                  className="text-accent hover:underline"
                   disabled={isLoading}
                 >
                   Resend code
                 </button>
               ) : (
-                <p className="text-[#A1A1AA]">
+                <p className="text-text-secondary">
                   Didn&apos;t receive it? Resend in 00:{timer.toString().padStart(2, '0')}
                 </p>
               )}
@@ -330,7 +330,7 @@ function AuthContent() {
               <button
                 type="button"
                 onClick={() => setStep('EMAIL')}
-                className="text-[#A1A1AA] hover:text-white transition-colors"
+                className="text-text-secondary hover:text-text-primary transition-colors"
                 disabled={isLoading}
               >
                 ← Back / use different email
@@ -346,8 +346,8 @@ function AuthContent() {
 export default function AuthPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-[#121212]">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-orange"></div>
+      <div className="min-h-screen flex items-center justify-center bg-bg-primary">
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-accent"></div>
       </div>
     }>
       <AuthContent />

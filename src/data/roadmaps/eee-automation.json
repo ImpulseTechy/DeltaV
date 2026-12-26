@@ -2,6 +2,9 @@
   "id": "eee-automation",
   "title": "EEE Industrial Automation",
   "description": "From electrical basics, machines and switchgear to PLC, HMI, SCADA, drives and Industry 4.0, with hands-on lab exercises.",
+  "summary": "Machines, switchgear, PLC, SCADA and drives in one long path.",
+  "bestFor": ["eee"],
+  "replacedBy": "automation-engineer",
   "stages": [
     {
       "title": "Electrical basics",
@@ -31,7 +34,8 @@
     {
       "title": "PLC programming",
       "goal": "Replace relay wiring with a program.",
-      "topics": ["plc-fundamentals", "plc-hardware", "digital-inputs-outputs", "analog-inputs-outputs", "ladder-logic", "timers-counters"]
+      "topics": ["plc-fundamentals", "plc-hardware", "digital-inputs-outputs", "analog-inputs-outputs", "ladder-logic", "timers-counters"],
+      "skill": "plc"
     },
     {
       "title": "Control and safety",

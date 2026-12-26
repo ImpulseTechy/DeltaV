@@ -2,6 +2,8 @@
   "id": "iot-engineer",
   "title": "IoT Engineer",
   "description": "Build connected devices end to end: hardware, Wi-Fi, BLE and LoRa, MQTT, cloud, security and over-the-air updates.",
+  "summary": "Connect devices to the internet and the cloud.",
+  "bestFor": ["ece"],
   "stages": [
     {
       "title": "Build the device",

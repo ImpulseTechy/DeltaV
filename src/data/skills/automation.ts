@@ -169,7 +169,7 @@ export const automation: Topics = {
       ['What belongs in an I/O list?', 'Tag, address, description, signal type, device, normal state (NO/NC), location, cable or terminal, and drawing reference.'],
     ],
     lab: ['p30', 'p31'],
-    links: ['labPlcQuestions', 'automationNptel', 'openplc'],
+    links: ['siemensSce', 'labPlcQuestions', 'automationNptel', 'openplc'],
   },
   'digital-inputs-outputs': {
     title: 'Digital Inputs & Outputs', icon: 'zap', level: 'Beginner', hours: 6,
@@ -232,7 +232,7 @@ export const automation: Topics = {
       ['Relay or transistor output?', 'Relay for AC loads, mixed voltages and few operations. Transistor for fast or frequent DC switching.'],
     ],
     lab: ['p28', 'p29', 'p2', 'p31'],
-    links: ['labPlcNoHardware', 'codesysDocs', 'openplc'],
+    links: ['siemensSce', 'labPlcNoHardware', 'codesysDocs', 'openplc'],
   },
   'ladder-logic': {
     title: 'Ladder Logic', icon: 'code', level: 'Beginner', hours: 20,
@@ -253,7 +253,7 @@ export const automation: Topics = {
       ['Self-hold or SET/RESET?', 'Self-hold shows all conditions in one rung and drops out safely. SET/RESET suits memory across several places but must be handled carefully at restart.'],
     ],
     lab: ['p5', 'p32', 'p6', 'p8', 'p57', 'p20'],
-    links: ['ladderTutorial', 'plcSymbols', 'labPlcQuestions'],
+    links: ['schneiderMachineExpert', 'ladderTutorial', 'plcSymbols', 'labPlcQuestions'],
   },
   'timers-counters': {
     title: 'Timers & Counters', icon: 'gauge', level: 'Beginner', hours: 8,
@@ -274,7 +274,7 @@ export const automation: Topics = {
       ['The counter counts two for each part. Why?', 'The sensor sees the part twice (gap, edge or vibration), or the logic counts on more than one event. Filter the signal or adjust the sensor.'],
     ],
     lab: ['p10', 'p11', 'p13', 'p34', 'p38'],
-    links: ['ladderTutorial', 'plcopen', 'labPlcQuestions'],
+    links: ['schneiderPlcVideos', 'ladderTutorial', 'plcopen', 'labPlcQuestions'],
   },
   'structured-text': {
     title: 'Structured Text', icon: 'code', level: 'Intermediate', hours: 12,
@@ -295,7 +295,7 @@ export const automation: Topics = {
       ['Why did my FOR loop not wait between steps?', 'The whole loop runs within one scan. Use a state machine that advances once per scan or per event.'],
     ],
     lab: ['p59', 'p60', 'p37'],
-    links: ['stTutorial', 'codesysDocs', 'plcopen'],
+    links: ['abbAutomationBuilder', 'stTutorial', 'codesysDocs', 'plcopen'],
   },
   'pid-control': {
     title: 'PID Control', icon: 'activity', level: 'Intermediate', hours: 14,
@@ -317,7 +317,7 @@ export const automation: Topics = {
       ['When do you use on-off control?', 'When the process is slow and small swings do not matter, such as a room heater or a tank between two levels. It is simple and cheap.'],
     ],
     lab: ['p22', 'v21'],
-    links: ['pidVideo', 'automationNptel', 'feedbackBook'],
+    links: ['siemensPid', 'pidVideo', 'automationNptel', 'feedbackBook'],
   },
   'machine-safety': {
     title: 'Machine Safety', icon: 'shield', level: 'Advanced', hours: 14,
@@ -361,7 +361,7 @@ export const automation: Topics = {
       ['Should logic be written in the HMI?', 'No, except for display matters. Control logic belongs in the PLC, which keeps running when the screen is off.'],
     ],
     lab: ['p41'],
-    links: ['hmiArticle', 'ignitionCourse', 'codesysDocs'],
+    links: ['codesysScreens', 'hmiArticle', 'ignitionCourse', 'codesysDocs'],
   },
   'screen-design': {
     title: 'HMI Screen Design', icon: 'code', level: 'Intermediate', hours: 8,
@@ -445,7 +445,7 @@ export const automation: Topics = {
       ['How do you stop unauthorised changes of settings?', 'User levels with personal log-in, limits checked in the PLC, and a log of who changed what and when.'],
     ],
     lab: ['p41', 'p43', 'p44'],
-    links: ['hmiArticle', 'isa101', 'ignitionCourse'],
+    links: ['codesysScreens', 'hmiArticle', 'isa101', 'ignitionCourse'],
   },
   'scada-basics': {
     title: 'SCADA Basics', icon: 'cloud', level: 'Intermediate', hours: 10,

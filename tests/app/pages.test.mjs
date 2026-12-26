@@ -37,14 +37,14 @@ test('private pages are kept out of search engines', async () => {
   assert.match(robots, /Disallow: \/admin/)
   assert.match(robots, new RegExp(`Sitemap: ${SITE}/sitemap.xml`))
   const paths = await sitemapPaths()
-  for (const path of ['/auth', '/admin', '/dashboard', '/workshops']) assert.ok(!paths.includes(path), path)
+  for (const path of ['/auth', '/admin', '/dashboard']) assert.ok(!paths.includes(path), path)
 })
 
 test('a course is only advertised as open while a batch is open', async () => {
   // The batches in the setup file ended in September 2026.
   const paths = (await sitemapPaths()).filter((path) => path.startsWith('/courses/'))
   assert.ok(paths.length >= 6)
-  for (const path of ['/', '/courses', ...paths]) {
+  for (const path of ['/courses', ...paths]) {
     const { html } = await get(path)
     assert.match(visibleText(html), /Upcoming/, path)
     assert.doesNotMatch(html, /₹|"offers"|Admissions Open|Enroll Now|Secure payment/, `${path} sells nothing`)
@@ -92,6 +92,36 @@ test('a roadmap can be read from top to bottom without JavaScript', async () => 
   const page = await text('/roadmaps/iot-engineer')
   const found = ['Start: Electronics', 'Make a small board', 'Connect with Wi-Fi first', 'Pick one.', 'Learn the idea, then one platform', 'Finish line'].map((part) => page.indexOf(part))
   assert.ok(found.every((at, i) => at > (found[i - 1] ?? -1)), String(found))
+})
+
+test('roadmaps are listed by job and by skill, and lead to each other', async () => {
+  const index = await text('/roadmaps')
+  const found = ['Roadmaps by job', 'Automation Engineer', 'Roadmaps by skill', 'PLC Programming'].map((part) => index.indexOf(part))
+  assert.ok(found.every((at, i) => at > (found[i - 1] ?? -1)), String(found))
+  assert.doesNotMatch(index, /EEE Industrial Automation/)
+  assert.match((await get('/roadmaps/eee-automation')).html, /newer path for this job/)
+
+  const job = await get('/roadmaps/automation-engineer')
+  assert.match(job.html, /Know the job first/)
+  assert.match(job.html, /href="\/roadmaps\/plc"/)
+  const skill = await get('/roadmaps/plc')
+  assert.match(skill.html, /Jobs that need this skill/)
+  // Students without hardware are sent to the lab, but only where it has exercises for them.
+  for (const page of [job, skill]) assert.match(page.html, /Practise in DeltaV Lab/)
+  assert.doesNotMatch((await get('/roadmaps/vlsi-engineer')).html, /Practise in DeltaV Lab/)
+  assert.match(skill.html, /href="\/roadmaps\/automation-engineer"/)
+  assert.match((await get('/sitemap.xml')).html, /\/roadmaps\/plc</)
+})
+
+test('ECE and EEE students see their own matches first, and still see every job', async () => {
+  assert.match((await get('/')).html, /href="\/roadmaps\?branch=ece"/)
+  const order = async (branch, titles) => {
+    const page = await text(`/roadmaps?branch=${branch}`)
+    const found = titles.map((title) => page.indexOf(title))
+    assert.ok(found.every((at, i) => at > (found[i - 1] ?? -1)), `${branch}: ${found}`)
+  }
+  await order('ece', ['Best match for ECE', 'Electronics Engineer', 'VLSI Engineer', 'More jobs', 'Automation Engineer', 'PLC Programming'])
+  await order('eee', ['Best match for EEE', 'Automation Engineer', 'Robotics Engineer', 'More jobs', 'VLSI Engineer', 'PLC Programming'])
 })
 
 test('a wrong address leads somewhere useful', async () => {

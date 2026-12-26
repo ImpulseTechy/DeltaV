@@ -34,7 +34,7 @@ export default function SuggestRoadmapForm() {
 
   if (status === 'success') {
     return (
-      <div className="text-center py-4 text-orange font-body font-medium">
+      <div className="text-center py-4 text-accent font-body font-medium">
         Thanks! We&apos;ll build it when enough engineers request it.
       </div>
     )
@@ -49,7 +49,7 @@ export default function SuggestRoadmapForm() {
         onChange={(e) => setBranchName(e.target.value)}
         required
         disabled={status === 'loading'}
-        className="flex-grow bg-[#1A1A1A] border border-[#3F3F46] text-white rounded-md px-4 py-2 text-sm focus:outline-none focus:border-orange min-w-0"
+        className="flex-grow bg-bg-secondary border border-border text-text-primary rounded-md px-4 py-2 text-sm focus:outline-none focus:border-accent min-w-0"
       />
       <input
         type="email"
@@ -58,7 +58,7 @@ export default function SuggestRoadmapForm() {
         onChange={(e) => setEmail(e.target.value)}
         required
         disabled={status === 'loading'}
-        className="flex-grow bg-[#1A1A1A] border border-[#3F3F46] text-white rounded-md px-4 py-2 text-sm focus:outline-none focus:border-orange min-w-0"
+        className="flex-grow bg-bg-secondary border border-border text-text-primary rounded-md px-4 py-2 text-sm focus:outline-none focus:border-accent min-w-0"
       />
       <Button 
         type="submit" 

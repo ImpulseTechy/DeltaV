@@ -1,7 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
-import Image from 'next/image'
+import Logo from '@/components/ui/Logo'
 import { CONTACT_EMAIL, LAB_URL, SOCIAL_URLS } from '@/lib/site'
 
 const Instagram = (props: React.SVGProps<SVGSVGElement>) => (
@@ -62,25 +62,19 @@ const Youtube = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0D0D0D] border-t border-border py-12">
+    <footer className="bg-bg-primary border-t border-border py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Grid: 4 columns on desktop, 2 on mobile */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* Column 1: Brand details */}
           <div className="col-span-2 lg:col-span-1 flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-3 group w-fit">
-              <Image 
-                src="/logo-cropped.png" 
-                alt="Delta V Logo" 
-                width={299} 
-                height={179} 
-                className="h-7 w-auto object-contain"
-              />
-              <span className="font-display text-white text-xl tracking-[0.15em] font-semibold transition-colors group-hover:text-orange">
+              <Logo className="h-7" />
+              <span className="font-display text-text-primary text-xl tracking-[0.15em] font-semibold transition-colors group-hover:text-accent">
                 DELTA V
               </span>
             </Link>
-            <p className="font-display text-white text-[1.1rem] tracking-wide uppercase font-semibold">
+            <p className="font-display text-text-primary text-[1.1rem] tracking-wide uppercase font-semibold">
               Learn. Build. Launch.
             </p>
             <p className="font-body text-xs text-text-muted">
@@ -90,42 +84,42 @@ export default function Footer() {
 
           {/* Column 2: Platform Links */}
           <div className="flex flex-col gap-3">
-            <h2 className="font-mono text-xs text-orange uppercase tracking-wider font-semibold">
+            <h2 className="font-mono text-xs text-accent uppercase tracking-wider font-semibold">
               Platform
             </h2>
             <ul className="flex flex-col gap-2 font-body text-sm text-text-secondary">
               <li>
-                <Link href="/roadmaps" className="hover:text-white transition-colors">
+                <Link href="/roadmaps" className="hover:text-text-primary transition-colors">
                   Roadmaps
                 </Link>
               </li>
               <li>
-                <Link href="/topics" className="hover:text-white transition-colors">
+                <Link href="/topics" className="hover:text-text-primary transition-colors">
                   Topics
                 </Link>
               </li>
               <li>
-                <Link href="/interview-questions" className="hover:text-white transition-colors">
+                <Link href="/interview-questions" className="hover:text-text-primary transition-colors">
                   Interview Questions
                 </Link>
               </li>
               <li>
-                <Link href={LAB_URL} className="hover:text-white transition-colors">
+                <Link href={LAB_URL} className="hover:text-text-primary transition-colors">
                   DeltaV Lab
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="hover:text-white transition-colors">
+                <Link href="/courses" className="hover:text-text-primary transition-colors">
                   Courses
                 </Link>
               </li>
               <li>
-                <Link href="/workshops" className="hover:text-white transition-colors">
+                <Link href="/workshops" className="hover:text-text-primary transition-colors">
                   Workshops
                 </Link>
               </li>
               <li>
-                <Link href="/book-workshop" className="hover:text-white transition-colors">
+                <Link href="/book-workshop" className="hover:text-text-primary transition-colors">
                   Book a Workshop
                 </Link>
               </li>
@@ -134,22 +128,22 @@ export default function Footer() {
 
           {/* Column 3: Company Links */}
           <div className="flex flex-col gap-3">
-            <h2 className="font-mono text-xs text-orange uppercase tracking-wider font-semibold">
+            <h2 className="font-mono text-xs text-accent uppercase tracking-wider font-semibold">
               Company
             </h2>
             <ul className="flex flex-col gap-2 font-body text-sm text-text-secondary">
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-text-primary transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-text-primary transition-colors">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link href="/verify" className="hover:text-white transition-colors">
+                <Link href="/verify" className="hover:text-text-primary transition-colors">
                   Verify Certificate
                 </Link>
               </li>
@@ -158,7 +152,7 @@ export default function Footer() {
 
           {/* Column 4: Connect Links */}
           <div className="flex flex-col gap-3">
-            <h2 className="font-mono text-xs text-orange uppercase tracking-wider font-semibold">
+            <h2 className="font-mono text-xs text-accent uppercase tracking-wider font-semibold">
               Connect
             </h2>
             <div className="flex items-center gap-4 text-text-secondary mb-2">
@@ -166,7 +160,7 @@ export default function Footer() {
                 href={SOCIAL_URLS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-orange transition-colors"
+                className="hover:text-accent transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="w-5 h-5" />
@@ -175,7 +169,7 @@ export default function Footer() {
                 href={SOCIAL_URLS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-orange transition-colors"
+                className="hover:text-accent transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-5 h-5" />
@@ -184,7 +178,7 @@ export default function Footer() {
                 href={SOCIAL_URLS.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-orange transition-colors"
+                className="hover:text-accent transition-colors"
                 aria-label="YouTube"
               >
                 <Youtube className="w-5 h-5" />
@@ -192,9 +186,9 @@ export default function Footer() {
             </div>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="flex items-center gap-2 font-mono text-xs text-text-secondary hover:text-white transition-colors"
+              className="flex items-center gap-2 font-mono text-xs text-text-secondary hover:text-text-primary transition-colors"
             >
-              <Mail className="w-4 h-4 text-orange" />
+              <Mail className="w-4 h-4 text-accent" />
               {CONTACT_EMAIL}
             </a>
           </div>

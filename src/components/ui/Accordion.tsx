@@ -37,11 +37,11 @@ function AccordionItem({ title, content, isOpen, onClick }: AccordionItemProps) 
         onClick={onClick}
         aria-expanded={isOpen}
       >
-        <span className="font-body font-medium text-white text-base">{title}</span>
+        <span className="font-body font-medium text-text-primary text-base">{title}</span>
         <ChevronDown 
           className={clsx(
             "text-text-muted transition-transform duration-200", 
-            isOpen ? "transform rotate-180 text-orange" : ""
+            isOpen ? "transform rotate-180 text-accent" : ""
           )} 
         />
       </button>

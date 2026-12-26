@@ -18,7 +18,7 @@ export default function CohortsPage() {
     <div className="space-y-6">
       <AdminHeading title="Cohorts">
         Every batch, newest first. Open one to add class links, recordings and materials. New batches are added under{' '}
-        <Link href="/admin/courses" className="text-orange underline">Courses</Link>.
+        <Link href="/admin/courses" className="text-accent underline">Courses</Link>.
       </AdminHeading>
       <AdminTable<AdminCohort & { course: string }>
         rows={rows}
@@ -27,11 +27,11 @@ export default function CohortsPage() {
         error={error}
         empty="No batches yet."
         columns={[
-          { header: 'Course', cell: (r) => <><span className="block text-white">{r.course}</span><span className="font-mono text-xs text-[#A1A1AA]">{r.id}</span></> },
+          { header: 'Course', cell: (r) => <><span className="block text-text-primary">{r.course}</span><span className="font-mono text-xs text-text-secondary">{r.id}</span></> },
           { header: 'Dates', cell: (r) => `${formatDate(r.start_date)} – ${formatDate(r.end_date)}` },
           { header: 'Students', cell: (r) => `${r.enrolled}${r.seats ? ` / ${r.seats}` : ''}` },
           { header: 'Status', cell: (r) => STATUS[r.status] },
-          { header: 'Classroom', cell: (r) => <Link href={`/admin/cohorts/${encodeURIComponent(r.id)}`} className="text-orange hover:underline whitespace-nowrap">Manage →</Link> },
+          { header: 'Classroom', cell: (r) => <Link href={`/admin/cohorts/${encodeURIComponent(r.id)}`} className="text-accent hover:underline whitespace-nowrap">Manage →</Link> },
         ]}
       />
     </div>

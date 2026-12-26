@@ -1,46 +1,113 @@
 @import "tailwindcss";
 
-@config "../../tailwind.config.ts";
+/* `light:` classes apply in light mode only. */
+@custom-variant light (&:where([data-theme=light] *));
 
-/* Tailwind CSS v4 Theme Mapping */
+/* Every colour of the site, as it looks in dark mode. The light values are below. */
 @theme {
-  --color-bg-primary: #121212;
-  --color-bg-secondary: #1A1A1A;
+  --color-bg-primary: #121212;   /* the page */
+  --color-bg-secondary: #1A1A1A; /* cards and fields */
   --color-bg-tertiary: #242424;
-  
+  --color-bg-deep: #0D0D0D;      /* dashboard and admin menus */
+  --color-bg-panel: #18181B;
+  --color-bg-raised: #27272A;    /* small buttons, hovered rows */
+  --color-bg-raised-hover: #2C2C30;
+
+  /* Orange has two jobs: `orange` fills buttons, `accent` is for text, links, icons and lines. */
   --color-orange: #FF6B00;
   --color-orange-light: #FF8C3A;
+  --color-orange-dark: #E66000;
   --color-orange-dim: rgba(255, 107, 0, 0.12);
-  
+  --color-on-orange: #FFFFFF;
+  --color-accent: #FF6B00;
+  --color-accent-light: #FF8C3A;
+
   --color-text-primary: #FFFFFF;
+  --color-text-body: #D4D4D8;
   --color-text-secondary: #A1A1AA;
-  --color-text-muted: #8E8E98; /* readable (4.5:1) on every dark background above */
-  
+  --color-text-muted: #8E8E98;   /* readable (4.5:1) on every dark background above */
+  --color-text-faint: #71717A;   /* icons only */
+
   --color-border: #3F3F46;
   --color-border-light: #52525B;
+  --color-border-subtle: #27272A;
+
+  --color-success: #4ADE80;
+  --color-success-fill: #4ADE80;
+  --color-ok: #22C55E;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
 
   --font-display: var(--barlow-condensed), sans-serif;
   --font-body: var(--dm-sans), sans-serif;
   --font-mono: var(--jetbrains-mono), monospace;
 }
 
+/* Light mode. Text colours are at least 4.5:1 on the backgrounds they are used on. */
+:root[data-theme='light'] {
+  --color-bg-primary: #FAFAFA;
+  --color-bg-secondary: #FFFFFF;
+  --color-bg-tertiary: #F1F1F3;
+  --color-bg-deep: #FFFFFF;
+  --color-bg-panel: #F1F1F3;
+  --color-bg-raised: #E4E4E7;
+  --color-bg-raised-hover: #E4E4E7;
+
+  --color-on-orange: #18181B;
+  --color-accent: #B43E00;
+  --color-accent-light: #8A2F00;
+
+  --color-text-primary: #18181B;
+  --color-text-body: #3F3F46;
+  --color-text-secondary: #52525B;
+  --color-text-muted: #62626B;
+
+  --color-border: #D4D4D8;
+  --color-border-light: #A1A1AA;
+  --color-border-subtle: #E4E4E7;
+
+  --color-success: #166534;
+  --color-success-fill: #16A34A;
+  --color-ok: #166534;
+  --color-warning: #854D0E;
+  --color-danger: #B91C1C;
+
+  /* Tailwind's own colours, used for messages and labels. */
+  --color-red-200: #991B1B;
+  --color-red-400: #B91C1C;
+  --color-red-500: #B91C1C;
+  --color-yellow-400: #854D0E;
+  --color-yellow-500: #854D0E;
+  --color-green-400: #166534;
+  --color-green-500: #166534;
+  --color-emerald-400: #065F46;
+  --color-blue-400: #1D4ED8;
+  --color-zinc-400: #52525B;
+  --color-zinc-700: #A1A1AA;
+  --color-zinc-800: #D4D4D8;
+}
+
 /* In the base layer so Tailwind classes on an element always win over these defaults. */
 @layer base {
   html {
-    color-scheme: dark; /* dark date pickers, dropdowns and scrollbars */
+    color-scheme: dark; /* date pickers, dropdowns and scrollbars */
     scroll-padding-top: 5rem; /* anchor links stop below the fixed header */
   }
 
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
   body {
-    background-color: #121212;
-    color: #FFFFFF;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
     font-family: var(--dm-sans), sans-serif;
   }
 
   h1, h2, h3 {
     font-family: var(--barlow-condensed), sans-serif;
     font-weight: 600;
-    color: #FFFFFF;
+    color: var(--color-text-primary);
   }
 
   h1 {
@@ -59,14 +126,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid #FF6B00;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 }
 
-/* Custom scrollbar to keep layout clean and match premium dark theme */
+/* Custom scrollbar to keep layout clean and match the page */
 * {
-  scrollbar-color: #3F3F46 #121212;
+  scrollbar-color: var(--color-border) var(--color-bg-primary);
 }
 
 @supports not (scrollbar-color: auto) {
@@ -75,14 +142,14 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #121212;
+    background: var(--color-bg-primary);
   }
   ::-webkit-scrollbar-thumb {
-    background: #3F3F46;
+    background: var(--color-border);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #52525B;
+    background: var(--color-border-light);
   }
 }
 

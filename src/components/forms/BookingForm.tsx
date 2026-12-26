@@ -108,15 +108,15 @@ export default function BookingForm() {
   if (isSuccess) {
     return (
       <div className="flex flex-col items-center justify-center text-center py-16 px-4 bg-bg-secondary rounded-lg border border-border h-full min-h-[500px]">
-        <CheckCircle2 className="w-16 h-16 text-[#22c55e] mb-6" />
-        <h2 className="font-display font-bold text-white text-4xl mb-4">Request Received!</h2>
+        <CheckCircle2 className="w-16 h-16 text-ok mb-6" />
+        <h2 className="font-display font-bold text-text-primary text-4xl mb-4">Request Received!</h2>
         <p className="font-body text-text-secondary text-lg max-w-md mx-auto mb-8 leading-relaxed">
           {emailSent ? (
             <>We&apos;ve emailed you a confirmation. </>
           ) : (
             <>Your request is saved. </>
           )}
-          Our team will contact you at <span className="text-white">{submittedEmail}</span> within 48 hours with next steps.
+          Our team will contact you at <span className="text-text-primary">{submittedEmail}</span> within 48 hours with next steps.
         </p>
         <Button 
           variant="ghost" 
@@ -150,7 +150,7 @@ export default function BookingForm() {
             <input 
               {...field('contactName')} 
               placeholder="Prof. Meena Sharma"
-              className={`w-full bg-bg-secondary border ${errors.contactName ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.contactName ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             />
             {errors.contactName && <p id="contactName-error" className="text-red-500 text-xs font-body">{errors.contactName.message}</p>}
           </div>
@@ -160,7 +160,7 @@ export default function BookingForm() {
             <label htmlFor="designation" className="text-sm font-body text-text-secondary">Designation*</label>
             <select 
               {...field('designation')}
-              className={`w-full bg-bg-secondary border ${errors.designation ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.designation ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             >
               <option value="">Select Designation</option>
               <option value="TPO">TPO</option>
@@ -178,7 +178,7 @@ export default function BookingForm() {
             <input 
               {...field('collegeName')} 
               placeholder="Full college name"
-              className={`w-full bg-bg-secondary border ${errors.collegeName ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.collegeName ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             />
             {errors.collegeName && <p id="collegeName-error" className="text-red-500 text-xs font-body">{errors.collegeName.message}</p>}
           </div>
@@ -189,7 +189,7 @@ export default function BookingForm() {
             <input 
               {...field('collegeCity')} 
               placeholder="City"
-              className={`w-full bg-bg-secondary border ${errors.collegeCity ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.collegeCity ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             />
             {errors.collegeCity && <p id="collegeCity-error" className="text-red-500 text-xs font-body">{errors.collegeCity.message}</p>}
           </div>
@@ -199,7 +199,7 @@ export default function BookingForm() {
             <label htmlFor="collegeState" className="text-sm font-body text-text-secondary">State*</label>
             <select 
               {...field('collegeState')}
-              className={`w-full bg-bg-secondary border ${errors.collegeState ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.collegeState ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             >
               <option value="">Select State</option>
               {STATES.map(s => <option key={s} value={s}>{s}</option>)}
@@ -212,7 +212,7 @@ export default function BookingForm() {
             <label htmlFor="workshopTopic" className="text-sm font-body text-text-secondary">Workshop Topic*</label>
             <select 
               {...field('workshopTopic')}
-              className={`w-full bg-bg-secondary border ${errors.workshopTopic ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.workshopTopic ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             >
               <option value="">Select Topic</option>
               {TOPICS.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
@@ -227,7 +227,7 @@ export default function BookingForm() {
               type="email"
               {...field('officialEmail')} 
               placeholder="yourname@college.edu.in"
-              className={`w-full bg-bg-secondary border ${errors.officialEmail ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.officialEmail ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             />
             {errors.officialEmail && <p id="officialEmail-error" className="text-red-500 text-xs font-body">{errors.officialEmail.message}</p>}
           </div>
@@ -243,7 +243,7 @@ export default function BookingForm() {
                 type="tel"
                 {...field('whatsappNumber')} 
                 placeholder="10 digit number"
-                className={`w-full bg-bg-secondary border ${errors.whatsappNumber ? 'border-red-500' : 'border-border'} rounded-r px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+                className={`w-full bg-bg-secondary border ${errors.whatsappNumber ? 'border-red-500' : 'border-border'} rounded-r px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
               />
             </div>
             {errors.whatsappNumber && <p id="whatsappNumber-error" className="text-red-500 text-xs font-body">{errors.whatsappNumber.message}</p>}
@@ -255,7 +255,7 @@ export default function BookingForm() {
             <input 
               type="date"
               {...field('preferredDate')} 
-              className={`w-full bg-bg-secondary border ${errors.preferredDate ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.preferredDate ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             />
             {errors.preferredDate && <p id="preferredDate-error" className="text-red-500 text-xs font-body">{errors.preferredDate.message}</p>}
           </div>
@@ -266,7 +266,7 @@ export default function BookingForm() {
             <input 
               type="date"
               {...field('alternateDate')} 
-              className={`w-full bg-bg-secondary border ${errors.alternateDate ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.alternateDate ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             />
             {errors.alternateDate && <p id="alternateDate-error" className="text-red-500 text-xs font-body">{errors.alternateDate.message}</p>}
           </div>
@@ -276,7 +276,7 @@ export default function BookingForm() {
             <label htmlFor="expectedStudents" className="text-sm font-body text-text-secondary">Expected Students*</label>
             <select 
               {...field('expectedStudents')}
-              className={`w-full bg-bg-secondary border ${errors.expectedStudents ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.expectedStudents ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             >
               <option value="">Select Count</option>
               <option value="Under 30">Under 30</option>
@@ -296,18 +296,18 @@ export default function BookingForm() {
                   type="radio" 
                   value="On-Campus" 
                   {...register('venue')} 
-                  className="w-4 h-4 text-orange bg-bg-tertiary border-border focus:ring-orange/50 focus:ring-2"
+                  className="w-4 h-4 text-accent bg-bg-tertiary border-border focus:ring-accent/50 focus:ring-2"
                 />
-                <span className="text-white font-body text-sm">On-Campus</span>
+                <span className="text-text-primary font-body text-sm">On-Campus</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input 
                   type="radio" 
                   value="Online" 
                   {...register('venue')} 
-                  className="w-4 h-4 text-orange bg-bg-tertiary border-border focus:ring-orange/50 focus:ring-2"
+                  className="w-4 h-4 text-accent bg-bg-tertiary border-border focus:ring-accent/50 focus:ring-2"
                 />
-                <span className="text-white font-body text-sm">Online</span>
+                <span className="text-text-primary font-body text-sm">Online</span>
               </label>
             </div>
             {errors.venue && <p id="venue-error" className="text-red-500 text-xs font-body">{errors.venue.message}</p>}
@@ -320,7 +320,7 @@ export default function BookingForm() {
               {...field('additionalNotes')} 
               rows={4}
               placeholder="Any specific topics, student background, constraints..."
-              className={`w-full bg-bg-secondary border ${errors.additionalNotes ? 'border-red-500' : 'border-border'} rounded px-4 py-3 text-white font-body focus:outline-none focus:border-orange resize-none`}
+              className={`w-full bg-bg-secondary border ${errors.additionalNotes ? 'border-red-500' : 'border-border'} rounded px-4 py-3 text-text-primary font-body focus:outline-none focus:border-accent resize-none`}
             />
             {errors.additionalNotes && <p id="additionalNotes-error" className="text-red-500 text-xs font-body">{errors.additionalNotes.message}</p>}
           </div>
@@ -330,7 +330,7 @@ export default function BookingForm() {
             <label htmlFor="referralSource" className="text-sm font-body text-text-secondary">How did you hear about us?*</label>
             <select 
               {...field('referralSource')}
-              className={`w-full bg-bg-secondary border ${errors.referralSource ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-white font-body focus:outline-none focus:border-orange`}
+              className={`w-full bg-bg-secondary border ${errors.referralSource ? 'border-red-500' : 'border-border'} rounded px-4 py-2.5 text-text-primary font-body focus:outline-none focus:border-accent`}
             >
               <option value="">Select option</option>
               <option value="Instagram">Instagram</option>

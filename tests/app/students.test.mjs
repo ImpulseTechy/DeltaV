@@ -101,6 +101,25 @@ test('roadmap progress is saved, imported and shown', async () => {
   assert.match(visibleText((await get('/dashboard', asha)).html), /IoT Engineer 2 \/ \d+ steps done/)
 })
 
+test('a topic finished in one roadmap counts in every roadmap that has it', async () => {
+  const save = (roadmapSlug, status) => request('POST', '/api/roadmaps/progress', { user: bina, body: { roadmapSlug, nodeId: 'ladder-logic', status } })
+  const done = async (slug) => Number(visibleText((await get(`/roadmaps/${slug}`, bina)).html).match(/(\d+) of \d+ steps done/)?.[1] ?? 0)
+  const rows = () => sql(`select roadmap_slug, status from roadmap_progress where user_id = '${bina}' order by roadmap_slug`)
+
+  assert.equal((await save('plc', 'done')).status, 200)
+  assert.equal((await save('eee-automation', 'done')).status, 200)
+  assert.equal(await done('plc'), 1)
+  assert.equal(await done('automation-engineer'), 1)
+  assert.match(visibleText((await get('/dashboard', bina)).html), /PLC Programming 1 \/ \d+ steps done/)
+
+  // Unticking it in a third roadmap clears it everywhere, but never touches another student.
+  await sql(`insert into roadmap_progress (user_id, roadmap_slug, node_id, status) values ('${asha}', 'plc', 'ladder-logic', 'done')`)
+  assert.equal((await save('automation-engineer', 'in_progress')).status, 200)
+  assert.deepEqual([...new Set((await rows()).map((r) => r.status))], ['in_progress'])
+  assert.equal(await done('plc'), 0)
+  assert.deepEqual(await sql(`select status from roadmap_progress where user_id = '${asha}' and node_id = 'ladder-logic'`), [{ status: 'done' }])
+})
+
 test('the waitlist keeps one row per person and reports failures', async () => {
   const join = (email, courseId = 'vfd-motor-drives') => request('POST', '/api/waitlist', { body: { email, courseId } })
   assert.equal((await join(' Person@Example.test ')).status, 200)
