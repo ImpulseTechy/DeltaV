@@ -37,12 +37,13 @@ struct String : std::string {
   using std::string::string;
   String(const std::string &s) : std::string(s) {}
 };
-struct {
+struct SerialPort {
   void begin(long) {}
   void printf(const char *, ...) {}
   void println(const String &) {}
   void println(const char * = "") {}
-} inline Serial;
+};
+inline SerialPort Serial;
 
 enum { WL_CONNECTED = 3, WL_DISCONNECTED = 6, WIFI_STA = 1 };
 struct {

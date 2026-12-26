@@ -39,7 +39,7 @@ int main() {
   for (int i = 0; i < 5; i++) CHECK(darkest[i] - brightest[i] > 500);
   put(0.2, 0); run(3); CHECK(x == 0.2 && pins[PWMA] == 0);
   press(); CHECK(running); run(100); CHECK(running && worst < 0.03);        // more than 10 rounds
-  double driven = 100 * 0.3; CHECK(driven / (2 + 2 * M_PI * 0.2) > 9);
+  double driven = 100 * 0.3; CHECK(driven / (2 + 2 * 3.14159265358979 * 0.2) > 9);
   put(0.1, 0.015); run(0.5); run(0.6); CHECK(running && worst < 0.008);      // starts beside the line
   gap = true; put(0.2, 0); run(30); CHECK(running && worst < 0.05); gap = false;
   put(0.2, 0); run(1); lifted = true; run(1.1); CHECK(!running); run(1); CHECK(fabs(vl) < 0.01 && fabs(vr) < 0.01); lifted = false;
