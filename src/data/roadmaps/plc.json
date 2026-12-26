@@ -5,6 +5,11 @@
   "summary": "Program and wire the controller that runs factory machines.",
   "bestFor": ["eee"],
   "learnFirst": ["basic-electrical-engineering", "electrical-safety", "motor-starters", "industrial-sensors"],
+  "learnWith": [
+    { "label": "Videos", "link": "plcHindiCourse", "note": "52 free lessons. They cover stages 1 and 2, and scaling analog signals in stage 3." },
+    { "label": "Book", "link": "boltonPlc", "note": "By W. Bolton, 6th edition. It is a paid book, so check your college library first." },
+    { "label": "Software", "link": "tiaTrial", "note": "Download it only from Siemens. The link under video 8 goes to another website." }
+  ],
   "stages": [
     { "title": "Meet the PLC", "goal": "Know what is inside a PLC and connect real devices to it.", "topics": ["plc-programming", "digital-inputs-outputs"] },
     { "title": "Write ladder logic", "goal": "Program a machine that starts, stops, waits and counts.", "topics": ["ladder-logic", "timers-counters"] },

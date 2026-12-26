@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import RoadmapPath from '@/components/roadmaps/RoadmapPath'
+import { LINKS, type LinkId } from '@/data/skills/links'
 import KnowTheJob from '@/components/roadmaps/KnowTheJob'
 import LabNote from '@/components/roadmaps/LabNote'
 import { JOBS } from '@/data/jobs'
@@ -75,6 +76,10 @@ export default async function RoadmapSlugPage({ params }: Props) {
   const intro = JOBS[slug] ? <KnowTheJob job={JOBS[slug]} /> : data.kind === 'skill' && (
     <div className="mt-8 space-y-2 font-body text-[15px] leading-relaxed text-text-body">
       {data.learnFirst && <p><strong className="text-text-primary">Know these first:</strong> {links(data.learnFirst.map((id) => ({ href: `/topics/${id}`, title: getSkill(id)!.title })))}.</p>}
+      {data.learnWith?.map(({ label, link, note }) => {
+        const { title, url } = LINKS[link as LinkId]
+        return <p key={link}><strong className="text-text-primary">{label}:</strong> <a href={url} target="_blank" rel="noopener noreferrer" className="text-accent underline">{title}</a>. {note}</p>
+      })}
       {jobs.length > 0 && <p><strong className="text-text-primary">Jobs that need this skill:</strong> {links(jobs.map((r) => ({ href: `/roadmaps/${r.id}`, title: r.title })))}.</p>}
     </div>
   )

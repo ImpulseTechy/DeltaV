@@ -106,6 +106,7 @@ test('roadmaps are listed by job and by skill, and lead to each other', async ()
   assert.match(job.html, /href="\/roadmaps\/plc"/)
   const skill = await get('/roadmaps/plc')
   assert.match(skill.html, /Jobs that need this skill/)
+  for (const part of [/PLWfRiPDihlvO5EOtyE9vqKS8DB3Gwpy_1/, /W\. Bolton, 6th edition/, /only from Siemens/]) assert.match(skill.html, part)
   // Students without hardware are sent to the lab, but only where it has exercises for them.
   for (const page of [job, skill]) assert.match(page.html, /Practise in DeltaV Lab/)
   assert.doesNotMatch((await get('/roadmaps/vlsi-engineer')).html, /Practise in DeltaV Lab/)

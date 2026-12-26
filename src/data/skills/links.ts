@@ -9,6 +9,8 @@ const plcAcademy = (path: string, title: string): Resource => ({ kind: 'guide', 
 const ignition = (path: string, title: string): Resource => ({ kind: 'guide', title, source: 'Inductive Automation', url: `https://inductiveautomation.com/resources/article/${path}` })
 const labGuide = (path: string, title: string): Resource => ({ kind: 'guide', title, source: 'DeltaV Lab', url: `https://lab.deltav.in/resources/${path}/` })
 const interrupt = (path: string, title: string): Resource => ({ kind: 'guide', title, source: 'Interrupt blog', url: `https://interrupt.nordicsemi.com/blog/${path}` })
+/** Opens the lesson inside the playlist, so the next one follows. */
+const plcHindi = (video: string, title: string): Resource => ({ kind: 'video', title, source: 'Automation Community, in Hindi', url: `https://www.youtube.com/watch?v=${video}&list=PLWfRiPDihlvO5EOtyE9vqKS8DB3Gwpy_1` })
 const r = (kind: Resource['kind'], source: string, title: string, url: string): Resource => ({ kind, title, source, url })
 
 /** Outside resources, each opened and checked on 24 Dec 2026. Run `npm run check:links` to check again. */
@@ -208,6 +210,15 @@ export const LINKS = {
   codesysDocs: r('docs', 'CODESYS', 'CODESYS development system help', 'https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_start_page.html'),
   openplc: r('tool', 'Autonomy', 'OpenPLC: open-source PLC', 'https://autonomylogic.com/'),
   // Free, from the companies that make the equipment. Opened and checked on 26 Dec 2026.
+  tiaTrial: r('tool', 'Siemens', 'TIA Portal V20: 21-day trial with the PLC simulator (free Siemens account needed)', 'https://support.industry.siemens.com/cs/document/109963850/simatic-step-7-incl-safety-s7-plcsim-and-wincc-v20-trial-download?dti=0&lc=en-US'),
+  // The main PLC course and book, chosen on 26 Dec 2026. Lesson numbers and chapters come from the playlist and the publisher.
+  plcHindiCourse: r('video', 'Automation Community', 'Siemens TIA Portal course in Hindi', 'https://www.youtube.com/playlist?list=PLWfRiPDihlvO5EOtyE9vqKS8DB3Gwpy_1'),
+  plcHindiBasics: plcHindi('6iWgKCOPWO0', 'PLC basics and your first project (lessons 1 to 11)'),
+  plcHindiSinking: plcHindi('S1qSIoQ06Cs', 'Sinking and sourcing explained (lesson 5)'),
+  plcHindiLadder: plcHindi('6-ycdk5hDeU', 'Contacts, holding, interlocks and simulation (lessons 12 to 19)'),
+  plcHindiTimers: plcHindi('ns_jegMTkZw', 'Timers, counters and edges (lessons 20 to 31)'),
+  plcHindiScaling: plcHindi('C1rAF0Pcqp0', 'Scaling analog signals (lessons 48 and 49)'),
+  boltonPlc: r('book', 'W. Bolton, 6th edition', 'Programmable Logic Controllers', 'https://shop.elsevier.com/books/programmable-logic-controllers/bolton/978-0-12-802929-9'),
   siemensSce: r('course', 'Siemens SCE', 'PLC learning documents and projects (free Siemens account needed)', 'https://www.siemens.com/sce/documents'),
   siemensPid: r('video', 'Siemens', 'Simple PID commissioning (5 minutes)', 'https://www.youtube.com/watch?v=haww2NyllRc'),
   schneiderMachineExpert: r('tool', 'Schneider Electric', 'Machine Expert Basic: free PLC software with a simulator', 'https://www.se.com/in/en/download/document/MachineExpertBasicV1_4/'),

@@ -21,6 +21,8 @@ export type Topic = {
   qa: [question: string, answer: string][]
   lab?: LabId[]
   links: LinkId[]
+  /** Where the topic is covered in Bolton's Programmable Logic Controllers. */
+  bolton?: string
 }
 
 export type Topics = Record<string, Topic>
@@ -39,6 +41,10 @@ export function toSkill(id: string, t: Topic): Skill {
     exercises: t.practice,
     project: { title: t.project[0], description: t.project[1] },
     questions: t.qa.map(([question, answer]) => ({ question, answer })),
-    resources: [...(t.lab ?? []).map(labExercise), ...t.links.map((link) => LINKS[link])],
+    resources: [
+      ...(t.lab ?? []).map(labExercise),
+      ...t.links.map((link) => LINKS[link]),
+      ...(t.bolton ? [{ ...LINKS.boltonPlc, source: `${LINKS.boltonPlc.source}, ${t.bolton} (paid)` }] : []),
+    ],
   }
 }
