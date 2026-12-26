@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 
-const TYPES: Record<string, string> = { course: 'Course', workshop: 'Workshop', roadmap: 'Roadmap', topic: 'Topic', interview: 'Interview questions' }
+const TYPES: Record<string, string> = { course: 'Course', workshop: 'Workshop', roadmap: 'Roadmap', topic: 'Topic', project: 'Project', interview: 'Interview questions' }
 
 /** The picture shown when a link is shared on WhatsApp, Instagram or LinkedIn. */
 export async function GET(request: Request) {

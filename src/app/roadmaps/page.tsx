@@ -95,6 +95,12 @@ export default async function RoadmapsPage({ searchParams }: Props) {
         ))}
       </nav>
 
+      {!student?.branch && (
+        <p className="mt-4 font-body text-[15px] text-text-body">
+          Don’t know which job yet? <Link href="/find-your-roadmap" className="text-accent underline">Answer 5 short questions</Link>.
+        </p>
+      )}
+
       {student && (
         <aside aria-label="Picked for you" className="mt-8 rounded-xl border border-border bg-bg-secondary p-5 font-body text-[15px] leading-relaxed text-text-body">
           {student.branch || student.year ? (

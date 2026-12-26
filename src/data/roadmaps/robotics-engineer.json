@@ -4,6 +4,12 @@
   "description": "Make machines that move by themselves: motors, sensors, kinematics, control, ROS 2, SLAM and navigation.",
   "summary": "Build machines that sense and move by themselves.",
   "bestFor": ["eee"],
+  "learnWith": [
+    { "label": "ROS 2 videos", "link": "rosVideos", "note": "For stage 4." },
+    { "label": "Robot videos", "link": "robotVideos", "note": "For stages 2, 5 and 6. Some lessons use older ROS 2 versions, so check commands in the official tutorials." },
+    { "label": "Theory videos", "link": "modernRoboticsVideos", "note": "For stage 3." },
+    { "label": "Book", "link": "modernRobotics", "note": "Its authors offer a free PDF on this page." }
+  ],
   "stages": [
     {
       "title": "Foundations",
@@ -18,7 +24,8 @@
     {
       "title": "Control the motion",
       "goal": "Work out where the robot goes, and keep it on course.",
-      "topics": ["kinematics", "dynamics", "control-systems"]
+      "topics": ["kinematics", "dynamics", "control-systems"],
+      "projects": ["line-follower", "go-to-goal"]
     },
     {
       "title": "Robot software",
@@ -33,7 +40,8 @@
     {
       "title": "Drive itself",
       "goal": "Put it all together into a robot that decides for itself.",
-      "topics": ["navigation", "ai-for-robotics", "autonomous-systems"]
+      "topics": ["navigation", "ai-for-robotics", "autonomous-systems"],
+      "projects": ["patrol-robot"]
     }
   ],
   "connections": [

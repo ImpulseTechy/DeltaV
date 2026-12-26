@@ -424,7 +424,7 @@ export const electrical: Topics = {
       ['Can a single-phase supply run a three-phase motor through a VFD?', 'Yes, with a drive made for single-phase input, usually up to a few kilowatts. The output voltage is limited to about the input voltage, so a 230 V delta connection is needed.'],
     ],
     lab: ['v1', 'v2', 'v4', 'v6'],
-    links: ['abbDrivesVideos', 'powerElectronicsNptel', 'igbt', 'labControlWord'],
+    links: ['vfdHindi', 'abbDrivesVideos', 'powerElectronicsNptel', 'igbt', 'labControlWord'],
   },
   'motor-speed-control': {
     title: 'Motor Speed Control', icon: 'gauge', level: 'Intermediate', hours: 10,
@@ -488,7 +488,7 @@ export const electrical: Topics = {
       ['Terminals or fieldbus to control a drive?', 'Terminals are simple and easy to fault-find. A bus needs less wiring and gives current, speed and fault data, but depends on the network. Keep the safety stop hard-wired or on a certified safety protocol.'],
     ],
     lab: ['v1', 'v3', 'v11', 'v17', 'p21'],
-    links: ['abbDrivesVideos', 'labControlWord', 'powerElectronicsNptel', 'automationNptel'],
+    links: ['vfdHindi', 'abbDrivesVideos', 'labControlWord', 'powerElectronicsNptel', 'automationNptel'],
   },
   'servo-motors': {
     title: 'Servo Motors', icon: 'settings', level: 'Intermediate', hours: 12,

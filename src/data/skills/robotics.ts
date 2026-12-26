@@ -58,7 +58,7 @@ export const robotics: Topics = {
       ['Stepper or servo?', 'A stepper is simple, cheap and holds position at low speed without feedback. A servo uses feedback, gives torque at high speed and knows if it was pushed off position.'],
       ['Why does a DC motor draw less current as it speeds up?', 'Its rotation produces a back-EMF that opposes the supply, so less voltage remains to push current through the winding.'],
     ],
-    links: ['motorGuide', 'stepperGuide', 'electricMachinesMit'],
+    links: ['robotMotors', 'motorGuide', 'stepperGuide', 'electricMachinesMit'],
   },
   'kinematics': {
     title: 'Kinematics', icon: 'activity', level: 'Intermediate', hours: 25,
@@ -77,7 +77,7 @@ export const robotics: Topics = {
       ['What happens at a singularity?', 'The arm loses the ability to move in some direction, and very large joint speeds are needed near it. For a 2-link arm it happens when the arm is fully straight or folded.'],
       ['Why use homogeneous transforms?', 'They hold rotation and translation in one 4×4 matrix, so a chain of joints is just a product of matrices.'],
     ],
-    links: ['modernRobotics', 'roboticsNptel', 'linearAlgebraVideos'],
+    links: ['modernRoboticsVideos', 'modernRobotics', 'roboticsNptel', 'linearAlgebraVideos'],
   },
   'dynamics': {
     title: 'Dynamics', icon: 'activity', level: 'Advanced', hours: 25,
@@ -87,7 +87,7 @@ export const robotics: Topics = {
     points: [
       'For rotation: torque = inertia × angular acceleration.',
       'Holding torque for a horizontal arm = m·g·(distance to its centre of mass). 1 kg at 0.3 m needs 2.94 N·m.',
-      'Robot arm form: τ = M(q)·q̈ + C(q,q̇)·q̇ + g(q).',
+      'Robot arm form: τ = M(q)·a + C(q, v)·v + g(q), with joint angles q, speeds v and accelerations a.',
       'Inertia seen by the motor through a gearbox of ratio N is divided by N².',
     ],
     practice: ['Derive and simulate a simple pendulum, then add friction.', 'Calculate the shoulder torque of a 2-link arm stretched out, with a 0.5 kg payload.'],
@@ -96,7 +96,7 @@ export const robotics: Topics = {
       ['Newton-Euler or Lagrange?', 'Lagrange uses energy and gives neat closed equations for study. Newton-Euler passes forces link by link and is faster to compute, so it suits real-time control.'],
       ['What is gravity compensation?', 'Adding the calculated torque that holds the arm against gravity, so the feedback controller only has to deal with errors.'],
     ],
-    links: ['dynamicsMit', 'modernRobotics', 'manipulation'],
+    links: ['modernRoboticsVideos', 'dynamicsMit', 'modernRobotics', 'manipulation'],
   },
   'control-systems': {
     title: 'Control Systems & PID', icon: 'gauge', level: 'Intermediate', hours: 25,
@@ -136,7 +136,7 @@ export const robotics: Topics = {
       ['What replaced the ROS master in ROS 2?', 'Nothing central. Nodes discover each other through the DDS middleware, so there is no single point of failure.'],
       ['Topic, service or action for "drive to the kitchen"?', 'An action: it takes a long time, gives progress and can be cancelled.'],
     ],
-    links: ['ros2Tutorials', 'ros2Control'],
+    links: ['rosPublisher', 'ros2Tutorials', 'ros2Control'],
   },
   'computer-vision': {
     title: 'Computer Vision', icon: 'code', level: 'Intermediate', hours: 25,
@@ -175,7 +175,7 @@ export const robotics: Topics = {
       ['What is the sim-to-real gap?', 'Differences between simulated and real friction, delay, noise and lighting. Reduce it by measuring real values, adding noise and varying the conditions.'],
       ['Your simulated robot vibrates on the ground. Why?', 'Often unrealistic inertia, overlapping collision shapes, contact stiffness that is too high, or a time step that is too large.'],
     ],
-    links: ['gazebo', 'ros2Tutorials'],
+    links: ['rosGazebo', 'gazebo', 'ros2Tutorials'],
   },
   'state-estimation': {
     title: 'State Estimation', icon: 'activity', level: 'Advanced', hours: 20,
@@ -215,7 +215,7 @@ export const robotics: Topics = {
       ['What is the difference between SLAM and localisation?', 'Localisation finds the robot in a known map, for example with AMCL. SLAM builds the map and finds the position at the same time.'],
       ['Walls appear twice in the map. Why?', 'Odometry drift or a wrong sensor position in the transform tree, with no loop closure to correct it.'],
     ],
-    links: ['slamToolbox', 'pythonRobotics', 'nav2'],
+    links: ['robotSlam', 'slamToolbox', 'pythonRobotics', 'nav2'],
   },
   'navigation': {
     title: 'Path Planning & Navigation', icon: 'activity', level: 'Advanced', hours: 25,
@@ -234,7 +234,7 @@ export const robotics: Topics = {
       ['The robot refuses to pass a doorway that is wide enough. Why?', 'The inflation radius or footprint is too large, or the map shows the door narrower than it is.'],
       ['What are recovery behaviours?', 'Actions when no progress is possible: clear the costmap, wait, back up or spin, then plan again.'],
     ],
-    links: ['nav2', 'planningBook', 'pythonRobotics'],
+    links: ['robotNav', 'nav2', 'planningBook', 'pythonRobotics'],
   },
   'ai-for-robotics': {
     title: 'AI for Robotics', icon: 'bot', level: 'Advanced', hours: 30,

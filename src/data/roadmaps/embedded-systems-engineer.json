@@ -4,6 +4,13 @@
   "description": "Write firmware that works in real products: C, microcontroller peripherals, UART, SPI, I2C, CAN, FreeRTOS, bootloaders and embedded Linux.",
   "summary": "Write the code that runs inside electronic devices.",
   "bestFor": ["ece", "eee"],
+  "learnWith": [
+    { "label": "C videos", "link": "cHindi", "note": "For stage 1. Neso Academy has the same course in English." },
+    { "label": "STM32 videos", "link": "stm32Videos", "note": "For stages 3 and 4." },
+    { "label": "RTOS videos", "link": "rtosVideos", "note": "12 lessons for stage 6. They use an ESP32." },
+    { "label": "Book", "link": "makingEmbedded", "note": "By Elecia White, 2nd edition. It is a paid book, so check your college library first." },
+    { "label": "Software", "link": "cubeIde", "note": "No board yet? Start in the Wokwi simulator." }
+  ],
   "stages": [
     {
       "title": "Programming",
@@ -18,12 +25,14 @@
     {
       "title": "Use the chip",
       "goal": "Blink, time, react, measure, and find your own bugs.",
-      "topics": ["gpio", "timers", "interrupts", "adc-pwm", "debugging"]
+      "topics": ["gpio", "timers", "interrupts", "adc-pwm", "debugging"],
+      "projects": ["button-light"]
     },
     {
       "title": "Talk to other chips",
       "goal": "Connect sensors, displays and other boards.",
-      "topics": ["uart", "spi", "i2c", "can"]
+      "topics": ["uart", "spi", "i2c", "can"],
+      "projects": ["serial-logger"]
     },
     {
       "title": "Go deep on one chip",
@@ -34,7 +43,8 @@
     {
       "title": "Professional firmware",
       "goal": "Write fast, organised, low-power firmware.",
-      "topics": ["dma", "device-drivers", "freertos", "low-power-design"]
+      "topics": ["dma", "device-drivers", "freertos", "low-power-design"],
+      "projects": ["rtos-node"]
     },
     {
       "title": "Towards a product",

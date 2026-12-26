@@ -8,9 +8,12 @@ import { LINKS, type LinkId } from '@/data/skills/links'
 import KnowTheJob from '@/components/roadmaps/KnowTheJob'
 import LabNote from '@/components/roadmaps/LabNote'
 import { JOBS } from '@/data/jobs'
+import { projectSummary } from '@/data/projects'
 import { getSkill } from '@/data/skills/registry'
 import { ROADMAPS, getRoadmap, jobsUsing, labExerciseCount, roadmapSkills } from '@/lib/roadmaps/data'
+import { SHEET_IDS } from '@/lib/roadmaps/sheets'
 import { INTERVIEW_PAGES } from '@/lib/roadmaps/topicPages'
+import { NOTES_IDS } from '@/lib/notes/notes'
 import Breadcrumbs from '@/components/seo/Breadcrumbs'
 import { pageMetadata, shorten } from '@/lib/site'
 import { fromDbRows, type Progress } from '@/lib/roadmaps/progress'
@@ -73,15 +76,20 @@ export default async function RoadmapSlugPage({ params }: Props) {
   const links = (items: { href: string; title: string }[]) => items.map(({ href, title }, i) => (
     <React.Fragment key={href}>{i > 0 && ', '}<Link href={href} className="text-accent underline">{title}</Link></React.Fragment>
   ))
-  const intro = JOBS[slug] ? <KnowTheJob job={JOBS[slug]} /> : data.kind === 'skill' && (
-    <div className="mt-8 space-y-2 font-body text-[15px] leading-relaxed text-text-body">
-      {data.learnFirst && <p><strong className="text-text-primary">Know these first:</strong> {links(data.learnFirst.map((id) => ({ href: `/topics/${id}`, title: getSkill(id)!.title })))}.</p>}
-      {data.learnWith?.map(({ label, link, note }) => {
-        const { title, url } = LINKS[link as LinkId]
-        return <p key={link}><strong className="text-text-primary">{label}:</strong> <a href={url} target="_blank" rel="noopener noreferrer" className="text-accent underline">{title}</a>. {note}</p>
-      })}
-      {jobs.length > 0 && <p><strong className="text-text-primary">Jobs that need this skill:</strong> {links(jobs.map((r) => ({ href: `/roadmaps/${r.id}`, title: r.title })))}.</p>}
-    </div>
+  const intro = (
+    <>
+      {JOBS[slug] && <KnowTheJob job={JOBS[slug]} />}
+      {(data.learnFirst || data.learnWith || jobs.length > 0) && (
+        <div className="mt-8 space-y-2 font-body text-[15px] leading-relaxed text-text-body">
+          {data.learnFirst && <p><strong className="text-text-primary">Know these first:</strong> {links(data.learnFirst.map((id) => ({ href: `/topics/${id}`, title: getSkill(id)!.title })))}.</p>}
+          {data.learnWith?.map(({ label, link, note }) => {
+            const { title, url } = LINKS[link as LinkId]
+            return <p key={link}><strong className="text-text-primary">{label}:</strong> <a href={url} target="_blank" rel="noopener noreferrer" className="text-accent underline">{title}</a>. {note}</p>
+          })}
+          {jobs.length > 0 && <p><strong className="text-text-primary">Jobs that need this skill:</strong> {links(jobs.map((r) => ({ href: `/roadmaps/${r.id}`, title: r.title })))}.</p>}
+        </div>
+      )}
+    </>
   )
 
   const newer = getRoadmap(data.replacedBy)
@@ -94,6 +102,7 @@ export default async function RoadmapSlugPage({ params }: Props) {
       key={slug}
       roadmap={data}
       skills={roadmapSkills(data)}
+      projects={data.stages.flatMap((s) => s.projects ?? []).map(projectSummary)}
       savedProgress={savedProgress}
       userLoggedIn={!!userId}
       breadcrumbs={<Breadcrumbs items={[
@@ -104,7 +113,13 @@ export default async function RoadmapSlugPage({ params }: Props) {
           There is a newer path for this job: <Link href={`/roadmaps/${newer.id}`} className="text-accent underline">{newer.title}</Link>. A topic you finish in one is ticked in both.
         </p>
       )}{intro}{labs >= 10 && <LabNote exercises={labs} />}</>}
-      interviewHref={interview ? `/interview-questions/${interview}` : '/interview-questions'}
+      getReady={[
+        { title: 'Put your best project online', text: 'A README template and a short GitHub guide', href: '/templates' },
+        { title: 'Write your resume', text: 'A one-page template with projects first', href: '/templates' },
+        ...(NOTES_IDS.includes(slug) ? [{ title: 'Revise with the short notes', text: 'Facts and formulas on a few pages, as a PDF', href: `/notes/${slug}` }] : []),
+        { title: 'Practise the interview questions', text: 'Say each answer aloud before you read ours', href: interview ? `/interview-questions/${interview}` : '/interview-questions' },
+        ...(SHEET_IDS.includes(slug) ? [{ title: 'The night before', text: 'Two pages: facts, drawings, a program and a fault', href: `/night-before/${slug}` }] : []),
+      ]}
     />
   )
 }

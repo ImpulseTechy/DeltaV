@@ -300,7 +300,7 @@ export const automation: Topics = {
       ['Why did my FOR loop not wait between steps?', 'The whole loop runs within one scan. Use a state machine that advances once per scan or per event.'],
     ],
     lab: ['p59', 'p60', 'p37'],
-    links: ['abbAutomationBuilder', 'stTutorial', 'codesysDocs', 'plcopen'],
+    links: ['stVideos', 'abbAutomationBuilder', 'stTutorial', 'codesysDocs', 'plcopen'],
     bolton: 'chapter 6',
   },
   'pid-control': {
@@ -323,7 +323,7 @@ export const automation: Topics = {
       ['When do you use on-off control?', 'When the process is slow and small swings do not matter, such as a room heater or a tank between two levels. It is simple and cheap.'],
     ],
     lab: ['p22', 'v21'],
-    links: ['siemensPid', 'pidVideo', 'automationNptel', 'feedbackBook'],
+    links: ['pidHindi', 'siemensPid', 'pidVideo', 'automationNptel', 'feedbackBook'],
     bolton: 'chapter 12',
   },
   'machine-safety': {
@@ -346,7 +346,7 @@ export const automation: Topics = {
       ['Is an emergency stop a replacement for a guard?', 'No. It is an additional measure that needs somebody to react. Guards and safeguarding prevent the injury in the first place.'],
     ],
     lab: ['p9', 'p47'],
-    links: ['plcopen', 'loto', 'hseElectrical'],
+    links: ['safebook', 'plcopen', 'loto', 'hseElectrical'],
     bolton: 'chapter 13',
   },
 
@@ -369,7 +369,7 @@ export const automation: Topics = {
       ['Should logic be written in the HMI?', 'No, except for display matters. Control logic belongs in the PLC, which keeps running when the screen is off.'],
     ],
     lab: ['p41'],
-    links: ['codesysScreens', 'hmiArticle', 'ignitionCourse', 'codesysDocs'],
+    links: ['hmiHindi', 'codesysScreens', 'hmiArticle', 'ignitionCourse', 'codesysDocs'],
   },
   'screen-design': {
     title: 'HMI Screen Design', icon: 'code', level: 'Intermediate', hours: 8,
@@ -432,7 +432,7 @@ export const automation: Topics = {
       ['What is the difference between acknowledging and resetting an alarm?', 'Acknowledging says "I have seen it". Resetting clears the latched fault, which is possible only after the cause is gone.'],
     ],
     lab: ['p44', 'p43'],
-    links: ['isa18', 'isa88', 'ignitionCourse'],
+    links: ['hmiAlarms', 'isa18', 'isa88', 'ignitionCourse'],
   },
   'hmi': {
     title: 'HMI Design', icon: 'code', level: 'Intermediate', hours: 14,
@@ -453,7 +453,7 @@ export const automation: Topics = {
       ['How do you stop unauthorised changes of settings?', 'User levels with personal log-in, limits checked in the PLC, and a log of who changed what and when.'],
     ],
     lab: ['p41', 'p43', 'p44'],
-    links: ['codesysScreens', 'hmiArticle', 'isa101', 'ignitionCourse'],
+    links: ['hmiHindi', 'codesysScreens', 'hmiArticle', 'isa101', 'ignitionCourse'],
   },
   'scada-basics': {
     title: 'SCADA Basics', icon: 'cloud', level: 'Intermediate', hours: 10,
@@ -600,7 +600,7 @@ export const automation: Topics = {
       ['Values are correct but shifted by one register. Why?', 'The manual counts from 1 and the protocol from 0. Subtract one from the register number.'],
     ],
     lab: ['p45', 'p46', 'p63'],
-    links: ['simplyModbus', 'modbusSpecs', 'pymodbus'],
+    links: ['modbusHindi', 'simplyModbus', 'modbusSpecs', 'pymodbus'],
   },
   'modbus-tcp': {
     title: 'Modbus TCP', icon: 'message-square', level: 'Intermediate', hours: 6,
@@ -642,7 +642,7 @@ export const automation: Topics = {
       ['How long does it take to poll 20 devices?', 'Add request, device delay, reply and pause for each. At 9600 baud with 10 registers it is about 50–100 ms per device, so 1–2 s in total.'],
     ],
     lab: ['p45', 'p46', 'p58', 'p63'],
-    links: ['simplyModbus', 'modbusSpecs', 'rs485Guide'],
+    links: ['modbusHindi', 'simplyModbus', 'modbusSpecs', 'rs485Guide'],
   },
   'profibus': {
     title: 'PROFIBUS', icon: 'message-square', level: 'Intermediate', hours: 6,

@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { ArrowRight, Check, ChevronDown, ChevronRight, Flag } from 'lucide-react'
 import { clsx } from 'clsx'
 
+import ProjectCard, { type ProjectSummary } from './ProjectCard'
 import SkillPanel from './SkillPanel'
 import RoadmapArt from '@/components/art/RoadmapArt'
 import Modal from '@/components/ui/Modal'
@@ -22,13 +23,16 @@ interface RoadmapPathProps {
   roadmap: CareerPath
   /** The content of this roadmap's topics. */
   skills: Skill[]
+  /** The projects its stages name. */
+  projects: ProjectSummary[]
   /** The signed-in student's progress from their account. */
   savedProgress: Progress
   userLoggedIn: boolean
   breadcrumbs: React.ReactNode
   /** Shown before the path: what the job is, or what to know first. */
   intro?: React.ReactNode
-  interviewHref: string
+  /** What to do after the last stage, in order. */
+  getReady: { title: string; text: string; href: string }[]
 }
 
 const rowId = (topicId: string) => `topic-${topicId}`
@@ -38,7 +42,7 @@ const has = (stage: RoadmapStage, id: string) => stage.topics.includes(id) || !!
  * A roadmap as one path from top to bottom: numbered stages, each with its topics in order.
  * Anyone, search engines included, sees the path. Opening or ticking a topic needs an account.
  */
-export default function RoadmapPath({ roadmap, skills, savedProgress, userLoggedIn, breadcrumbs, intro, interviewHref }: RoadmapPathProps) {
+export default function RoadmapPath({ roadmap, skills, projects, savedProgress, userLoggedIn, breadcrumbs, intro, getReady }: RoadmapPathProps) {
   const router = useRouter()
   const { toast } = useToast()
   const [progress, setProgress] = useState<Progress>(savedProgress)
@@ -211,6 +215,7 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
               <p className="mt-3 font-body text-sm text-white/70">
                 {roadmap.stages.length} stages · {steps.total} steps · about {hours} hours of study and practice
                 {' '}({months} months at 10 hours a week)
+                {projects.length > 0 && `. The ${projects.length} projects add about ${projects.reduce((sum, p) => sum + p.hours, 0)} hours.`}
               </p>
             </div>
             <RoadmapArt id={roadmap.id} className="hidden w-44 sm:block" />
@@ -277,6 +282,15 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
 
                   {stage.topics.length > 0 && <ul className="mt-5 space-y-3">{stage.topics.map(topicRow)}</ul>}
 
+                  {stage.projects && (
+                    <div className="mt-5">
+                      <h3 className="mb-3 font-body text-[15px] font-semibold text-text-primary">Now build {stage.projects.length > 1 ? 'these' : 'this'}</h3>
+                      <ul className="space-y-3">
+                        {projects.filter(({ id }) => stage.projects?.includes(id)).map((project) => <li key={project.id}><ProjectCard {...project} /></li>)}
+                      </ul>
+                    </div>
+                  )}
+
                   {stage.skill && (
                     <p className="mt-4 font-body text-sm leading-relaxed text-text-secondary">
                       Only want this skill? <Link href={`/roadmaps/${stage.skill}`} className="text-accent underline">Follow its own roadmap</Link>. A topic you finish in one is ticked in both.
@@ -299,12 +313,22 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
             <span aria-hidden="true" className={clsx('shrink-0 w-10 h-10 rounded-full flex items-center justify-center', next ? 'bg-border text-text-primary' : 'bg-success-fill text-black')}>
               <Flag className="w-5 h-5" />
             </span>
-            <div>
-              <h2 className="font-display text-xl font-semibold leading-10 text-text-primary">{next ? 'Finish line' : 'You finished this roadmap!'}</h2>
-              <p className="font-body text-[15px] leading-relaxed text-text-body">
-                Choose your best project from the topics above, put it on GitHub and on your resume, and practise the{' '}
-                <Link href={interviewHref} className="text-accent underline">interview questions</Link>.
-              </p>
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-xl font-semibold leading-10 text-text-primary">{next ? 'Finish line: get ready to apply' : 'You finished this roadmap!'}</h2>
+              <p className="font-body text-[15px] leading-relaxed text-text-body">Do these in order. Everything is free.</p>
+              <ol className="mt-4 divide-y divide-border rounded-xl border border-border bg-bg-secondary">
+                {getReady.map(({ title, text, href }) => (
+                  <li key={title}>
+                    <Link href={href} prefetch={false} className="group flex items-center gap-4 px-4 py-3.5 sm:px-5">
+                      <span className="min-w-0 flex-1 font-body text-[15px] leading-relaxed">
+                        <span className="block font-semibold text-text-primary">{title}</span>
+                        <span className="block text-text-secondary">{text}</span>
+                      </span>
+                      <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-text-faint transition group-hover:translate-x-0.5 group-hover:text-accent" />
+                    </Link>
+                  </li>
+                ))}
+              </ol>
             </div>
           </li>
         </ol>

@@ -40,7 +40,7 @@ export const pcb: Topics = {
       ['What does the electrical rules check find, and what does it miss?', 'It finds unconnected pins, outputs tied together and missing power sources. It cannot know whether a value, a part or the idea itself is wrong.'],
       ['What do you look for in a schematic review?', 'Power pins and decoupling, pull-ups, reset and boot pins, connector pinout, voltage levels, protection, part ratings, and test points.'],
     ],
-    links: ['kicadSchematic', 'kicadStart'],
+    links: ['kicadVideos', 'kicadSchematic', 'kicadStart'],
   },
   'kicad': {
     title: 'KiCad', icon: 'cpu', level: 'Beginner', hours: 20,
@@ -60,7 +60,7 @@ export const pcb: Topics = {
       ['Which tool should a beginner learn?', 'KiCad: free, complete and without limits. The ideas carry over to Altium, where only the commands differ.'],
       ['Your copper zone is missing in the Gerber files. Why?', 'The zones were not refilled after the last change, or the zone has no net or the wrong layer. Refill, run the check, and export again.'],
     ],
-    links: ['kicadStart', 'kicadPcb', 'kicadSchematic'],
+    links: ['kicadVideos', 'kicadStart', 'kicadPcb', 'kicadSchematic'],
   },
   'altium-designer': {
     title: 'Altium Designer', icon: 'cpu', level: 'Intermediate', hours: 25,
@@ -120,7 +120,7 @@ export const pcb: Topics = {
       ['How do you check a new footprint?', 'Compare pin numbers, pitch, pad size and outline with the datasheet, check the view direction, look at it with the 3D model, and print it 1:1 with the part.'],
       ['Why does a QFN have thermal vias under it?', 'They carry heat from the exposed pad to the ground plane. Keep them small, or have them filled, so that solder does not run through.'],
     ],
-    links: ['kicadPcb', 'ipc', 'easyedaPro'],
+    links: ['kicadVideos', 'kicadPcb', 'ipc', 'easyedaPro'],
   },
   'pcb-rules': {
     title: 'Design Rules', icon: 'settings', level: 'Intermediate', hours: 8,
@@ -161,7 +161,7 @@ export const pcb: Topics = {
       ['Should a ground plane be split between analog and digital?', 'Usually not. Use one solid plane and separate the circuits by placement. A split forces return currents around the gap and often makes noise worse.'],
       ['What do you route first?', 'Critical nets: switching power loops, clocks, high-speed pairs and sensitive analog signals. Then power, and simple signals last.'],
     ],
-    links: ['kicadPcb', 'tiEmi', 'pcbBasics'],
+    links: ['philsLab', 'kicadPcb', 'tiEmi', 'pcbBasics'],
   },
   'stackup-impedance': {
     title: 'Stack-up & Impedance', icon: 'settings', level: 'Advanced', hours: 10,
@@ -202,7 +202,7 @@ export const pcb: Topics = {
       ['Why use several capacitors for one chip?', 'To cover a wide frequency range and lower the inductance by placing them in parallel. Today several equal small ceramics close to the pins often work better than many values.'],
       ['What is anti-resonance?', 'A peak in impedance between two capacitors, where one is already inductive and the other still capacitive. Some series resistance (ESR) damps it.'],
     ],
-    links: ['adiDecoupling', 'saturn', 'oscilloscope'],
+    links: ['bogatin', 'adiDecoupling', 'saturn', 'oscilloscope'],
   },
   'signal-integrity': {
     title: 'Signal Integrity', icon: 'activity', level: 'Advanced', hours: 18,
@@ -223,7 +223,7 @@ export const pcb: Topics = {
       ['Where do you place a series termination resistor?', 'As close as possible to the driver, so that driver and resistor together match the line. The reflection from the far end is then absorbed on return.'],
       ['Which matters more: clock frequency or rise time?', 'Rise time. A slow clock with very fast edges still contains high frequencies and can ring and radiate.'],
     ],
-    links: ['saturn', 'altiumStackup', 'tiEmi'],
+    links: ['bogatin', 'saturn', 'altiumStackup', 'tiEmi'],
   },
   'emi-emc': {
     title: 'EMI & EMC', icon: 'shield', level: 'Advanced', hours: 18,

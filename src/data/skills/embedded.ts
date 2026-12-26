@@ -18,7 +18,7 @@ export const embedded: Topics = {
       ['What is the difference between const char *p and char * const p?', 'In the first, the characters cannot be changed through p but p can move. In the second, p always points to the same place but the characters can be changed.'],
       ['What does static mean?', 'Inside a function, the variable keeps its value between calls. At file level, the variable or function is visible only in that file.'],
     ],
-    links: ['beejC', 'onlineC', 'gdb'],
+    links: ['cHindi', 'beejC', 'onlineC', 'gdb'],
   },
   'version-control': {
     title: 'Git & Version Control', icon: 'code', level: 'Beginner', hours: 8,
@@ -94,7 +94,7 @@ export const embedded: Topics = {
       ['What happens between reset and main()?', 'The CPU loads the stack pointer and reset vector, start-up code sets up the clock and memory (.data and .bss), then main() is called.'],
       ['How do you choose a microcontroller?', 'List peripherals, pins, memory, power budget, voltage, temperature range, tool support, price and availability. Then add margin on flash and RAM for later features.'],
     ],
-    links: ['microprocessorsNptel', 'wokwi', 'bareMetal'],
+    links: ['stm32Blink', 'microprocessorsNptel', 'wokwi', 'bareMetal'],
   },
   'avr': {
     title: 'AVR (Arduino Uno)', icon: 'microchip', level: 'Beginner', hours: 15,
@@ -151,7 +151,7 @@ export const embedded: Topics = {
       ['HAL_Delay hangs inside an interrupt. Why?', 'It waits for the SysTick interrupt to count. If your interrupt has the same or higher urgency than SysTick, the tick never runs.'],
       ['Your peripheral registers do not change when written. First check?', 'Whether the peripheral clock is enabled in RCC, then whether the peripheral is held in reset.'],
     ],
-    links: ['stm32Steps', 'bareMetal', 'wokwi'],
+    links: ['stm32Videos', 'stm32Steps', 'bareMetal', 'wokwi'],
   },
   'esp32': {
     title: 'ESP32', icon: 'wifi', level: 'Beginner', hours: 20,
@@ -171,7 +171,7 @@ export const embedded: Topics = {
       ['The ESP32 resets whenever Wi-Fi starts. Why?', 'Most likely a supply dip from the transmit current. Use a regulator rated for at least 500 mA, short wires and a bulk capacitor near the module.'],
       ['How do you use both cores?', 'ESP-IDF runs FreeRTOS on both. Create tasks with xTaskCreatePinnedToCore, for example Wi-Fi on core 0 and your control loop on core 1.'],
     ],
-    links: ['espStart', 'espPeripherals', 'wokwi'],
+    links: ['esp32Videos', 'espStart', 'espPeripherals', 'wokwi'],
   },
   'gpio': {
     title: 'GPIO', icon: 'microchip', level: 'Beginner', hours: 8,
@@ -190,7 +190,7 @@ export const embedded: Topics = {
       ['Push-pull or open-drain?', 'Push-pull drives both high and low and is faster. Open-drain only pulls low, so several outputs can share a wire and the bus can sit at a different voltage.'],
       ['Why is a button usually wired to ground with a pull-up?', 'Many chips have internal pull-ups, so no extra part is needed. The pin reads 1 when idle and 0 when pressed.'],
     ],
-    links: ['pullUps', 'wokwi', 'espPeripherals'],
+    links: ['stm32Blink', 'pullUps', 'wokwi', 'espPeripherals'],
   },
   'timers': {
     title: 'Timers', icon: 'gauge', level: 'Intermediate', hours: 12,
@@ -209,7 +209,7 @@ export const embedded: Topics = {
       ['Why add one to the prescaler and period?', 'The counter counts from 0 up to the register value, so N in the register means N + 1 counts.'],
       ['How do you blink an LED without delay()?', 'Save the time of the last change and, on each pass through the loop, check whether the interval has passed. The CPU stays free for other work.'],
     ],
-    links: ['espPeripherals', 'stm32Steps', 'wokwi'],
+    links: ['stm32Timers', 'espPeripherals', 'stm32Steps', 'wokwi'],
   },
   'interrupts': {
     title: 'Interrupts', icon: 'zap', level: 'Intermediate', hours: 12,
@@ -248,7 +248,7 @@ export const embedded: Topics = {
       ['Your ADC reading jumps about. What do you check?', 'Reference and supply noise, source resistance and sampling time, grounding, and long unshielded wires. Then add an RC filter and averaging.'],
       ['Why drive a motor at 20 kHz rather than 1 kHz?', 'It is above hearing, and the motor current is smoother. The cost is higher switching loss in the driver.'],
     ],
-    links: ['adcGuide', 'pwmGuide', 'espPeripherals'],
+    links: ['stm32Adc', 'adcGuide', 'pwmGuide', 'espPeripherals'],
   },
   'uart': {
     title: 'UART', icon: 'message-square', level: 'Beginner', hours: 6,
@@ -267,7 +267,7 @@ export const embedded: Topics = {
       ['You see random characters on the terminal. Why?', 'Usually a baud-rate mismatch, a wrong system clock, swapped logic levels or a missing common ground.'],
       ['How does the receiver find the start of a byte without a clock?', 'The line idles high. A falling edge marks the start bit, and the receiver then samples the middle of each bit from its own timer.'],
     ],
-    links: ['serialGuide', 'wokwi', 'sigrok'],
+    links: ['stm32Uart', 'serialGuide', 'wokwi', 'sigrok'],
   },
   'spi': {
     title: 'SPI', icon: 'message-square', level: 'Intermediate', hours: 6,
@@ -286,7 +286,7 @@ export const embedded: Topics = {
       ['SPI or I2C?', 'SPI is faster, simpler and full duplex but uses more pins and has no acknowledge. I2C needs only two wires for many devices but is slower and needs pull-ups.'],
       ['Every read returns 0xFF. What do you check?', 'Chip select, the MISO connection, power, clock mode and clock speed. 0xFF usually means nothing is driving MISO.'],
     ],
-    links: ['spiGuide', 'espPeripherals', 'sigrok'],
+    links: ['stm32Spi', 'spiGuide', 'espPeripherals', 'sigrok'],
   },
   'i2c': {
     title: 'I2C', icon: 'message-square', level: 'Intermediate', hours: 8,
@@ -306,7 +306,7 @@ export const embedded: Topics = {
       ['Two sensors have the same address. What are your options?', 'Change an address pin, use a second I2C bus, or add a multiplexer such as the TCA9548A.'],
       ['SDA is stuck low after a reset. Why, and how do you fix it?', 'A device was interrupted while sending a 0 and still waits for clocks. Send up to nine clock pulses on SCL, then a stop condition.'],
     ],
-    links: ['i2cGuide', 'i2cSpec', 'wokwi'],
+    links: ['stm32I2c', 'i2cGuide', 'i2cSpec', 'wokwi'],
   },
   'can': {
     title: 'CAN Bus', icon: 'message-square', level: 'Intermediate', hours: 14,
@@ -364,7 +364,7 @@ export const embedded: Topics = {
       ['The code works in debug builds but fails in release. Why?', 'Optimisation exposes a missing volatile, uninitialised variables, timing assumptions or undefined behaviour.'],
       ['How do you approach a fault that appears once a day?', 'Record evidence first: reset cause, counters and a small log in retained memory. Then raise its frequency by stressing temperature, supply or load, and change one thing at a time.'],
     ],
-    links: ['hardfault', 'gdb', 'openocd'],
+    links: ['stm32Debug', 'hardfault', 'gdb', 'openocd'],
   },
   'device-drivers': {
     title: 'Device Drivers', icon: 'code', level: 'Advanced', hours: 20,

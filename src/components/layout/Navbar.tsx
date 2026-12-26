@@ -62,7 +62,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed top-0 left-0 w-full bg-bg-secondary border-b border-border z-50">
+    <header className="print:hidden fixed top-0 left-0 w-full bg-bg-secondary border-b border-border z-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center h-16">
           {/* Left: Brand Logo */}

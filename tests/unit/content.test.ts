@@ -45,7 +45,7 @@ test('skills and jobs point at each other', () => {
   }
   for (const [slug, job] of Object.entries(JOBS)) {
     assert.equal(getRoadmap(slug)?.kind, 'job', slug)
-    assert.ok(job.source.url.startsWith('https://') && job.source.checked, slug)
+    assert.ok(job.sources.length > 0 && job.sources.every(({ url }) => url.startsWith('https://')), slug)
   }
 })
 

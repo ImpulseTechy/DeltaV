@@ -11,6 +11,13 @@ const labGuide = (path: string, title: string): Resource => ({ kind: 'guide', ti
 const interrupt = (path: string, title: string): Resource => ({ kind: 'guide', title, source: 'Interrupt blog', url: `https://interrupt.nordicsemi.com/blog/${path}` })
 /** Opens the lesson inside the playlist, so the next one follows. */
 const plcHindi = (video: string, title: string): Resource => ({ kind: 'video', title, source: 'Automation Community, in Hindi', url: `https://www.youtube.com/watch?v=${video}&list=PLWfRiPDihlvO5EOtyE9vqKS8DB3Gwpy_1` })
+const lesson = (list: string, source: string) => (video: string, title: string): Resource => ({ kind: 'video', title, source, url: `https://www.youtube.com/watch?v=${video}&list=${list}` })
+const stm32Lesson = lesson('PLfIJKC1ud8ggo4CF9yDSCNmB6MV6j4eJj', 'ControllersTech')
+const robotLesson = lesson('PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT', 'Articulated Robotics')
+const rosLesson = lesson('PLNWNEEf8BvG64FVZT4IdieI1PuYnHkUrt', 'Automatic Addison')
+const esp32Lesson = lesson('PLlLe2PpVuiVJ7bdUtQHkXIlMzqxeOtrqd', 'DIY TechRush')
+const hmiLesson = lesson('PLLMmiM4rkoXO9cwTgdO0VKzXBxVwyZMRn', 'AIAT, in Hindi')
+const playlist = (list: string, source: string, title: string): Resource => ({ kind: 'video', title, source, url: `https://www.youtube.com/playlist?list=${list}` })
 const r = (kind: Resource['kind'], source: string, title: string, url: string): Resource => ({ kind, title, source, url })
 
 /** Outside resources, each opened and checked on 24 Dec 2026. Run `npm run check:links` to check again. */
@@ -208,6 +215,7 @@ export const LINKS = {
   plcSymbols: plcAcademy('ladder-logic-symbols', 'Ladder logic symbols'),
   plcopen: r('docs', 'PLCopen', 'PLC programming and motion standards', 'https://www.plcopen.org/standards/'),
   codesysDocs: r('docs', 'CODESYS', 'CODESYS development system help', 'https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_start_page.html'),
+  codesysStore: r('tool', 'CODESYS', 'CODESYS Development System: free PLC software with simulation, for Windows', 'https://store.codesys.com/en/codesys.html'),
   openplc: r('tool', 'Autonomy', 'OpenPLC: open-source PLC', 'https://autonomylogic.com/'),
   // Free, from the companies that make the equipment. Opened and checked on 26 Dec 2026.
   tiaTrial: r('tool', 'Siemens', 'TIA Portal V20: 21-day trial with the PLC simulator (free Siemens account needed)', 'https://support.industry.siemens.com/cs/document/109963850/simatic-step-7-incl-safety-s7-plcsim-and-wincc-v20-trial-download?dti=0&lc=en-US'),
@@ -309,6 +317,54 @@ export const LINKS = {
   staSynopsys: r('guide', 'Synopsys', 'What is static timing analysis?', 'https://www.synopsys.com/glossary/what-is-static-timing-analysis.html'),
   physicalNptel: nptel('106105161', 'VLSI Physical Design'),
   klayout: r('tool', 'KLayout', 'Layout viewer and editor', 'https://www.klayout.de/'),
+  // One main course, book and tool for each roadmap. Each page was opened and its lesson list read on 26 Dec 2026.
+  cHindi: playlist('PLWFj7JdiY3oFPclfV2ffB9jFwIpuPQGA0', 'Neso Academy, in Hindi', 'C programming, 115 lessons'),
+  stm32Videos: playlist('PLfIJKC1ud8ggo4CF9yDSCNmB6MV6j4eJj', 'ControllersTech', 'STM32 beginner course, 21 lessons'),
+  stm32Blink: stm32Lesson('rLtWj2y9niM', 'First project: blink an LED'),
+  stm32Debug: stm32Lesson('wgoxaknslw8', 'Debug in STM32CubeIDE'),
+  stm32Uart: stm32Lesson('KdXSRyPCYuM', 'UART on an STM32 (lessons 4 to 6)'),
+  stm32Adc: stm32Lesson('MDnWdi4BCAo', 'ADC on an STM32 (lessons 8 to 10)'),
+  stm32I2c: stm32Lesson('jDhkfe2YG_o', 'I2C sensor: BME280 on an STM32 (lesson 14)'),
+  stm32Spi: stm32Lesson('RgQt4quLh4Q', 'SPI: SD card on an STM32 (lesson 16)'),
+  stm32Timers: stm32Lesson('OwlfFp8fPN0', 'Timers and PWM on an STM32 (lesson 17)'),
+  makingEmbedded: r('book', 'Elecia White, 2nd edition (paid)', 'Making Embedded Systems', 'https://www.oreilly.com/library/view/making-embedded-systems/9781098151539/'),
+  cubeIde: r('tool', 'STMicroelectronics', 'STM32CubeIDE: free software to write and debug STM32 code', 'https://www.st.com/en/development-tools/stm32cubeide.html'),
+  esp32Videos: playlist('PLlLe2PpVuiVJ7bdUtQHkXIlMzqxeOtrqd', 'DIY TechRush', 'ESP32 for beginners, 36 short lessons'),
+  esp32Wifi: esp32Lesson('aH3sLEQI4_w', 'Connect an ESP32 to Wi-Fi (lesson 2)'),
+  esp32Web: esp32Lesson('z-I-r3PX2lU', 'Web server on an ESP32 (lesson 3)'),
+  esp32Firebase: esp32Lesson('wrIs2m7Q8Ic', 'Firebase with an ESP32 (lesson 22)'),
+  esp32Dashboard: esp32Lesson('FV8sHH_hneA', 'ThingSpeak dashboard with an ESP32 (lesson 26)'),
+  iotVideos: playlist('PLJ5C_6qdAvBG7SHg5mLOQq6bzF-sOPu3k', 'NPTEL, IIT Kharagpur', 'Introduction to Internet of Things, 60 lectures'),
+  analogVideos: playlist('PLwjK_iyK4LLBVM18VZ7JKW-q88FAtnr8_', 'ALL ABOUT ELECTRONICS', 'Analog electronics'),
+  opampVideos: playlist('PLwjK_iyK4LLDBB1E9MFbxGCEnmMMOAXOH', 'ALL ABOUT ELECTRONICS', 'Op-amps, 34 videos'),
+  digitalVideos: playlist('PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm', 'Neso Academy', 'Digital electronics, 202 short lessons'),
+  practicalElectronics: r('book', 'Scherz and Monk, 4th edition (paid)', 'Practical Electronics for Inventors', 'https://www.oreilly.com/library/view/practical-electronics-for/9781259587559/'),
+  ltspice: r('tool', 'Analog Devices', 'LTspice: free circuit simulator', 'https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html'),
+  kicadVideos: playlist('PLEBQazB0HUyQ5YJSdCBb79orXaR3Uk5vm', 'DigiKey', 'KiCad 9: your first board, in 7 short lessons'),
+  philsLab: playlist('PLXSyc11qLa1b9VA7nw8-DiLRXVhZ2iUN2', 'Phil’s Lab', 'PCB design for real products'),
+  bogatin: r('book', 'Eric Bogatin, 3rd edition (paid)', 'Signal and Power Integrity – Simplified', 'https://www.oreilly.com/library/view/signal-and-power/9780134512228/'),
+  kicadDownload: r('tool', 'KiCad', 'KiCad: free PCB design software', 'https://www.kicad.org/download/'),
+  verilogVideos: playlist('PLJ5C_6qdAvBELELTSPgzYkQg3HgclQh-5', 'NPTEL, IIT Kharagpur', 'Hardware modeling using Verilog, 42 lectures'),
+  chipFlowVideos: playlist('PLyqSpQzTE6M8iOrfy70ELk9W72JG5a98V', 'NPTEL, IIIT Delhi', 'VLSI design flow: RTL to GDS, 36 lectures'),
+  rosVideos: playlist('PLNWNEEf8BvG64FVZT4IdieI1PuYnHkUrt', 'Automatic Addison', 'ROS 2 Jazzy fundamentals, 22 lessons'),
+  rosPublisher: rosLesson('jsVEhmXSTgc', 'Your first ROS 2 publisher in Python (lesson 2)'),
+  rosGazebo: rosLesson('wZV1PoZ4fyk', 'Simulate a mobile robot in Gazebo (lesson 14)'),
+  robotVideos: playlist('PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT', 'Articulated Robotics', 'Building a mobile robot, 23 lessons'),
+  robotMotors: robotLesson('-PCuDnpgiew', 'Motors in robotics (lesson 7)'),
+  robotSlam: robotLesson('ZaiA3hWaRzE', 'SLAM with slam_toolbox (lesson 17)'),
+  robotNav: robotLesson('jkoGkAd0GYk', 'Navigation with Nav2 (lesson 18)'),
+  modernRoboticsVideos: playlist('PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx', 'Northwestern University', 'Modern Robotics, 97 short videos that follow the book'),
+  opencvHindi: playlist('PLfP3JxW-T70G5FB9vcmT6T3xnmvFvqV7w', 'Indian AI Production, in Hindi', 'OpenCV with Python, 29 lessons'),
+  visionVideos: playlist('PLwdnzlV3ogoVsma5GmBSsgJM6gHv1QoAo', 'NPTEL, IIT Guwahati', 'Computer vision and image processing, 44 lectures'),
+  vfdHindi: playlist('PL5OI5l4DS0vNwTxdjG_ggGOrbWx5OZspR', 'Automation Training, in Hindi', 'VFD training'),
+  pidHindi: r('video', 'PLC Tech World, in Hindi', 'PID programming in a Siemens PLC', 'https://www.youtube.com/watch?v=rzOWyRUUqQs'),
+  hmiHindi: playlist('PLLMmiM4rkoXO9cwTgdO0VKzXBxVwyZMRn', 'AIAT, in Hindi', 'Siemens HMI in TIA Portal, 12 lessons'),
+  hmiAlarms: hmiLesson('WDArkULkIks', 'Alarms on a Siemens HMI (lesson 3)'),
+  modbusHindi: lesson('PL5OI5l4DS0vNLpzfBVA7-ntTJOxJGelrB', 'Automation Training, in Hindi')('HNmHT6z7awQ', 'Modbus: how it works and its types (part 4 of 5)'),
+  stVideos: playlist('PL59Y6KWIp-Df9b-8hUortXmdExWCgSB0M', 'Tohid Alizadeh', 'Structured Text in CODESYS, 18 short lessons'),
+  arduinoIde: r('tool', 'Arduino', 'Arduino IDE: free software to program the board', 'https://www.arduino.cc/en/software/'),
+  nav2Slam: r('docs', 'Nav2', 'Make a map while you drive, with SLAM', 'https://docs.nav2.org/jazzy/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/'),
+  safebook: r('video', 'Rockwell Automation', 'Machinery Safebook 5: a guide to machine safety', 'https://www.youtube.com/watch?v=e7cGJhmoQLQ'),
 } satisfies Record<string, Resource>
 
 export type LinkId = keyof typeof LINKS

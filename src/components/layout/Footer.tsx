@@ -62,7 +62,7 @@ const Youtube = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function Footer() {
   return (
-    <footer className="bg-bg-secondary border-t border-border py-12">
+    <footer className="print:hidden bg-bg-secondary border-t border-border py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Main Grid: 4 columns on desktop, 2 on mobile */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
@@ -99,8 +99,28 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/projects" className="hover:text-text-primary transition-colors">
+                  Projects
+                </Link>
+              </li>
+              <li>
+                <Link href="/notes" className="hover:text-text-primary transition-colors">
+                  Short Notes
+                </Link>
+              </li>
+              <li>
                 <Link href="/interview-questions" className="hover:text-text-primary transition-colors">
                   Interview Questions
+                </Link>
+              </li>
+              <li>
+                <Link href="/night-before" className="hover:text-text-primary transition-colors">
+                  Night Before
+                </Link>
+              </li>
+              <li>
+                <Link href="/templates" className="hover:text-text-primary transition-colors">
+                  Templates
                 </Link>
               </li>
               <li>

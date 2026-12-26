@@ -38,7 +38,7 @@ export const vision: Topics = {
       ['Colours look blue where they should be red. Why?', 'The image is BGR but was shown as RGB. Convert it with cv2.cvtColor(img, cv2.COLOR_BGR2RGB).'],
       ['Why does video processing lag further and further behind?', 'Frames are captured faster than processed and queue up. Read in a separate thread and keep only the newest frame.'],
     ],
-    links: ['opencvPython', 'numpy'],
+    links: ['opencvHindi', 'opencvPython', 'numpy'],
   },
   'image-processing': {
     title: 'Image Processing', icon: 'activity', level: 'Intermediate', hours: 20,
@@ -58,7 +58,7 @@ export const vision: Topics = {
       ['How do you separate two touching objects?', 'Use a distance transform to find their centres and then the watershed algorithm, or erode, label and grow back.'],
       ['Classical processing or deep learning for inspection?', 'Classical if light, position and defects are well defined. Deep learning if appearance varies too much for rules and you can collect labelled examples.'],
     ],
-    links: ['opencvPython', 'visionFirstPrinciples', 'szeliski'],
+    links: ['visionVideos', 'opencvPython', 'visionFirstPrinciples', 'szeliski'],
   },
   'camera-calibration': {
     title: 'Cameras & Calibration', icon: 'gauge', level: 'Intermediate', hours: 12,

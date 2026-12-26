@@ -157,3 +157,26 @@ test('the waitlist keeps one row per person and reports failures', async () => {
   assert.equal((await join('other@example.test')).status, 500)
   await control({ failing: [] })
 })
+
+test('night-before sheets and template downloads need an account', async () => {
+  for (const slug of ['automation-engineer', 'embedded-systems-engineer', 'iot-engineer', 'electronics-engineer', 'pcb-design-engineer', 'vlsi-engineer', 'robotics-engineer', 'computer-vision-engineer']) {
+    const guest = (await get(`/night-before/${slug}`)).html
+    assert.match(guest, new RegExp(`href="/auth\\?next=%2Fnight-before%2F${slug}"`))
+    assert.doesNotMatch(guest, /Print or save/)
+    const page = (await get(`/night-before/${slug}`, bina)).html
+    assert.match(page, /Print or save/)
+    assert.equal(page.match(/<figure/g).length, 3, slug)
+  }
+  assert.equal((await get('/night-before/plc')).status, 404)
+
+  const files = { 'resume.docx': /^PK/, 'project-report.docx': /^PK/, 'README.md': /^# Project name/ }
+  assert.doesNotMatch((await get('/templates')).html, /href="\/templates\//)
+  for (const [file, start] of Object.entries(files)) {
+    assert.match((await get(`/templates/${file}`)).location, /\/auth\?next=\/templates$/, file)
+    assert.match((await get('/templates', bina)).html, new RegExp(`href="/templates/${file}"`))
+    const download = await get(`/templates/${file}`, bina)
+    assert.equal(download.status, 200, file)
+    assert.match(download.html, start, file)
+  }
+  for (const file of ['nope.docx', 'constructor', '..%2Fjobs.ts']) assert.equal((await get(`/templates/${file}`, bina)).status, 404, file)
+})

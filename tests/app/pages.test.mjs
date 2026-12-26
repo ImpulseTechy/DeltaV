@@ -162,6 +162,29 @@ test('search engines get one clear title, description and heading per page', asy
   }
 })
 
+test('projects are linked from their roadmaps, and each has its test sheet and program or code', async () => {
+  for (const roadmap of ['plc', 'automation-engineer']) {
+    const { html } = await get(`/roadmaps/${roadmap}`)
+    for (const id of ['motor-starter', 'packing-conveyor', 'two-pump-tank', 'filling-station']) assert.match(html, new RegExp(`href="/projects/${id}"`), roadmap)
+  }
+  assert.match((await get('/roadmaps/iot-engineer')).html, /href="\/projects\/secure-node"/)
+  const ids = [...new Set([...(await get('/projects')).html.matchAll(/href="\/projects\/([\w-]+)"/g)].map((m) => m[1]))]
+  assert.equal(ids.length, 25)
+  for (const id of ids) {
+    const { status, html } = await get(`/projects/${id}`)
+    assert.equal(status, 200, id)
+    assert.match(html, /Test it/, id)
+  }
+  const code = await text('/projects/async-fifo')
+  assert.match(code, /wgray_r2/)
+  assert.match(code, /How we checked this project/)
+  const page = await text('/projects/two-pump-tank')
+  assert.match(page, /LevelRaw/)
+  assert.match(page, /BoostDelay/)
+  assert.match((await get('/sitemap.xml')).html, /\/projects\/filling-station</)
+  for (const path of ['/projects/nope', '/projects/constructor']) assert.equal((await get(path)).status, 404, path)
+})
+
 test('topics are linked from their roadmap, and AI tools get a description of the site', async () => {
   const roadmap = await get('/roadmaps/iot-engineer')
   assert.match(roadmap.html, /href="\/topics\/mqtt"/)
@@ -177,4 +200,34 @@ test('share images are drawn', async () => {
   const image = await get('/og?title=IoT%20with%20ESP32&type=course')
   assert.equal(image.status, 200)
   assert.equal(image.bytes.subarray(1, 4).toString(), 'PNG')
+})
+
+test('each job ends with what to do before applying, and every link works', async () => {
+  for (const [slug, count] of [['vlsi-engineer', 5], ['plc', 4], ['eee-automation', 3]]) {
+    const { html } = await get(`/roadmaps/${slug}`)
+    const list = html.slice(html.indexOf('Finish line')).match(/<ol[\s\S]*?<\/ol>/)[0]
+    const links = [...list.matchAll(/href="([^"]+)"/g)].map((m) => m[1])
+    assert.equal(links.length, count, slug)
+    for (const path of links) assert.equal((await get(path)).status, 200, path)
+  }
+})
+
+test('short notes are free to read and to save as PDF', async () => {
+  const { html } = await get('/notes')
+  const slugs = [...new Set([...html.matchAll(/href="\/notes\/([\w-]+)"/g)].map((m) => m[1]))]
+  assert.equal(slugs.length, 9)
+  assert.match(await text('/notes/embedded-systems-engineer'), /115,?200 baud/)
+  for (const slug of slugs) {
+    const { status, headers, html: file } = await get(`/notes/${slug}/pdf`)
+    assert.equal(status, 200, slug)
+    assert.equal(headers['content-type'], 'application/pdf')
+    assert.match(headers['content-disposition'], new RegExp(`DeltaV-notes-${slug}.pdf`))
+    assert.ok(file.startsWith('%PDF-'), slug)
+  }
+  for (const path of ['/notes/nope', '/notes/constructor', '/notes/eee-automation', '/notes/nope/pdf']) assert.equal((await get(path)).status, 404, path)
+})
+
+test('the quiz page works without an account, and is linked where students choose', async () => {
+  assert.match(await text('/find-your-roadmap'), /Question 1 of 5/)
+  for (const path of ['/', '/roadmaps']) assert.match((await get(path)).html, /href="\/find-your-roadmap"/, path)
 })

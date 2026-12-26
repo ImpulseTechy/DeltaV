@@ -26,7 +26,7 @@ type PageInfo = {
   description: string
   /** Path of the page, e.g. "/courses". Becomes the canonical address. */
   path: string
-  type?: 'default' | 'course' | 'workshop' | 'roadmap' | 'topic' | 'interview'
+  type?: 'default' | 'course' | 'workshop' | 'roadmap' | 'topic' | 'project' | 'interview'
   /** Text on the share image, when it differs from the title. */
   imageTitle?: string
 }

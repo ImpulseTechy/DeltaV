@@ -12,11 +12,11 @@
   ],
   "stages": [
     { "title": "Meet the PLC", "goal": "Know what is inside a PLC and connect real devices to it.", "topics": ["plc-programming", "digital-inputs-outputs"] },
-    { "title": "Write ladder logic", "goal": "Program a machine that starts, stops, waits and counts.", "topics": ["ladder-logic", "timers-counters"] },
-    { "title": "Work with real values", "goal": "Read level, pressure or temperature, and hold it steady.", "topics": ["analog-inputs-outputs", "pid-control"] },
+    { "title": "Write ladder logic", "goal": "Program a machine that starts, stops, waits and counts.", "topics": ["ladder-logic", "timers-counters"], "projects": ["motor-starter", "packing-conveyor"] },
+    { "title": "Work with real values", "goal": "Read level, pressure or temperature, and hold it steady.", "topics": ["analog-inputs-outputs", "pid-control"], "projects": ["two-pump-tank"] },
     { "title": "Write bigger programs", "goal": "Build blocks you can reuse instead of copying rungs.", "topics": ["structured-text"] },
     { "title": "Connect it", "goal": "Give the operator a screen, and read data from other devices.", "topics": ["hmi", "modbus"] },
-    { "title": "Make it safe and keep it running", "goal": "Stop a machine safely, start up a new one and find faults.", "topics": ["machine-safety", "commissioning"] }
+    { "title": "Make it safe and keep it running", "goal": "Stop a machine safely, start up a new one and find faults.", "topics": ["machine-safety", "commissioning"], "projects": ["filling-station"] }
   ],
   "connections": [
     { "source": "plc-programming", "target": "digital-inputs-outputs" },
