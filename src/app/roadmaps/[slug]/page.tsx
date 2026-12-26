@@ -43,22 +43,22 @@ export default async function RoadmapSlugPage({ params }: Props) {
   // Fetch User & Progress with error handling for network outages
   const supabase = await createClient()
   
-  let user = null
+  let userId: string | undefined
   try {
-    const { data } = await supabase.auth.getUser()
-    user = data.user
+    const { data } = await supabase.auth.getClaims()
+    userId = data?.claims.sub
   } catch (err) {
     console.warn('[RoadmapSlugPage] Could not fetch user:', err)
   }
 
   let savedProgress: Progress = {}
 
-  if (user) {
+  if (userId) {
     try {
       const { data: progressData } = await supabase
         .from('roadmap_progress')
         .select('node_id, status')
-        .eq('user_id', user.id)
+        .eq('user_id', userId)
         .in('node_id', data.skills)
 
       savedProgress = fromDbRows(progressData ?? [])
@@ -95,7 +95,7 @@ export default async function RoadmapSlugPage({ params }: Props) {
       roadmap={data}
       skills={roadmapSkills(data)}
       savedProgress={savedProgress}
-      userLoggedIn={!!user}
+      userLoggedIn={!!userId}
       breadcrumbs={<Breadcrumbs items={[
         { name: 'Home', path: '/' }, { name: 'Roadmaps', path: '/roadmaps' }, { name: data.title, path: `/roadmaps/${slug}` },
       ]} />}

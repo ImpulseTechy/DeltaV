@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Button from '@/components/ui/Button'
+import LinkArrow from '@/components/ui/LinkArrow'
 import BranchLink from '@/components/roadmaps/BranchLink'
 import { BRANCHES } from '@/lib/roadmaps/branch'
 import { roadmapsOf } from '@/lib/roadmaps/data'
@@ -49,7 +50,9 @@ export default function Home() {
                 <span className="block font-display text-3xl font-semibold text-text-primary">{name}</span>
                 <span className="font-body text-sm text-text-secondary">{full}</span>
               </span>
-              <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
+              <LinkArrow>
+                <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
+              </LinkArrow>
             </BranchLink>
           ))}
         </div>

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useState, useEffect } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X, ChevronDown, User, LogOut, LayoutDashboard } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import Button from '../ui/Button'
@@ -15,6 +15,7 @@ import type { User as AuthUser } from '@supabase/supabase-js'
 
 export default function Navbar() {
   const pathname = usePathname()
+  const router = useRouter()
   const supabase = createClient()
   const [user, setUser] = useState<AuthUser | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -46,6 +47,7 @@ export default function Navbar() {
   const handleSignOut = async () => {
     await supabase.auth.signOut()
     setDropdownOpen(false)
+    router.refresh()
   }
 
   const navLinks = [
