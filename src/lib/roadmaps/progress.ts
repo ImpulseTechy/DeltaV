@@ -1,6 +1,6 @@
 /**
- * Roadmap progress. Signed-in students' progress lives in the database; guests' lives in the
- * browser until they sign in, when importGuestProgress() moves it to their account.
+ * Roadmap progress lives in the database. Before roadmaps needed an account it was kept in the
+ * browser, so importGuestProgress() still moves what it finds there to the student's account.
  */
 export type SavedStatus = 'in_progress' | 'completed'
 export type Progress = Record<string, SavedStatus>
@@ -46,14 +46,6 @@ export function readGuestTopics(topicIds: string[]): Progress {
     }
   } catch { /* Storage is blocked: nothing was saved. */ }
   return found
-}
-
-/** Saves one topic. Unticking it also unticks it in the other roadmaps that have it. */
-export function saveGuestTopic(slug: string, id: string, status: SavedStatus) {
-  const others = status === 'completed' ? [] : guestSlugs().filter((s) => s !== slug && readGuestProgress(s)[id])
-  for (const s of [slug, ...others]) {
-    localStorage.setItem(PREFIX + s, JSON.stringify({ ...readGuestProgress(s), [id]: status }))
-  }
 }
 
 /** Moves this browser's guest progress into the signed-in account. Returns true if anything moved. */

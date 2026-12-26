@@ -18,8 +18,6 @@ interface SkillPanelProps {
   learnFirst: TopicLink[]
   /** The next unfinished step of the roadmap. */
   next: { name: string; open: () => void } | null
-  /** Set for visitors who are not signed in: their progress stays in this browser. */
-  signInHref?: string
 }
 
 const Section = ({ title, children, defaultOpen = true }: { title: string, children: React.ReactNode, defaultOpen?: boolean }) => {
@@ -44,7 +42,7 @@ const Section = ({ title, children, defaultOpen = true }: { title: string, child
 }
 
 export default function SkillPanel({
-  skill, isDone, onDoneChange, onClose, onOpenTopic, learnFirst, next, signInHref,
+  skill, isDone, onDoneChange, onClose, onOpenTopic, learnFirst, next,
 }: SkillPanelProps) {
   const labs = skill.resources.filter((r) => r.kind === 'lab')
   const others = skill.resources.filter((r) => r.kind !== 'lab')
@@ -168,11 +166,6 @@ export default function SkillPanel({
           >
             <CheckCircle className="w-5 h-5" /> Mark as done
           </button>
-        )}
-        {isDone && signInHref && (
-          <p className="mt-3 text-center font-body text-[13px] text-text-secondary">
-            Saved in this browser. <Link href={signInHref} className="text-accent underline">Sign in</Link> to keep it on every device.
-          </p>
         )}
       </div>
     </div>

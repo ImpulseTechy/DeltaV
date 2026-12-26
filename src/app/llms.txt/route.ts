@@ -13,7 +13,7 @@ export function GET() {
 
 > Delta V helps ECE and EEE students in India learn practical engineering. It offers free step-by-step career roadmaps, topic notes, interview questions, a free virtual electrical lab, and hands-on workshops for colleges.
 
-- The roadmaps, topics and interview questions are free and open without an account. Signing in only saves progress across devices.
+- The roadmaps, topics and interview questions are free. Anyone can see each roadmap's stages and read the topic pages. Following a roadmap and saving progress needs a free account.
 - Live online courses are upcoming. None is on sale until its page shows a batch and a price.
 - Not connected with Emerson's DeltaV distributed control system.
 

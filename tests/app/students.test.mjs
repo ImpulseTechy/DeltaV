@@ -39,6 +39,33 @@ test('new students finish onboarding first', async () => {
   assert.match((await get('/dashboard/courses', bina)).html, /Start a Roadmap/)
 })
 
+test('opening roadmap topics needs an account, but anyone can see the path', async () => {
+  const button = async (user) => visibleText((await get('/roadmaps/iot-engineer', user)).html)
+  const guest = await button()
+  assert.match(guest, /Sign in to start/)
+  assert.match(guest, /Sign in free to open the topics/)
+  assert.match(guest, /Stage 1/, 'search engines and visitors still see the stages')
+  assert.doesNotMatch(await button(bina), /Sign in to start/)
+  assert.match(visibleText((await get('/auth?next=/roadmaps/iot-engineer')).html), /Sign in to open your roadmap/)
+})
+
+test('the welcome form asks two things, can be skipped, and its answers lead to suggestions', async () => {
+  assert.match((await get('/onboarding?next=/roadmaps/plc')).location, /\/auth\?next=%2Froadmaps%2Fplc$/)
+  const { html } = await get('/onboarding', chitra)
+  assert.equal(html.match(/<select/g).length, 2)
+  assert.doesNotMatch(html, /<input|required/)
+  assert.match(html, /Skip for now/)
+
+  const list = async () => visibleText((await get('/roadmaps', bina)).html)
+  assert.match(await list(), /Tell us your branch and year/)
+  await sql(`update profiles set branch = 'EEE', year = '3rd Year' where id = '${bina}'`)
+  const picked = await list()
+  assert.match(picked, /Picked for you: EEE, 3rd Year/)
+  assert.match(picked, /finish one good project before placements start/)
+  assert.match(picked, /Best match for EEE/)
+  assert.doesNotMatch(visibleText((await get('/roadmaps')).html), /Picked for you|Tell us your branch/)
+})
+
 test('certificates keep the name they were issued with', async () => {
   const [{ id: enrollmentId }] = await sql(`insert into enrollments (user_id, cohort_id) values ('${bina}', 'plc-august-2026') returning id`)
   const issue = (user) => request('POST', '/api/admin/certificates/issue', { user, body: { enrollmentId } })
