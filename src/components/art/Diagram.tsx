@@ -17,9 +17,7 @@ const Lead = ({ x, y, label, flat, d, gap = 12, children }: Part & { d: string; 
 )
 const R = (p: Part) => <Lead {...p} gap={9} d="M0 0v4l4 2-8 4 8 4-8 4 8 4-4 2v6" />
 const C = (p: Part) => <Lead {...p} d="M0 0v13M-8 13H8M-8 17H8M0 17v13" />
-/** Conducts in the direction it is drawn. */
-const D = (p: Part) => <Lead {...p} d="M0 0v30M-6 9H6L0 20zM-6 20H6" />
-/** The same diode, conducting upwards. */
+/** A diode that conducts upwards. */
 const DUp = (p: Part) => <Lead {...p} d="M0 0v30M-6 21H6L0 10zM-6 10H6" />
 const L = ({ x, y, label }: Part) => <><path d={`M${x} ${y}a5 5 0 0 1 10 0a5 5 0 0 1 10 0a5 5 0 0 1 10 0`} />{label && <T x={x + 15} y={y - 9} mid>{label}</T>}</>
 const Open = (p: Part) => <Lead {...p} d="M0 0v8M0 24L-8 8M0 24v6" />
