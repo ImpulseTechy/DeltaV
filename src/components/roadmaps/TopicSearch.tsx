@@ -37,7 +37,7 @@ export default function TopicSearch({ fields }: { fields: Field[] }) {
           placeholder="Search a topic, like PLC or op-amp"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full rounded-lg border border-border bg-bg-secondary py-3.5 pl-12 pr-4 font-body text-base text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
+          className="w-full rounded-xl border border-border bg-bg-secondary py-3.5 pl-12 pr-4 font-body text-base text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
         />
       </div>
       <p role="status" className="mt-3 min-h-5 font-body text-sm text-text-secondary">
@@ -47,10 +47,10 @@ export default function TopicSearch({ fields }: { fields: Field[] }) {
       <div className="mt-3 space-y-3">
         {found.map(({ name, topics }) => (
           // A new key when a search starts or ends, so every field opens for it and folds again after it.
-          <details key={`${name}-${words.length > 0}`} open={words.length > 0} className="group rounded-lg border border-border">
+          <details key={`${name}-${words.length > 0}`} open={words.length > 0} className="group rounded-xl border border-border bg-bg-secondary">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
               <span>
-                <h2 className="inline font-display text-xl font-semibold text-text-primary">{name}</h2>
+                <h2 className="inline font-display text-lg font-semibold text-text-primary">{name}</h2>
                 <span className="ml-3 font-body text-sm text-text-secondary">{topics.length} {topics.length === 1 ? 'topic' : 'topics'}</span>
               </span>
               <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-text-faint transition-transform group-open:rotate-180" />

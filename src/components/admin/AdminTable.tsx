@@ -37,7 +37,7 @@ export default function AdminTable<T>({ rows, columns, rowKey, loading, error, e
 export function AdminHeading({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h1 className="font-display font-semibold text-3xl text-text-primary">{title}</h1>
+      <h1 className="font-display font-bold text-2xl text-text-primary">{title}</h1>
       <p className="font-body text-text-secondary mt-1">{children}</p>
     </div>
   )

@@ -37,7 +37,7 @@ export default async function InterviewQuestionsPage({ params }: Props) {
         { name: 'Interview questions', path: '/interview-questions' },
         { name, path: `/interview-questions/${slug}` },
       ]} />
-      <h1 className="mt-6 font-display text-4xl md:text-5xl font-semibold leading-tight text-text-primary">
+      <h1 className="mt-6 font-display text-3xl md:text-4xl font-bold leading-tight text-text-primary">
         {count} {name} Interview Questions with Answers
       </h1>
       <p className="mt-4 font-body text-lg leading-relaxed text-text-body">
@@ -55,7 +55,7 @@ export default async function InterviewQuestionsPage({ params }: Props) {
 
       {stages.map(({ title, topics }, i) => (
         <section key={title} id={`part-${i + 1}`} className="mt-14 scroll-mt-24">
-          <h2 className="font-display text-3xl font-semibold text-text-primary">{title}</h2>
+          <h2 className="font-display text-2xl font-semibold text-text-primary">{title}</h2>
           {topics.map((topic) => (
             <div key={topic.id} className="mt-8">
               <p className="font-body text-sm text-text-secondary">

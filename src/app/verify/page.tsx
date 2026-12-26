@@ -16,7 +16,7 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
   // A plain GET form, so it works before (or without) JavaScript.
   return (
     <div className="w-full max-w-[520px] mx-auto py-16 px-4">
-      <h1 className="font-display font-semibold text-text-primary leading-tight mb-3">Verify a certificate</h1>
+      <h1 className="font-display font-bold text-text-primary leading-tight mb-3">Verify a certificate</h1>
       <p className="font-body text-text-secondary mb-8">Enter the ID printed at the bottom right of the certificate.</p>
       <form action="/verify" className="flex flex-col sm:flex-row gap-3">
         <input

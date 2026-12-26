@@ -3,16 +3,16 @@ import { BulletList } from './TopicParts'
 import type { JobFacts } from '@/data/jobs'
 
 const Heading = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="mb-3 font-display text-lg font-semibold text-text-primary">{children}</h3>
+  <h3 className="mb-3 font-display text-base font-semibold text-text-primary">{children}</h3>
 )
 
 /** The first step of a job roadmap: what the work is, before a student spends months on it. */
 export default function KnowTheJob({ job }: { job: JobFacts }) {
   return (
-    <details className="group mt-4 rounded-xl border border-border">
+    <details className="group mt-4 rounded-xl border border-border bg-bg-secondary">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:px-6 [&::-webkit-details-marker]:hidden">
         <span>
-          <h2 className="font-display text-xl font-semibold text-text-primary">Know the job first</h2>
+          <h2 className="font-display text-lg font-semibold text-text-primary">Know the job first</h2>
           <span className="mt-0.5 block font-body text-sm text-text-secondary">Daily work, skills, pay and who can apply</span>
         </span>
         <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-text-faint transition-transform group-open:rotate-180" />
@@ -33,7 +33,7 @@ export default function KnowTheJob({ job }: { job: JobFacts }) {
         </div>
         <dl className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
           {[['Pay for freshers', job.pay], ['Where you work', job.where], ['Who can apply', job.apply]].map(([name, text]) => (
-            <div key={name} className="bg-bg-secondary p-5">
+            <div key={name} className="bg-bg-panel p-5">
               <dt className="font-body text-sm font-semibold text-text-primary">{name}</dt>
               <dd className="mt-1.5 font-body text-sm leading-relaxed text-text-body">{text}</dd>
             </div>

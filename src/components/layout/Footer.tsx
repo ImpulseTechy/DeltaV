@@ -62,19 +62,19 @@ const Youtube = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function Footer() {
   return (
-    <footer className="bg-bg-primary border-t border-border py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-bg-secondary border-t border-border py-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Main Grid: 4 columns on desktop, 2 on mobile */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* Column 1: Brand details */}
           <div className="col-span-2 lg:col-span-1 flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-3 group w-fit">
               <Logo className="h-7" />
-              <span className="font-display text-text-primary text-xl tracking-[0.15em] font-semibold transition-colors group-hover:text-accent">
-                DELTA V
+              <span className="font-display text-text-primary text-lg tracking-tight font-bold">
+                Delta V
               </span>
             </Link>
-            <p className="font-display text-text-primary text-[1.1rem] tracking-wide uppercase font-semibold">
+            <p className="font-body text-[15px] text-text-body">
               Learn. Build. Launch.
             </p>
             <p className="font-body text-xs text-text-muted">
@@ -84,7 +84,7 @@ export default function Footer() {
 
           {/* Column 2: Platform Links */}
           <div className="flex flex-col gap-3">
-            <h2 className="font-mono text-xs text-accent uppercase tracking-wider font-semibold">
+            <h2 className="font-body text-sm font-semibold tracking-normal text-text-primary">
               Platform
             </h2>
             <ul className="flex flex-col gap-2 font-body text-sm text-text-secondary">
@@ -128,7 +128,7 @@ export default function Footer() {
 
           {/* Column 3: Company Links */}
           <div className="flex flex-col gap-3">
-            <h2 className="font-mono text-xs text-accent uppercase tracking-wider font-semibold">
+            <h2 className="font-body text-sm font-semibold tracking-normal text-text-primary">
               Company
             </h2>
             <ul className="flex flex-col gap-2 font-body text-sm text-text-secondary">
@@ -152,7 +152,7 @@ export default function Footer() {
 
           {/* Column 4: Connect Links */}
           <div className="flex flex-col gap-3">
-            <h2 className="font-mono text-xs text-accent uppercase tracking-wider font-semibold">
+            <h2 className="font-body text-sm font-semibold tracking-normal text-text-primary">
               Connect
             </h2>
             <div className="flex items-center gap-4 text-text-secondary mb-2">
@@ -186,7 +186,7 @@ export default function Footer() {
             </div>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="flex items-center gap-2 font-mono text-xs text-text-secondary hover:text-text-primary transition-colors"
+              className="flex items-center gap-2 font-body text-sm text-text-secondary hover:text-text-primary transition-colors"
             >
               <Mail className="w-4 h-4 text-accent" />
               {CONTACT_EMAIL}

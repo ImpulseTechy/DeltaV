@@ -61,8 +61,8 @@ export default function AdminSidebar() {
       {/* Mobile Top Bar */}
       <div className="lg:hidden flex items-center justify-between p-4 bg-bg-deep border-b border-border">
         <div className="flex items-center gap-2">
-          <Link href="/admin" className="font-display font-bold text-2xl tracking-wide text-text-primary flex items-center gap-2">
-            <Logo className="h-6" /> DELTA V
+          <Link href="/admin" className="font-display font-bold text-xl text-text-primary flex items-center gap-2">
+            <Logo className="h-6" /> Delta V
           </Link>
           <span className="bg-orange text-black text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
             ADMIN
@@ -88,8 +88,8 @@ export default function AdminSidebar() {
       )}>
         <div className="p-6 flex items-center justify-between lg:justify-start gap-2 border-b border-border lg:border-none">
           <div className="flex items-center gap-2">
-            <Link href="/admin" className="font-display font-bold text-2xl tracking-wide text-text-primary flex items-center gap-2">
-              <Logo className="h-6" /> DELTA V
+            <Link href="/admin" className="font-display font-bold text-xl text-text-primary flex items-center gap-2">
+              <Logo className="h-6" /> Delta V
             </Link>
             <span className="bg-orange text-black text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
               ADMIN

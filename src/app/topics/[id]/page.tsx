@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const Heading = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-display text-2xl font-semibold text-text-primary mb-4">{children}</h2>
+  <h2 className="font-display text-xl font-semibold text-text-primary mb-4">{children}</h2>
 )
 
 const TopicLinks = ({ title, topics }: { title: string; topics: { id: string; title: string }[] }) => topics.length > 0 && (
@@ -71,7 +71,7 @@ export default async function TopicPage({ params }: Props) {
       ]} />
 
       <header className="mt-6">
-        <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight text-text-primary">{topic.title}</h1>
+        <h1 className="font-display text-3xl md:text-4xl font-bold leading-tight text-text-primary">{topic.title}</h1>
         <p className="mt-4 font-body text-lg leading-relaxed text-text-body">{topic.description}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <DifficultyBadge difficulty={topic.difficulty} />
@@ -109,7 +109,7 @@ export default async function TopicPage({ params }: Props) {
           <Heading>Practice</Heading>
           <BulletList items={topic.exercises} icon={PenTool} />
           <div className="mt-6 rounded-xl border border-border bg-bg-secondary p-5">
-            <h3 className="font-display text-lg font-semibold text-text-primary mb-1">Project: {topic.project.title}</h3>
+            <h3 className="font-display text-base font-semibold text-text-primary mb-1">Project: {topic.project.title}</h3>
             <p className="font-body text-[15px] leading-relaxed text-text-body">{topic.project.description}</p>
           </div>
         </section>
@@ -134,7 +134,7 @@ export default async function TopicPage({ params }: Props) {
         <TopicLinks title="Learn next" topics={after} />
 
         <section className="rounded-xl border border-border bg-bg-secondary p-5 sm:p-6">
-          <h2 className="font-display text-xl font-semibold text-text-primary mb-1">See where {topic.title} fits</h2>
+          <h2 className="font-display text-lg font-semibold text-text-primary mb-1">See where {topic.title} fits</h2>
           <p className="font-body text-sm text-text-secondary mb-4">Open it in a roadmap to tick it off and see what comes next.</p>
           <ul className="space-y-2">
             {roadmaps.map(({ slug, title }) => (

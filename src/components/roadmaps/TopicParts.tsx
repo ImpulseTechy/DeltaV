@@ -9,7 +9,7 @@ export const DifficultyBadge = ({ difficulty }: { difficulty: SkillDifficulty })
     Advanced: 'text-danger bg-danger/10 border-danger/20',
   }
   return (
-    <span className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider border ${colors[difficulty]}`}>
+    <span className={`px-2 py-0.5 rounded text-xs font-body border ${colors[difficulty]}`}>
       {difficulty}
     </span>
   )

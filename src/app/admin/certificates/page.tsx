@@ -74,7 +74,7 @@ export default function CertificatesManagerPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-display font-semibold text-3xl text-text-primary">Certificate Manager</h1>
+          <h1 className="font-display font-bold text-2xl text-text-primary">Certificate Manager</h1>
           <p className="font-body text-text-secondary mt-1">Issue and manage student credentials</p>
         </div>
         <button 
@@ -153,7 +153,7 @@ export default function CertificatesManagerPage() {
       {showIssueModal && (
         <Modal label="Issue certificate" onClose={() => setShowIssueModal(false)} className="max-w-md">
             <div className="p-6 border-b border-border flex justify-between items-center">
-              <h2 className="font-display font-semibold text-xl text-text-primary">Issue Certificate</h2>
+              <h2 className="font-display font-semibold text-lg text-text-primary">Issue Certificate</h2>
               <button onClick={() => setShowIssueModal(false)} className="text-text-secondary hover:text-text-primary" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
@@ -198,7 +198,7 @@ export default function CertificatesManagerPage() {
       {/* Revoke Confirm Dialog */}
       {revokeId && (
         <Modal label="Revoke certificate" onClose={() => setRevokeId(null)} dismissible={!isLoading} className="max-w-sm p-6">
-            <h2 className="font-display font-semibold text-xl text-text-primary mb-2">Revoke Certificate</h2>
+            <h2 className="font-display font-semibold text-lg text-text-primary mb-2">Revoke Certificate</h2>
             <p className="font-body text-text-secondary text-sm mb-6">
               Are you sure you want to revoke this certificate? This action cannot be undone and will invalidate the credential publicly.
             </p>

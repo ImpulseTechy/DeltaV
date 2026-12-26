@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Barlow_Condensed, DM_Sans, JetBrains_Mono } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -10,8 +10,7 @@ import { THEME_SCRIPT } from '@/lib/theme'
 import Analytics from '@/components/analytics/Analytics'
 
 // Downloaded when the site is built and served from our own address, so text never waits for Google's servers.
-const display = Barlow_Condensed({ weight: ['600', '700'], subsets: ['latin'], variable: '--barlow-condensed' })
-const body = DM_Sans({ subsets: ['latin'], variable: '--dm-sans' })
+const inter = Inter({ subsets: ['latin'], variable: '--inter' })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--jetbrains-mono', preload: false })
 
 export const metadata: Metadata = {
@@ -26,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} h-full scroll-smooth`} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="en" data-theme="light" className={`${inter.variable} ${mono.variable} h-full scroll-smooth`} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

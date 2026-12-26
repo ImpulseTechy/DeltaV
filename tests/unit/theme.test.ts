@@ -48,16 +48,16 @@ test('the saved theme is applied before the page is drawn, and the button change
     document: { documentElement: root },
     localStorage: { getItem: (k: string) => saved.get(k) ?? null, setItem: (k: string, v: string) => saved.set(k, v) },
   })
-  const load = () => { root.dataset = {}; new Function(THEME_SCRIPT)(); return root.dataset.theme }
-  assert.equal(load(), undefined, 'dark is the default')
+  const load = () => { root.dataset = { theme: 'light' }; new Function(THEME_SCRIPT)(); return root.dataset.theme }
+  assert.equal(load(), 'light', 'light is the default')
   toggleTheme()
-  assert.equal(root.dataset.theme, 'light')
+  assert.equal(root.dataset.theme, undefined)
+  assert.equal(load(), undefined, 'dark is remembered')
+  toggleTheme()
   assert.equal(load(), 'light')
-  toggleTheme()
-  assert.equal(load(), undefined)
 
   Object.assign(globalThis, { localStorage: { getItem() { throw new Error('blocked') }, setItem() { throw new Error('blocked') } } })
-  assert.equal(load(), undefined)
+  assert.equal(load(), 'light')
   toggleTheme()
-  assert.equal(root.dataset.theme, 'light')
+  assert.equal(root.dataset.theme, undefined)
 })

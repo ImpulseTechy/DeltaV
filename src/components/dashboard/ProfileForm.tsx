@@ -10,7 +10,7 @@ import { BRANCHES, YEARS, nameProblem } from '@/lib/profile'
 type ProfileFields = { name: string; phone: string; college: string; year: string; branch: string }
 
 const inputCls =
-  'w-full bg-bg-tertiary border border-border text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50'
+  'w-full bg-bg-field border border-border-light text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50'
 
 export default function ProfileForm({ userId, initial }: { userId: string; initial: ProfileFields }) {
   const router = useRouter()
@@ -66,7 +66,7 @@ export default function ProfileForm({ userId, initial }: { userId: string; initi
 
   const labelCls = 'block text-sm font-medium text-text-primary mb-1.5'
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 bg-bg-secondary border border-border rounded-lg p-6 font-body">
+    <form onSubmit={handleSubmit} className="space-y-4 bg-bg-secondary border border-border rounded-xl p-6 font-body">
       <div>
         <label htmlFor="name" className={labelCls}>Full name</label>
         <input {...field('name')} type="text" required maxLength={80} autoComplete="name" />

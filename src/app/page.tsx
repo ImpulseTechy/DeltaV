@@ -2,6 +2,10 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import LinkArrow from '@/components/ui/LinkArrow'
+import RoadmapArt from '@/components/art/RoadmapArt'
+import HeroScene from '@/components/art/HeroScene'
+import RoadmapCard from '@/components/roadmaps/RoadmapCard'
+import { TOPIC_IDS, getSkill } from '@/data/skills/registry'
 import BranchLink from '@/components/roadmaps/BranchLink'
 import { BRANCHES } from '@/lib/roadmaps/branch'
 import { roadmapsOf } from '@/lib/roadmaps/data'
@@ -15,6 +19,19 @@ export const metadata = pageMetadata({
 })
 
 const link = 'text-accent underline'
+
+const STATS = [
+  [roadmapsOf('job').length + roadmapsOf('skill').length, 'roadmaps'],
+  [TOPIC_IDS.length, 'topics'],
+  [TOPIC_IDS.reduce((sum, id) => sum + getSkill(id)!.questions.length, 0), 'interview questions'],
+]
+
+const HOW = [
+  ['Choose a job', 'See the work, the pay and who can apply.'],
+  ['Learn in order', 'One topic at a time, basics first.'],
+  ['Practise it', 'Exercises, projects and a virtual lab.'],
+  ['Get interview ready', 'Questions with short, clear answers.'],
+]
 
 export default function Home() {
   return (
@@ -33,64 +50,80 @@ export default function Home() {
           { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Delta V', alternateName: 'DeltaV', url: SITE_URL, inLanguage: 'en', publisher: { '@id': ORGANIZATION['@id'] } },
         ],
       }} />
-      <section className="px-4 sm:px-6 pt-20 pb-16 sm:pt-28 sm:pb-24 text-center">
-        <h1 className="font-display text-4xl sm:text-6xl font-semibold uppercase leading-[1.05] tracking-tight text-text-primary">
-          Stop Studying Theory.<br />
-          <span className="text-accent light:text-orange-dark">Start Building Systems.</span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-xl font-body text-lg leading-relaxed text-text-body">
-          Free roadmaps that show what to learn, in what order, with practice and interview questions.
-        </p>
+      <div className="mx-auto max-w-6xl px-3 pt-3 pb-20 sm:px-6 sm:pt-6">
+        <section className="grid items-center gap-8 rounded-2xl bg-hero p-5 pt-8 sm:rounded-3xl sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
+          <div>
+            <h1 className="font-display text-[clamp(1.5rem,7vw,2.5rem)] font-bold leading-[1.15] tracking-tight text-white">
+              Stop studying theory. <span className="block text-orange">Start building systems.</span>
+            </h1>
+            <p className="mt-4 max-w-lg font-body text-base leading-relaxed text-white/75 sm:text-lg">
+              Free roadmaps that show what to learn, in what order, with practice and interview questions.
+            </p>
+            <h2 className="mt-7 font-body text-base font-semibold tracking-normal text-white">What are you studying?</h2>
+            <div className="mt-3 grid max-w-lg grid-cols-2 gap-3">
+              {BRANCHES.map(({ id, name, full }) => (
+                <BranchLink key={id} branch={id} className="flex items-center justify-between gap-2 rounded-xl bg-orange px-4 py-3 text-ink transition-colors hover:bg-orange-light focus-visible:outline-white">
+                  <span className="self-start">
+                    <span className="block font-display text-xl font-bold">{name}</span>
+                    <span className="block font-body text-[13px] font-medium leading-snug">{full}</span>
+                  </span>
+                  <LinkArrow className="text-ink">
+                    <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
+                  </LinkArrow>
+                </BranchLink>
+              ))}
+            </div>
+            <p className="mt-4 font-body text-sm text-white/75">
+              Another branch, or not sure? <BranchLink branch="all" className="font-semibold text-white underline underline-offset-4">See all roadmaps</BranchLink>
+            </p>
+            <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5">
+              {STATS.map(([number, name]) => (
+                <div key={name} className="flex flex-col-reverse">
+                  <dt className="font-body text-[13px] text-white/70">{name}</dt>
+                  <dd className="font-display text-xl font-bold text-white">{number}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <HeroScene />
+        </section>
 
-        <h2 className="mt-12 font-display text-2xl font-semibold text-text-primary">What are you studying?</h2>
-        <div className="mx-auto mt-5 grid max-w-2xl gap-4 sm:grid-cols-2">
-          {BRANCHES.map(({ id, name, full }) => (
-            <BranchLink key={id} branch={id} className="group flex items-center justify-between gap-4 rounded-xl border border-accent bg-bg-secondary px-6 py-5 text-left transition-colors hover:bg-orange/10">
-              <span>
-                <span className="block font-display text-3xl font-semibold text-text-primary">{name}</span>
-                <span className="font-body text-sm text-text-secondary">{full}</span>
-              </span>
-              <LinkArrow>
-                <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
-              </LinkArrow>
-            </BranchLink>
-          ))}
-        </div>
-        <p className="mt-5 font-body text-[15px] text-text-secondary">
-          Another branch, or not sure? <BranchLink branch="all" className={link}>See all roadmaps</BranchLink>
-        </p>
-      </section>
-
-      <section className="border-t border-border px-4 sm:px-6 py-16">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="font-display text-2xl md:text-3xl font-semibold text-text-primary">Already know the job you want?</h2>
-          <ul className="mt-6 flex flex-wrap gap-3">
-            {roadmapsOf('job').map(({ id, title }) => (
-              <li key={id}>
-                <Link href={`/roadmaps/${id}`} className="block rounded-full border border-border px-4 py-2 font-body text-[15px] text-text-body transition-colors hover:border-accent hover:text-text-primary">{title}</Link>
+        <section className="mt-12" aria-labelledby="how">
+          <h2 id="how" className="sr-only">How it works</h2>
+          <ol className="grid grid-cols-2 gap-x-0 gap-y-7 lg:grid-cols-4">
+            {HOW.map(([name, text]) => (
+              <li key={name} className="pr-4">
+                <span aria-hidden="true" className="mb-3 flex items-center gap-2 after:h-px after:flex-1 after:bg-border-light/60"><span className="h-2.5 w-2.5 rounded-full bg-orange" /></span>
+                <h3 className="font-display text-base font-bold text-text-primary sm:text-lg">{name}</h3>
+                <p className="mt-0.5 font-body text-sm leading-relaxed text-text-secondary">{text}</p>
               </li>
             ))}
-          </ul>
-        </div>
-      </section>
+          </ol>
+        </section>
 
-      <section className="border-t border-border px-4 sm:px-6 py-16">
-        <div className="mx-auto flex max-w-4xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
-            <h2 className="font-display text-2xl md:text-3xl font-semibold text-text-primary">Practise in DeltaV Lab</h2>
+        <section className="mt-14">
+          <h2 className="font-display text-xl font-bold text-text-primary sm:text-2xl">Already know the job you want?</h2>
+          <p className="mt-1 font-body text-[15px] text-text-secondary">Open its roadmap and start from the first step.</p>
+          <ul className="mt-5 grid gap-3 md:grid-cols-2">
+            {roadmapsOf('job').map(({ id, title, summary }) => <li key={id}><RoadmapCard id={id} title={title} summary={summary} /></li>)}
+          </ul>
+        </section>
+
+        <section className="mt-14 flex flex-col gap-5 rounded-2xl border border-border bg-bg-secondary p-5 sm:p-6 md:flex-row md:items-center md:gap-7">
+          <RoadmapArt id="lab" className="w-full sm:w-52" />
+          <div className="flex-1">
+            <h2 className="font-display text-xl font-bold text-text-primary sm:text-2xl">Practise in DeltaV Lab</h2>
             <p className="mt-2 font-body text-[15px] leading-relaxed text-text-secondary">
               Wire motor starters, switchgear, drives and PLC panels in your browser, then press Simulate to see if they work. It is free.
             </p>
           </div>
-          <Button variant="ghost" size="lg" href={LAB_URL} className="shrink-0">Open DeltaV Lab →</Button>
-        </div>
-      </section>
+          <Button size="lg" href={LAB_URL} className="shrink-0">Open DeltaV Lab →</Button>
+        </section>
 
-      <section className="border-t border-border px-4 sm:px-6 py-10">
-        <p className="mx-auto max-w-4xl font-body text-[15px] leading-relaxed text-text-secondary">
+        <p className="mt-8 font-body text-[15px] leading-relaxed text-text-secondary">
           Teaching at a college? <Link href="/workshops" className={link}>See our workshops</Link>. Want to learn live? <Link href="/courses" className={link}>Courses are coming</Link>.
         </p>
-      </section>
+      </div>
     </div>
   )
 }

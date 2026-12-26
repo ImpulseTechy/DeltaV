@@ -29,7 +29,7 @@ export default async function ClassroomPage({ params }: Props) {
     // User is not enrolled in this course
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-        <h1 className="font-display font-semibold text-text-primary text-3xl mb-4">You are not in this course</h1>
+        <h1 className="font-display font-bold text-text-primary text-2xl mb-4">You are not in this course</h1>
         <p className="font-body text-text-secondary max-w-md mx-auto mb-8">
           This account has not joined this course. If you think that is a mistake, <Link href="/contact" className="text-accent underline">contact us</Link>.
         </p>
@@ -55,12 +55,12 @@ export default async function ClassroomPage({ params }: Props) {
           <span className="mx-2">›</span>
           <span className="text-text-primary truncate">{title}</span>
         </div>
-        <h1 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl tracking-wide">
+        <h1 className="font-display font-bold text-text-primary text-2xl sm:text-3xl">
           {title}
         </h1>
       </div>
 
-      <div className="bg-bg-secondary border border-border rounded-lg p-1 sm:p-6">
+      <div className="bg-bg-secondary border border-border rounded-xl p-1 sm:p-6">
         <CourseTabs
           sessions={sessions}
           materials={materials}

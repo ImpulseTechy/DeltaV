@@ -21,10 +21,10 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={clsx('flex flex-col mb-10', className)} id={id}>
-      <span className="font-mono text-[11px] text-accent tracking-widest uppercase mb-2">
+      <span className="font-body text-sm font-semibold text-accent mb-2">
         {label}
       </span>
-      <Heading className="font-display text-3xl md:text-4xl text-text-primary font-semibold leading-tight mb-2">
+      <Heading className="font-display text-2xl md:text-3xl text-text-primary font-semibold leading-tight mb-2">
         {title}
       </Heading>
       {subtitle && (

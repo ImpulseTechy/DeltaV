@@ -49,7 +49,7 @@ export default function NotifyForm({ courseId }: { courseId: string }) {
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="flex-1 min-w-0 bg-bg-tertiary border border-border rounded px-3 py-1.5 text-[13px] text-text-primary focus:outline-none focus:border-accent font-body"
+        className="flex-1 min-w-0 bg-bg-field border border-border-light rounded px-3 py-1.5 text-[13px] text-text-primary focus:outline-none focus:border-accent font-body"
       />
       <Button type="submit" variant="primary" size="sm" loading={loading}>
         Join

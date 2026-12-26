@@ -16,7 +16,7 @@ export default async function MyCoursesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl tracking-wide mb-2">
+        <h1 className="font-display font-bold text-text-primary text-2xl sm:text-3xl mb-2">
           My Courses
         </h1>
         <p className="font-body text-text-secondary text-[15px]">
@@ -25,7 +25,7 @@ export default async function MyCoursesPage() {
       </div>
 
       {!enrollments || enrollments.length === 0 ? (
-        <div className="bg-bg-secondary border border-border rounded-lg p-10 text-center">
+        <div className="bg-bg-secondary border border-border rounded-xl p-10 text-center">
           <p className="font-body text-text-secondary mb-6">You have not joined a course yet. See what is coming, or start a free roadmap now.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button href="/roadmaps">Start a Roadmap</Button>
@@ -43,8 +43,8 @@ export default async function MyCoursesPage() {
             const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
             
             return (
-              <div key={enrollment.id} className="bg-bg-secondary border border-border rounded-lg p-5 flex flex-col">
-                <h2 className="font-display font-semibold text-text-primary text-2xl mb-1 line-clamp-2">
+              <div key={enrollment.id} className="bg-bg-secondary border border-border rounded-xl p-5 flex flex-col">
+                <h2 className="font-display font-semibold text-text-primary text-xl mb-1 line-clamp-2">
                   {title}
                 </h2>
                 <p className="font-body text-text-secondary text-sm mb-6">
@@ -54,7 +54,7 @@ export default async function MyCoursesPage() {
                 <div className="mt-auto">
                   <div className="flex justify-between items-center mb-2">
                     <span className="font-body text-[13px] text-text-secondary">Course Progress</span>
-                    <span className="font-mono text-[11px] text-accent">{progress}%</span>
+                    <span className="font-body text-xs text-accent">{progress}%</span>
                   </div>
                   <div className="w-full h-1.5 bg-bg-tertiary rounded-full overflow-hidden mb-6">
                     <div className="h-full bg-orange" style={{ width: `${progress}%` }} />

@@ -34,7 +34,7 @@ export default function CourseListClient({ courses }: CourseListClientProps) {
     <>
       {/* Filter Bar (Sticky) */}
       <div className="sticky top-16 z-40 bg-bg-primary/95 backdrop-blur border-b border-border py-3">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-3 overflow-x-auto hide-scrollbar pb-1">
             {filters.map((topic) => (
               <button
@@ -56,7 +56,7 @@ export default function CourseListClient({ courses }: CourseListClientProps) {
       </div>
 
       {/* Course Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
         <h2 className="sr-only">Course list</h2>
         {filteredCourses.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

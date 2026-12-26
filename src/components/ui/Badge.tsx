@@ -10,7 +10,7 @@ interface BadgeProps {
 }
 
 export default function Badge({ variant = 'default', label, children, className, id }: BadgeProps) {
-  const baseClasses = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold font-mono border transition-colors'
+  const baseClasses = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold font-body border transition-colors'
 
   const variantClasses = {
     open: 'bg-emerald-500/15 border-emerald-600 text-emerald-400',

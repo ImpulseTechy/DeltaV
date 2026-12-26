@@ -19,10 +19,10 @@ export default async function CoursesPage() {
     <div className="min-h-screen">
       {/* Page header section */}
       <section className="py-16 bg-bg-primary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <SectionHeading
             as="h1"
-            label="COURSES"
+            label="Courses"
             title={anyOpen ? 'Pick your course.' : 'Live courses are coming.'}
             subtitle={anyOpen
               ? 'Courses with admissions open can be joined now. For the others, leave your email.'

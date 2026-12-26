@@ -45,29 +45,28 @@ const WORKSHOPS = [
     slug: 'build-your-own-satellite',
     icon: Satellite,
     title: 'Build Your Own Satellite (Flagship)',
-    desc: 'Build a functional CubeSat and work with a real ground station setup.',
-    isFlagship: true
+    desc: 'Build a functional CubeSat and work with a real ground station setup.'
   }
 ]
 
 export default function WorkshopsPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-24">
       <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Workshops', path: '/workshops' }]} />
-      <h1 className="mt-6 font-display text-4xl md:text-5xl font-semibold leading-tight text-text-primary">Workshops for colleges</h1>
+      <h1 className="mt-6 font-display text-3xl md:text-4xl font-bold leading-tight text-text-primary">Workshops for colleges</h1>
       <p className="mt-4 max-w-2xl font-body text-lg leading-relaxed text-text-body">
         We come to your college and your students build real things. We handle the equipment and the teaching. Free for eligible colleges.
       </p>
       <Button variant="primary" size="lg" href="/book-workshop" className="mt-6">Book a Workshop →</Button>
 
       <ul className="mt-12 grid gap-4 sm:grid-cols-2">
-        {WORKSHOPS.map(({ slug, icon: Icon, title, desc, isFlagship }) => (
+        {WORKSHOPS.map(({ slug, icon: Icon, title, desc }) => (
           <li key={slug}>
-            <Link href={`/workshops/${slug}`} className="group flex h-full gap-4 rounded-lg border border-border bg-bg-secondary p-5 transition-colors hover:border-accent/60">
+            <Link href={`/workshops/${slug}`} className="group flex h-full gap-4 rounded-xl border border-border bg-bg-secondary p-5 transition-colors hover:border-accent/60">
               <Icon aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" />
               <span>
-                <span className="block font-display text-lg font-semibold leading-snug text-text-primary group-hover:text-accent-light transition-colors">
-                  {title}{isFlagship && ' (Flagship)'}
+                <span className="block font-display text-base font-semibold leading-snug text-text-primary group-hover:text-accent-light transition-colors">
+                  {title}
                 </span>
                 {publishable(desc) && <span className="mt-1 block font-body text-sm leading-relaxed text-text-secondary">{publishable(desc)}</span>}
               </span>

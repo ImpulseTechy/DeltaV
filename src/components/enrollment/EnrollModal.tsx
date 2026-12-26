@@ -188,7 +188,7 @@ export default function EnrollModal({
         <div className="p-6 md:p-8" aria-live="polite">
           {paymentStatus === 'idle' && (
             <>
-              <h2 className="font-display font-semibold text-2xl text-text-primary mb-6">Order Summary</h2>
+              <h2 className="font-display font-semibold text-xl text-text-primary mb-6">Order Summary</h2>
               
               <div className="mb-6 space-y-1">
                 <h3 className="text-text-primary font-medium text-lg leading-tight">{courseTitle}</h3>
@@ -241,7 +241,7 @@ export default function EnrollModal({
           {paymentStatus === 'processing' && (
             <div className="flex flex-col items-center justify-center py-10 text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent mb-6"></div>
-              <h2 className="text-text-primary font-display text-2xl font-semibold mb-2">Processing Payment</h2>
+              <h2 className="text-text-primary font-display text-xl font-semibold mb-2">Processing Payment</h2>
               <p className="text-text-secondary text-sm">
                 Please do not close this window or click back.<br/>We are confirming your enrollment.
               </p>
@@ -255,7 +255,7 @@ export default function EnrollModal({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h2 className="text-text-primary font-display text-2xl font-semibold mb-2">Enrollment Confirmed!</h2>
+              <h2 className="text-text-primary font-display text-xl font-semibold mb-2">Enrollment Confirmed!</h2>
               <p className="text-text-secondary text-sm mb-6">Redirecting you to the dashboard...</p>
             </div>
           )}
@@ -267,7 +267,7 @@ export default function EnrollModal({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h2 className="text-text-primary font-display text-2xl font-semibold mb-2">Payment Received</h2>
+              <h2 className="text-text-primary font-display text-xl font-semibold mb-2">Payment Received</h2>
               <p className="text-text-secondary text-sm mb-6">
                 Your enrollment is still being confirmed, so please do not pay again. Check your dashboard in a few minutes, or email {CONTACT_EMAIL} if it does not appear.
               </p>
