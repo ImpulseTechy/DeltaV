@@ -3,34 +3,36 @@
 /* `light:` classes apply in light mode only. */
 @custom-variant light (&:where([data-theme=light] *));
 
-/* Every colour of the site, as it looks in dark mode. The light values are below. */
+/* Every colour of the site, as it looks in dark mode. Light mode, the default, is below. */
 @theme {
-  --color-bg-primary: #121212;   /* the page */
-  --color-bg-secondary: #1A1A1A; /* cards and fields */
-  --color-bg-tertiary: #242424;
-  --color-bg-deep: #0D0D0D;      /* dashboard and admin menus */
-  --color-bg-panel: #18181B;
-  --color-bg-raised: #27272A;    /* small buttons, hovered rows */
-  --color-bg-raised-hover: #2C2C30;
+  --color-bg-primary: #0E1420;   /* the page */
+  --color-bg-secondary: #161E2B; /* cards and fields */
+  --color-bg-tertiary: #1F2937;
+  --color-bg-field: #1F2937;     /* boxes to type or choose in */
+  --color-bg-deep: #0A0F18;      /* dashboard and admin menus */
+  --color-bg-panel: #131A26;
+  --color-bg-raised: #243042;    /* small buttons, hovered rows */
+  --color-bg-raised-hover: #2B384B;
 
   /* Orange has two jobs: `orange` fills buttons, `accent` is for text, links, icons and lines. */
-  --color-orange: #FF6B00;
-  --color-orange-light: #FF8C3A;
+  --color-orange: #FF7A1A;
+  --color-orange-light: #FF9142;
   --color-orange-dark: #E66000;
-  --color-orange-dim: rgba(255, 107, 0, 0.12);
-  --color-on-orange: #FFFFFF;
-  --color-accent: #FF6B00;
-  --color-accent-light: #FF8C3A;
+  --color-orange-dim: rgba(255, 122, 26, 0.12);
+  --color-on-orange: #18212D;
+  --color-ink: #18212D;          /* text on drawings that stay light in both modes */
+  --color-accent: #FF8A33;
+  --color-accent-light: #FFA35C;
 
-  --color-text-primary: #FFFFFF;
-  --color-text-body: #D4D4D8;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: #8E8E98;   /* readable (4.5:1) on every dark background above */
-  --color-text-faint: #71717A;   /* icons only */
+  --color-text-primary: #F4F7FB;
+  --color-text-body: #CBD5E1;
+  --color-text-secondary: #A3B1C4;
+  --color-text-muted: #94A3B8;   /* readable (4.5:1) on every dark background above */
+  --color-text-faint: #64748B;   /* icons only */
 
-  --color-border: #3F3F46;
-  --color-border-light: #52525B;
-  --color-border-subtle: #27272A;
+  --color-border: #2A3649;
+  --color-border-light: #42516A;
+  --color-border-subtle: #1D2736;
 
   --color-success: #4ADE80;
   --color-success-fill: #4ADE80;
@@ -38,46 +40,47 @@
   --color-warning: #FBBF24;
   --color-danger: #F87171;
 
-  --font-display: var(--barlow-condensed), sans-serif;
-  --font-body: var(--dm-sans), sans-serif;
+  /* One typeface, the same as DeltaV Lab. Headings differ by weight and tighter letters. */
+  --font-display: var(--inter), system-ui, sans-serif;
+  --font-body: var(--inter), system-ui, sans-serif;
   --font-mono: var(--jetbrains-mono), monospace;
 }
 
 /* Light mode. Text colours are at least 4.5:1 on the backgrounds they are used on. */
 :root[data-theme='light'] {
-  --color-bg-primary: #FAFAFA;
+  --color-bg-primary: #EEF1F5;
   --color-bg-secondary: #FFFFFF;
-  --color-bg-tertiary: #F1F1F3;
+  --color-bg-tertiary: #E6EAF0;
+  --color-bg-field: #FFFFFF;
   --color-bg-deep: #FFFFFF;
-  --color-bg-panel: #F1F1F3;
-  --color-bg-raised: #E4E4E7;
-  --color-bg-raised-hover: #E4E4E7;
+  --color-bg-panel: #F5F7FA;
+  --color-bg-raised: #E2E7EE;
+  --color-bg-raised-hover: #D8DFE8;
 
-  --color-on-orange: #18181B;
-  --color-accent: #B43E00;
+  --color-accent: #A84300;
   --color-accent-light: #8A2F00;
 
-  --color-text-primary: #18181B;
-  --color-text-body: #3F3F46;
-  --color-text-secondary: #52525B;
-  --color-text-muted: #62626B;
+  --color-text-primary: #18212D;
+  --color-text-body: #3A4757;
+  --color-text-secondary: #4D5B6E;
+  --color-text-muted: #566477;
 
-  --color-border: #D4D4D8;
-  --color-border-light: #A1A1AA;
-  --color-border-subtle: #E4E4E7;
+  --color-border: #DFE4EA;
+  --color-border-light: #A9B4C2;
+  --color-border-subtle: #E6EAF0;
 
   --color-success: #166534;
   --color-success-fill: #16A34A;
   --color-ok: #166534;
-  --color-warning: #854D0E;
+  --color-warning: #713F12;
   --color-danger: #B91C1C;
 
   /* Tailwind's own colours, used for messages and labels. */
   --color-red-200: #991B1B;
   --color-red-400: #B91C1C;
   --color-red-500: #B91C1C;
-  --color-yellow-400: #854D0E;
-  --color-yellow-500: #854D0E;
+  --color-yellow-400: #713F12;
+  --color-yellow-500: #713F12;
   --color-green-400: #166534;
   --color-green-500: #166534;
   --color-emerald-400: #065F46;
@@ -101,27 +104,28 @@
   body {
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
-    font-family: var(--dm-sans), sans-serif;
+    font-family: var(--font-body);
   }
 
   h1, h2, h3 {
-    font-family: var(--barlow-condensed), sans-serif;
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
     font-weight: 600;
     color: var(--color-text-primary);
   }
 
   h1 {
-    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
     line-height: 1.15;
   }
 
   h2 {
-    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+    font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
     line-height: 1.2;
   }
 
   h3 {
-    font-size: 1.5rem;
+    font-size: 1.125rem;
     line-height: 1.3;
   }
 
@@ -159,4 +163,22 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* The dark panel at the top of the main pages, the same in light and dark mode. Text on it is white. */
+@utility bg-hero {
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgb(255 122 26 / 0.2), transparent 55%),
+    linear-gradient(160deg, #1D283A, #0B101A);
+}
+
+/* The picture on the home page plays once, for five seconds: the signal runs along the board, then the fan turns. */
+@keyframes signal { to { stroke-dashoffset: 0; } }
+@keyframes light-up { to { opacity: 1; } }
+@keyframes spin-down { to { transform: rotate(1260deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-signal { stroke-dasharray: 100; stroke-dashoffset: 100; animation: signal 2.6s 0.3s ease-in-out forwards; }
+  .scene-light { opacity: 0; animation: light-up 0.3s var(--at) ease-out forwards; }
+  .scene-fan { transform-box: fill-box; transform-origin: center; animation: spin-down 2.3s 2.7s cubic-bezier(0.3, 0, 0.3, 1) forwards; }
 }

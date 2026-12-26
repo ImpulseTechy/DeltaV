@@ -11,15 +11,15 @@ export default function CourseCard({ title, topicTag, tagline, batch, slug }: Co
   const [showNotifyForm, setShowNotifyForm] = useState(false)
 
   return (
-    <div className="flex flex-col bg-bg-secondary border border-border hover:border-border-light rounded-lg p-5 transition-all duration-300 min-h-[260px]">
+    <div className="flex flex-col bg-bg-secondary border border-border hover:border-border-light rounded-xl p-5 transition-all duration-300 min-h-[260px]">
       <div className="flex items-start justify-between gap-3 mb-4">
-        <span className="font-mono text-[10px] text-accent border border-accent/30 bg-orange/5 px-2.5 py-0.5 rounded tracking-wider uppercase">
+        <span className="font-body text-xs text-accent border border-accent/30 bg-orange/5 px-2.5 py-0.5 rounded">
           {topicTag}
         </span>
         <Badge variant={batch ? 'open' : 'upcoming'} label={batch ? 'Admissions Open' : 'Upcoming'} />
       </div>
 
-      <h3 className="font-display text-text-primary text-[1.4rem] font-semibold leading-snug mb-3">
+      <h3 className="font-display text-text-primary text-lg font-semibold leading-snug mb-3">
         <Link href={`/courses/${slug}`} className="hover:text-accent-light transition-colors">{title}</Link>
       </h3>
 

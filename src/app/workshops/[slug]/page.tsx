@@ -241,7 +241,7 @@ export default async function WorkshopPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-bg-primary pt-24 pb-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
         
         {/* 1. Breadcrumb */}
         <div className="flex items-center text-text-muted font-body text-[13px] mb-6">
@@ -253,17 +253,17 @@ export default async function WorkshopPage({ params }: Props) {
         {/* 2. Tags */}
         <div className="flex items-center gap-3 mb-6">
           {workshop.duration && (
-            <span className="font-mono text-[11px] text-accent border border-accent/30 bg-orange/5 px-2.5 py-0.5 rounded tracking-wider uppercase">
-              [{workshop.duration}]
+            <span className="font-body text-xs text-accent border border-accent/30 bg-orange/5 px-2.5 py-0.5 rounded">
+              {workshop.duration}
             </span>
           )}
-          <span className="font-mono text-[11px] text-accent border border-accent/30 bg-orange/5 px-2.5 py-0.5 rounded tracking-wider uppercase">
-            [{workshop.topicTag}]
+          <span className="font-body text-xs text-accent border border-accent/30 bg-orange/5 px-2.5 py-0.5 rounded">
+            {workshop.topicTag}
           </span>
         </div>
 
         {/* 3. H1 & 4. One-liner */}
-        <h1 className="font-display font-semibold text-text-primary text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
+        <h1 className="font-display font-bold text-text-primary text-[1.75rem] sm:text-4xl leading-tight mb-6">
           {renderText(workshop.heading)}
         </h1>
         <p className="font-body text-text-secondary text-lg sm:text-xl leading-relaxed max-w-3xl mb-10">
@@ -273,7 +273,7 @@ export default async function WorkshopPage({ params }: Props) {
         {/* 6. LEARNING OUTCOMES */}
         {workshop.learningOutcomes && (
         <div className="mb-16">
-          <h2 className="font-mono text-accent text-sm mb-8 tracking-widest uppercase">WHAT STUDENTS WILL BUILD</h2>
+          <h2 className="font-display text-xl font-bold text-text-primary mb-8">What students will build</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {workshop.learningOutcomes.map((item: string, idx: number) => (
               <div key={idx} className="flex items-start gap-3 bg-bg-secondary p-4 border border-border rounded-lg">
@@ -288,8 +288,8 @@ export default async function WorkshopPage({ params }: Props) {
         {/* 6.5 WORKSHOP CHALLENGE */}
         {challengeParagraphs.length > 0 && (
           <div className="mb-16">
-            <h2 className="font-mono text-accent text-sm mb-8 tracking-widest uppercase">WORKSHOP CHALLENGE</h2>
-            <div className="bg-bg-secondary border border-border rounded-lg p-6 sm:p-8">
+            <h2 className="font-display text-xl font-bold text-text-primary mb-8">Workshop challenge</h2>
+            <div className="bg-bg-secondary border border-border rounded-xl p-6 sm:p-8">
               <div className="space-y-4 font-body text-base text-text-secondary leading-relaxed">
                 {challengeParagraphs.map((paragraph: string, idx: number) => (
                   <p key={idx} className={paragraph.startsWith('•') ? "pl-4 text-text-primary" : "text-text-primary"}>{renderText(paragraph)}</p>
@@ -302,7 +302,7 @@ export default async function WorkshopPage({ params }: Props) {
         {/* 7. WORKSHOP AGENDA */}
         {workshop.agenda && (
         <div className="mb-16">
-          <h2 className="font-mono text-accent text-sm mb-8 tracking-widest uppercase">DAY AGENDA</h2>
+          <h2 className="font-display text-xl font-bold text-text-primary mb-8">Day agenda</h2>
           <div className="space-y-0 relative before:absolute before:inset-0 before:ml-2.5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border before:to-transparent">
             {workshop.agenda.map((item, idx: number) => {
               const isHeader = !item.duration;
@@ -315,7 +315,7 @@ export default async function WorkshopPage({ params }: Props) {
                   {isHeader && <div className="absolute inset-0 bg-orange/10 z-0"></div>}
                   <div className="relative z-10">
                     <div className={`flex items-center ${isHeader ? 'justify-center' : 'justify-between'} mb-1`}>
-                      <span className={`font-mono text-accent text-sm ${isHeader ? 'font-bold' : ''}`}>{item.time}</span>
+                      <span className={`font-body text-accent text-sm ${isHeader ? 'font-bold' : ''}`}>{item.time}</span>
                       {!isHeader && <span className="font-body text-text-muted text-[13px]">{item.duration}</span>}
                     </div>
                     <p className={`font-body ${isHeader ? 'text-accent font-semibold' : 'text-text-primary'} text-[15px]`}>{renderText(item.task)}</p>
@@ -334,8 +334,8 @@ export default async function WorkshopPage({ params }: Props) {
         )}
 
         {/* 8. WHO SHOULD ATTEND */}
-        <div className="mb-16 bg-bg-secondary border border-border rounded-lg p-6 sm:p-8">
-          <h2 className="font-mono text-accent text-sm mb-4 tracking-widest uppercase">WHO SHOULD ATTEND</h2>
+        <div className="mb-16 bg-bg-secondary border border-border rounded-xl p-6 sm:p-8">
+          <h2 className="font-display text-xl font-bold text-text-primary mb-4">Who should attend</h2>
           <p className="font-body text-text-primary text-base leading-relaxed">
             {(whoShouldAttend || 'ECE/EEE students Year 2–4 | Robotics/IoT club members | Students preparing for core ECE internships')}
           </p>
@@ -344,7 +344,7 @@ export default async function WorkshopPage({ params }: Props) {
         {/* 9. EQUIPMENT & REQUIREMENTS */}
         {workshop.equipment && (
         <div className="mb-16">
-          <h2 className="font-mono text-accent text-sm mb-6 tracking-widest uppercase">EQUIPMENT & REQUIREMENTS</h2>
+          <h2 className="font-display text-xl font-bold text-text-primary mb-6">Equipment & requirements</h2>
           <div className="space-y-4 font-body text-base text-text-secondary leading-relaxed">
             {workshop.equipment.map((eq, idx) => (
               <p key={idx}><strong className="text-text-primary">{eq.type}:</strong> {eq.desc}</p>
@@ -355,24 +355,24 @@ export default async function WorkshopPage({ params }: Props) {
 
         {/* 10. SAMPLE CERTIFICATE */}
         <div className="mb-16">
-          <h2 className="font-mono text-accent text-sm mb-6 tracking-widest uppercase">SAMPLE CERTIFICATE</h2>
+          <h2 className="font-display text-xl font-bold text-text-primary mb-6">Sample certificate</h2>
           <div className="w-full aspect-[1.414] sm:aspect-video bg-bg-secondary rounded-xl border-2 border-border flex flex-col items-center justify-center p-8 relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange to-orange-light"></div>
-            <div className="font-display text-text-muted text-2xl tracking-[0.2em] mb-8">CERTIFICATE OF COMPLETION</div>
+            <div className="font-display text-text-muted text-xl tracking-[0.2em] mb-8">CERTIFICATE OF COMPLETION</div>
             <div className="font-body text-text-secondary text-sm mb-4">This is proudly presented to</div>
-            <div className="font-display font-bold text-text-primary text-4xl sm:text-5xl tracking-wide mb-6">AARAV MEHTA</div>
+            <div className="font-display font-bold text-text-primary text-3xl sm:text-4xl mb-6">AARAV MEHTA</div>
             <div className="font-body text-text-secondary text-sm text-center max-w-md">
               {workshop.certificateMsg || `For successfully completing the ${workshop.heading} and building a functional prototype.`}
             </div>
-            <div aria-hidden="true" className="absolute bottom-8 right-8 font-display font-bold text-accent text-xl opacity-50">Δ DELTA V</div>
-            <div className="absolute bottom-8 left-8 font-mono text-text-muted text-sm border-t border-border pt-2">Date: {formatDate(new Date())}</div>
+            <div aria-hidden="true" className="absolute bottom-8 right-8 font-display font-bold text-accent text-lg opacity-50">Δ DELTA V</div>
+            <div className="absolute bottom-8 left-8 font-body text-text-muted text-sm border-t border-border pt-2">Date: {formatDate(new Date())}</div>
           </div>
         </div>
 
         {/* 10.5 RECOGNITION & REWARDS */}
         <div className="mb-16">
-          <h2 className="font-mono text-accent text-sm mb-6 tracking-widest uppercase">RECOGNITION & REWARDS</h2>
-          <div className="bg-bg-secondary border border-border rounded-lg p-6 sm:p-8 space-y-4 font-body text-base text-text-primary leading-relaxed">
+          <h2 className="font-display text-xl font-bold text-text-primary mb-6">Recognition & rewards</h2>
+          <div className="bg-bg-secondary border border-border rounded-xl p-6 sm:p-8 space-y-4 font-body text-base text-text-primary leading-relaxed">
             <p>Every student who completes the workshop receives a Certificate of Completion.</p>
             <p>Each workshop closes with a team competition, judged on tasks specific to that workshop{challengeParagraphs.length > 0 && <> (see &quot;Workshop Challenge&quot; above)</>}. The top 3 teams receive:</p>
             <ul className="list-disc pl-6 space-y-2 text-text-secondary">
@@ -385,14 +385,14 @@ export default async function WorkshopPage({ params }: Props) {
 
         {/* 11. FAQs */}
         <div className="mb-16">
-          <h2 className="font-mono text-accent text-sm mb-6 tracking-widest uppercase">FAQS</h2>
+          <h2 className="font-display text-xl font-bold text-text-primary mb-6">FAQs</h2>
           <Accordion items={renderedFAQS} />
         </div>
 
         {/* 11.5 CONTACT US */}
         <div className="mb-24">
-          <h2 className="font-mono text-accent text-sm mb-6 tracking-widest uppercase">CONTACT US</h2>
-          <div className="bg-bg-secondary border border-border rounded-lg p-6 sm:p-8 font-body text-base text-text-primary leading-relaxed">
+          <h2 className="font-display text-xl font-bold text-text-primary mb-6">Contact us</h2>
+          <div className="bg-bg-secondary border border-border rounded-xl p-6 sm:p-8 font-body text-base text-text-primary leading-relaxed">
             <p className="mb-4">Have questions about this workshop? Reach out directly:</p>
             <div className="space-y-2 text-text-secondary">
               <p><strong className="text-text-primary">Phone:</strong> 7020139222 (Yogesh Bawane) &middot; 9058192559 (Madhav Agarwal)</p>
@@ -403,7 +403,7 @@ export default async function WorkshopPage({ params }: Props) {
 
         {/* 12. CTA SECTION */}
         <div className="w-full border-t-4 border-accent pt-12 text-center pb-8">
-          <h2 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl mb-8">
+          <h2 className="font-display font-semibold text-text-primary text-2xl sm:text-3xl mb-8">
             Ready to book this workshop for your college?
           </h2>
           <Button 

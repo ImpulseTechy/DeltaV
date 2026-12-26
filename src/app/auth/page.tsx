@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useSyncExternalStore, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Button from '@/components/ui/Button'
+import Logo from '@/components/ui/Logo'
 import { createClient } from '@/lib/supabase/client'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
 import { safeNextPath } from '@/lib/auth/redirect'
@@ -203,12 +204,10 @@ function AuthContent() {
 
   return (
     <div className="min-h-screen flex items-start justify-center pt-20 px-4 bg-bg-primary">
-      <div className="w-full max-w-[420px] bg-bg-secondary border border-border rounded-xl p-6 sm:p-8 shadow-xl">
+      <div className="w-full max-w-[420px] bg-bg-secondary border border-border rounded-2xl p-6 sm:p-8 shadow-xl">
         <div className="flex flex-col items-center mb-8">
-          <div className="text-accent text-3xl font-display font-bold flex items-center gap-2 mb-4">
-            <span className="text-4xl">Δ</span> DELTA V
-          </div>
-          <h1 className="text-text-primary text-2xl font-display font-semibold mb-2">
+          <Logo className="mb-5 h-10" />
+          <h1 className="text-text-primary text-xl font-display font-bold mb-2">
             {forRoadmap ? 'Sign in to open your roadmap' : 'Sign in to Delta V'}
           </h1>
           <p className="text-text-secondary text-[13px] text-center max-w-[280px]">
@@ -232,7 +231,7 @@ function AuthContent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}
-                className="w-full bg-bg-tertiary border border-border text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
+                className="w-full bg-bg-field border border-border-light text-text-primary rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
               />
             </div>
 
@@ -312,7 +311,7 @@ function AuthContent() {
                     onKeyDown={(e) => handleKeyDown(index, e)}
                     onPaste={handlePaste}
                     disabled={isLoading}
-                    className="flex-1 min-w-0 max-w-[44px] h-[52px] bg-bg-tertiary border border-border rounded-md text-text-primary text-xl text-center font-semibold focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
+                    className="flex-1 min-w-0 max-w-[44px] h-[52px] bg-bg-field border border-border-light rounded-md text-text-primary text-xl text-center font-semibold focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
                   />
                 ))}
               </div>

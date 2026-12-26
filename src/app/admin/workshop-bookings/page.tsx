@@ -93,7 +93,7 @@ export default function WorkshopBookingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display font-semibold text-3xl text-text-primary">Workshop Bookings</h1>
+        <h1 className="font-display font-bold text-2xl text-text-primary">Workshop Bookings</h1>
         <p className="font-body text-text-secondary mt-1">Manage institutional workshop requests</p>
       </div>
 
@@ -200,7 +200,7 @@ export default function WorkshopBookingsPage() {
       {viewBooking && (
         <Modal label="Booking details" drawer onClose={() => setViewBooking(null)}>
             <div className="p-6 border-b border-border flex justify-between items-center bg-bg-primary sticky top-0 z-10">
-              <h2 className="font-display font-semibold text-xl text-text-primary">Booking Details</h2>
+              <h2 className="font-display font-semibold text-lg text-text-primary">Booking Details</h2>
               <button onClick={() => setViewBooking(null)} className="text-text-secondary hover:text-text-primary" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
@@ -268,7 +268,7 @@ export default function WorkshopBookingsPage() {
       {/* Approve Confirm Dialog */}
       {confirmApproveId && (
         <Modal label="Confirm workshop" onClose={() => setConfirmApproveId(null)} dismissible={!isLoading} className="max-w-sm p-6">
-            <h2 className="font-display font-semibold text-xl text-text-primary mb-2">Confirm Workshop</h2>
+            <h2 className="font-display font-semibold text-lg text-text-primary mb-2">Confirm Workshop</h2>
             <p className="font-body text-text-secondary text-sm mb-6">
               Are you sure you want to approve this workshop? This will immediately send a confirmation email to the coordinator.
             </p>
@@ -294,7 +294,7 @@ export default function WorkshopBookingsPage() {
       {/* Reject Modal */}
       {rejectId && (
         <Modal label="Reject workshop" onClose={() => setRejectId(null)} dismissible={!isLoading} className="max-w-sm p-6">
-            <h2 className="font-display font-semibold text-xl text-text-primary mb-2">Reject Workshop</h2>
+            <h2 className="font-display font-semibold text-lg text-text-primary mb-2">Reject Workshop</h2>
             <p className="font-body text-text-secondary text-sm mb-4">
               Please provide a reason for rejecting this request. This will be included in the email sent to the coordinator.
             </p>

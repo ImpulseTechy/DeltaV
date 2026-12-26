@@ -28,7 +28,7 @@ export default async function VerifyCertificatePage({ params }: Props) {
     return (
       <div className="max-w-[520px] mx-auto py-20 px-4 text-center">
         <ShieldX className="w-14 h-14 text-text-muted mx-auto mb-6" />
-        <h1 className="font-display font-semibold text-[2rem] text-text-primary mb-3">Certificate Not Found</h1>
+        <h1 className="font-display font-bold text-[2rem] text-text-primary mb-3">Certificate Not Found</h1>
         <p className="font-body text-text-secondary mb-8 leading-relaxed">
           No certificate exists with this ID. Please check the ID and try again.
         </p>
@@ -47,7 +47,7 @@ export default async function VerifyCertificatePage({ params }: Props) {
     return (
       <div className="max-w-[520px] mx-auto py-20 px-4 text-center">
         <ShieldX className="w-14 h-14 text-red-500 mx-auto mb-6" />
-        <h1 className="font-display font-semibold text-[2rem] text-red-500 mb-3">Certificate Revoked</h1>
+        <h1 className="font-display font-bold text-[2rem] text-red-500 mb-3">Certificate Revoked</h1>
         <p className="font-body text-text-secondary leading-relaxed">
           This certificate has been revoked. It is no longer valid.
         </p>
@@ -62,7 +62,7 @@ export default async function VerifyCertificatePage({ params }: Props) {
   return (
     <div className="max-w-[520px] mx-auto py-20 px-4 text-center">
       <ShieldCheck className="w-14 h-14 text-green-500 mx-auto mb-6" />
-      <h1 className="font-display font-semibold text-[2rem] text-green-500 mb-8 tracking-wide">
+      <h1 className="font-display font-bold text-[2rem] text-green-500 mb-8">
         Certificate Verified
       </h1>
 

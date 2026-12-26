@@ -78,7 +78,7 @@ export default async function DashboardPage() {
     <div className="space-y-10">
       {/* Greeting */}
       <div>
-        <h1 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl tracking-wide mb-2">
+        <h1 className="font-display font-bold text-text-primary text-2xl sm:text-3xl mb-2">
           Welcome back, {firstName}.
         </h1>
         <p className="font-body text-text-secondary text-[15px]">
@@ -89,9 +89,9 @@ export default async function DashboardPage() {
       {/* Section 1 - Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {stats.map((stat, idx) => (
-          <div key={idx} className="bg-bg-secondary rounded-lg p-5 border border-border">
-            <div className="font-display font-semibold text-text-primary text-3xl mb-1">{stat.value}</div>
-            <div className="font-body text-text-muted text-[13px] uppercase tracking-wider">{stat.label}</div>
+          <div key={idx} className="bg-bg-secondary rounded-xl p-5 border border-border">
+            <div className="font-display font-semibold text-text-primary text-2xl mb-1">{stat.value}</div>
+            <div className="font-body text-text-muted text-[13px]">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -99,11 +99,11 @@ export default async function DashboardPage() {
       {/* Section 2 - Upcoming class */}
       {nextSession && (
         <div>
-          <h2 className="font-mono text-accent text-sm mb-4 tracking-widest uppercase">UPCOMING</h2>
+          <h2 className="font-display text-xl font-bold text-text-primary mb-4">Upcoming</h2>
           <div className="bg-bg-secondary border-l-4 border-accent rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="font-mono text-accent text-[11px] uppercase tracking-wider mb-2">Next Live Session</div>
-              <h3 className="font-display font-semibold text-text-primary text-xl sm:text-2xl mb-1">{nextSession.title}</h3>
+              <div className="font-body text-accent text-xs mb-2">Next Live Session</div>
+              <h3 className="font-display font-semibold text-text-primary text-lg sm:text-xl mb-1">{nextSession.title}</h3>
               <p className="font-body text-text-secondary text-sm">
                 {formatDateTime(nextSession.start_time)}
               </p>
@@ -137,7 +137,7 @@ export default async function DashboardPage() {
       {enrollments && enrollments.length > 0 && (
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-mono text-accent text-sm tracking-widest uppercase">YOUR COURSES</h2>
+            <h2 className="font-display text-xl font-bold text-text-primary">Your courses</h2>
             <Link href="/dashboard/courses" className="font-body text-text-secondary hover:text-text-primary text-sm transition-colors flex items-center gap-1">
               View All <ArrowRight className="w-4 h-4" />
             </Link>
@@ -149,15 +149,15 @@ export default async function DashboardPage() {
               const progress = cohortProgress(enrollment.cohorts?.start_date, enrollment.cohorts?.end_date)
               
               return (
-                <div key={enrollment.id} className="min-w-[280px] bg-bg-secondary border border-border rounded-lg p-5 flex flex-col">
-                  <h3 className="font-display font-semibold text-text-primary text-xl mb-4 line-clamp-1">
+                <div key={enrollment.id} className="min-w-[280px] bg-bg-secondary border border-border rounded-xl p-5 flex flex-col">
+                  <h3 className="font-display font-semibold text-text-primary text-lg mb-4 line-clamp-1">
                     {enrollment.cohorts?.courses?.title || titleFromSlug(courseId)}
                   </h3>
                   
                   <div className="mt-auto">
                     <div className="flex justify-between items-center mb-2">
                       <span className="font-body text-[13px] text-text-secondary">Progress</span>
-                      <span className="font-mono text-[11px] text-accent">{progress}%</span>
+                      <span className="font-body text-xs text-accent">{progress}%</span>
                     </div>
                     <div className="w-full h-1.5 bg-bg-tertiary rounded-full overflow-hidden mb-4">
                       <div className="h-full bg-orange" style={{ width: `${progress}%` }} />
@@ -179,14 +179,14 @@ export default async function DashboardPage() {
 
       {/* Section 4 - My Roadmaps */}
       <div>
-        <h2 className="font-mono text-accent text-sm mb-4 tracking-widest uppercase">MY ROADMAPS</h2>
+        <h2 className="font-display text-xl font-bold text-text-primary mb-4">My roadmaps</h2>
         
         {roadmapStats.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {roadmapStats.map(stat => {
               const pct = stat.total > 0 ? Math.round((stat.completed / stat.total) * 100) : 0
               return (
-                <div key={stat.slug} className="bg-bg-secondary border border-border rounded-lg p-5 flex flex-col">
+                <div key={stat.slug} className="bg-bg-secondary border border-border rounded-xl p-5 flex flex-col">
                   <div className="flex items-center gap-3 mb-5">
                     <Cpu className="w-6 h-6 text-accent" />
                     <h3 className="font-display font-semibold text-text-primary text-[1.2rem] leading-tight">
@@ -200,8 +200,8 @@ export default async function DashboardPage() {
                     </div>
                     
                     <div className="flex justify-between items-center mb-4">
-                      <span className="font-mono text-[12px] text-text-muted">{stat.completed} / {stat.total} steps done</span>
-                      <span className="font-mono text-[12px] text-accent">{pct}% done</span>
+                      <span className="font-body text-[12px] text-text-muted">{stat.completed} / {stat.total} steps done</span>
+                      <span className="font-body text-[12px] text-accent">{pct}% done</span>
                     </div>
                     
                     <Link 
@@ -216,7 +216,7 @@ export default async function DashboardPage() {
             })}
           </div>
         ) : (
-          <div className="bg-bg-secondary border border-border rounded-lg p-6 flex flex-col items-center text-center">
+          <div className="bg-bg-secondary border border-border rounded-xl p-6 flex flex-col items-center text-center">
             <p className="font-body text-text-secondary text-[15px] mb-4">You haven&apos;t started a roadmap yet.</p>
             <Link 
               href="/roadmaps"

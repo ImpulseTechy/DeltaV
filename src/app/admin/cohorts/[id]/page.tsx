@@ -152,14 +152,14 @@ export default function CohortClassroomAdminPage() {
     <div className="space-y-8 font-body">
       <div>
         <Link href="/admin/courses" className="text-text-secondary hover:text-text-primary text-sm">← Course Manager</Link>
-        <h1 className="font-display font-semibold text-3xl text-text-primary mt-2">{cohort.courses?.title ?? cohort.course_id}</h1>
+        <h1 className="font-display font-bold text-2xl text-text-primary mt-2">{cohort.courses?.title ?? cohort.course_id}</h1>
         <p className="text-text-secondary mt-1 font-mono text-xs">{cohort.id}</p>
         <p className="text-text-secondary mt-2 text-sm">Only students enrolled in this cohort can see what you add here.</p>
       </div>
 
       {/* Sessions */}
       <section className={cardCls}>
-        <h2 className="font-display text-xl text-text-primary mb-4">Live sessions</h2>
+        <h2 className="font-display text-lg text-text-primary mb-4">Live sessions</h2>
         <form onSubmit={addSession} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[2fr_1.4fr_0.7fr_2fr_auto] gap-3 mb-6 items-end">
           <label className="block">
             <span className="block text-text-secondary text-xs mb-1">Topic</span>
@@ -214,7 +214,7 @@ export default function CohortClassroomAdminPage() {
 
       {/* Materials */}
       <section className={cardCls}>
-        <h2 className="font-display text-xl text-text-primary mb-4">Materials</h2>
+        <h2 className="font-display text-lg text-text-primary mb-4">Materials</h2>
         <form onSubmit={addMaterial} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[2fr_1fr_2fr_0.6fr_auto] gap-3 mb-6 items-end">
           <label className="block">
             <span className="block text-text-secondary text-xs mb-1">Title</span>
@@ -261,7 +261,7 @@ export default function CohortClassroomAdminPage() {
 
       {/* Announcements */}
       <section className={cardCls}>
-        <h2 className="font-display text-xl text-text-primary mb-4">Announcements</h2>
+        <h2 className="font-display text-lg text-text-primary mb-4">Announcements</h2>
         <form onSubmit={addAnnouncement} className="space-y-3 mb-6">
           <input required value={announcement.title} onChange={(e) => setAnnouncement({ ...announcement, title: e.target.value })} aria-label="Announcement title" placeholder="Title" className={inputCls} />
           <textarea required rows={3} value={announcement.content} onChange={(e) => setAnnouncement({ ...announcement, content: e.target.value })} aria-label="Announcement message" placeholder="Message to the cohort" className={inputCls} />

@@ -1,9 +1,9 @@
 const KEY = 'dv_theme'
 
-/** Runs before the page is drawn, so a student who chose light mode never sees a dark flash. */
-export const THEME_SCRIPT = `try{if(localStorage.getItem('${KEY}')==='light')document.documentElement.dataset.theme='light'}catch(e){}`
+/** Runs before the page is drawn, so a student who chose dark mode never sees a light flash. */
+export const THEME_SCRIPT = `try{if(localStorage.getItem('${KEY}')==='dark')delete document.documentElement.dataset.theme}catch(e){}`
 
-/** Dark is the default, so only light is marked on the page. */
+/** Light is the default. It is marked on <html>, and dark mode is the page without that mark. */
 export function toggleTheme() {
   const root = document.documentElement
   const light = root.dataset.theme !== 'light'

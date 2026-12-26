@@ -29,7 +29,7 @@ const Section = ({ title, children, defaultOpen = true }: { title: string, child
         aria-expanded={isOpen}
         className="w-full px-5 py-4 flex items-center justify-between text-left bg-bg-panel hover:bg-bg-raised transition-colors focus-visible:-outline-offset-2"
       >
-        <span className="font-display text-[16px] font-semibold text-text-primary tracking-wide">{title}</span>
+        <span className="font-display text-[16px] font-semibold text-text-primary">{title}</span>
         <ChevronDown className={`w-4 h-4 text-text-secondary transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
       </button></h3>
       {isOpen && (
@@ -51,10 +51,10 @@ export default function SkillPanel({
     <div className="h-full bg-bg-primary flex flex-col">
       <div className="flex-none p-6 border-b border-border-subtle bg-bg-primary flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2 min-w-0">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-text-primary leading-tight">{skill.title}</h2>
+          <h2 className="font-display text-xl md:text-2xl font-bold text-text-primary leading-tight">{skill.title}</h2>
           <div className="flex flex-wrap items-center gap-3 mt-1">
             <DifficultyBadge difficulty={skill.difficulty} />
-            <span className="flex items-center gap-1.5 font-mono text-[12px] text-text-secondary">
+            <span className="flex items-center gap-1.5 font-body text-[12px] text-text-secondary">
               <Clock className="w-3.5 h-3.5" /> about {skill.hours} hours
             </span>
             <Link href={`/topics/${skill.id}`} className="font-body text-[13px] text-text-secondary underline hover:text-text-primary">Full page</Link>
@@ -90,7 +90,7 @@ export default function SkillPanel({
         <Section title="Overview">
           <p className="font-body text-[15px] text-text-body leading-relaxed mb-4">{skill.description}</p>
           <div className="p-4 bg-bg-secondary rounded-lg border border-border-subtle">
-            <h4 className="flex items-center gap-2 font-display text-[13px] font-semibold text-accent uppercase tracking-wider mb-2">
+            <h4 className="flex items-center gap-2 font-display text-[13px] font-semibold text-accent mb-2">
               <Lightbulb className="w-4 h-4" /> Why learn this?
             </h4>
             <p className="font-body text-[14px] text-text-body leading-relaxed">{skill.whyLearnThis}</p>
@@ -119,7 +119,7 @@ export default function SkillPanel({
         <Section title="Practice">
           <BulletList items={skill.exercises} icon={PenTool} />
           <div className="mt-5 p-4 bg-bg-secondary rounded-lg border border-border-subtle">
-            <h4 className="font-display text-[13px] font-semibold text-accent uppercase tracking-wider mb-2">Project: {skill.project.title}</h4>
+            <h4 className="font-display text-[13px] font-semibold text-accent mb-2">Project: {skill.project.title}</h4>
             <p className="font-body text-[14px] text-text-body leading-relaxed">{skill.project.description}</p>
           </div>
         </Section>

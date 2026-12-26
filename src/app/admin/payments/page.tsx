@@ -62,7 +62,7 @@ export default function PaymentsManagerPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-display font-semibold text-3xl text-text-primary">Payment Logs</h1>
+          <h1 className="font-display font-bold text-2xl text-text-primary">Payment Logs</h1>
           <p className="font-body text-text-secondary mt-1">View and export transaction history</p>
         </div>
         <div className="flex items-center gap-3 w-full sm:w-auto">

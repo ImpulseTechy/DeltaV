@@ -59,7 +59,7 @@ export default function WelcomeForm({ userId, next, initial, picks, tips }: Welc
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={saving}
-        className="w-full rounded-md border border-border bg-bg-tertiary px-3 py-3 font-body text-base text-text-primary focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent disabled:opacity-50"
+        className="w-full rounded-md border border-border-light bg-bg-field px-3 py-3 font-body text-base text-text-primary focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent disabled:opacity-50"
       >
         <option value="">Choose</option>
         {/* A saved answer that is no longer in the list stays selectable. */}
@@ -70,7 +70,7 @@ export default function WelcomeForm({ userId, next, initial, picks, tips }: Welc
 
   return (
     <div className="mx-auto w-full max-w-md px-4 pt-12 pb-24">
-      <h1 className="font-display text-4xl font-semibold leading-tight text-text-primary">Get roadmaps picked for you</h1>
+      <h1 className="font-display text-3xl font-bold leading-tight text-text-primary">Get roadmaps picked for you</h1>
       <p className="mt-3 font-body text-[17px] leading-relaxed text-text-body">
         Two quick answers, and we suggest the jobs and first skills that fit you best.
       </p>

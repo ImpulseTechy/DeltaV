@@ -62,15 +62,15 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed top-0 left-0 w-full bg-bg-primary border-b border-border z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="fixed top-0 left-0 w-full bg-bg-secondary border-b border-border z-50">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center h-16">
           {/* Left: Brand Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" className="flex items-center gap-3 group">
               <Logo className="h-7" />
-              <span className="font-display text-text-primary text-xl tracking-[0.15em] font-semibold transition-colors group-hover:text-accent hidden sm:block">
-                DELTA V
+              <span className="font-display text-text-primary text-lg tracking-tight font-bold">
+                Delta V
               </span>
             </Link>
           </div>
@@ -109,9 +109,9 @@ export default function Navbar() {
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                   aria-label="Account menu"
                   aria-expanded={dropdownOpen}
-                  className="flex items-center gap-2 text-sm font-body text-text-secondary hover:text-text-primary py-1.5 px-2 rounded-md hover:bg-bg-secondary transition-colors"
+                  className="flex items-center gap-2 text-sm font-body text-text-secondary hover:text-text-primary py-1.5 px-2 rounded-lg hover:bg-bg-tertiary transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full border border-border bg-bg-tertiary flex items-center justify-center text-accent font-mono font-bold text-xs uppercase">
+                  <div className="w-8 h-8 rounded-full border border-border bg-bg-tertiary flex items-center justify-center text-accent font-bold text-sm uppercase">
                     {user.email?.charAt(0) || <User className="w-4 h-4" />}
                   </div>
                   <ChevronDown className="w-4 h-4 text-text-muted" />
@@ -123,8 +123,8 @@ export default function Navbar() {
                       className="fixed inset-0 z-10"
                       onClick={() => setDropdownOpen(false)}
                     />
-                    <div className="absolute right-0 mt-2 w-48 bg-bg-secondary border border-border rounded-md shadow-2xl py-1 z-20">
-                      <div className="px-4 py-2 border-b border-border/50 text-xs text-text-secondary font-mono truncate">
+                    <div className="absolute right-0 mt-2 w-48 bg-bg-secondary border border-border rounded-xl shadow-xl py-1 z-20">
+                      <div className="px-4 py-2 border-b border-border/50 text-xs text-text-secondary truncate">
                         {user.email}
                       </div>
                       <Link
@@ -149,7 +149,7 @@ export default function Navbar() {
               </div>
             ) : (
               /* Unauthenticated Sign In */
-              <Button variant="text" size="sm" href="/auth">
+              <Button variant="ghost" size="md" href="/auth">
                 Sign In
               </Button>
             )}
@@ -173,7 +173,7 @@ export default function Navbar() {
 
       {/* Mobile Slide-down Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-bg-primary border-t border-border px-4 py-4 space-y-4">
+        <div className="md:hidden bg-bg-secondary border-t border-border px-4 py-4 space-y-4">
           <nav className="flex flex-col space-y-3">
             {navLinks.map((link) => {
               const active = isActive(link.href)
@@ -216,8 +216,7 @@ export default function Navbar() {
               </>
             ) : (
               <Button
-                variant="text"
-                size="md"
+                size="lg"
                 href="/auth"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full text-center"

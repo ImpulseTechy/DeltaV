@@ -10,7 +10,7 @@ export default function ThemeToggle() {
       type="button"
       data-theme-toggle
       onClick={toggleTheme}
-      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-bg-tertiary hover:text-text-primary"
     >
       <span title="Light mode" className="light:hidden"><Sun aria-hidden="true" className="h-5 w-5" /><span className="sr-only">Switch to light mode</span></span>
       <span title="Dark mode" className="hidden light:block"><Moon aria-hidden="true" className="h-5 w-5" /><span className="sr-only">Switch to dark mode</span></span>

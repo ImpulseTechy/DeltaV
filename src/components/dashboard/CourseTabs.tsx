@@ -30,7 +30,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Live sessions table">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="border-b border-border font-mono text-[11px] text-text-secondary tracking-widest uppercase">
+          <tr className="border-b border-border font-body text-xs text-text-secondary">
             <th className="py-4 font-normal whitespace-nowrap pr-4">Session #</th>
             <th className="py-4 font-normal whitespace-nowrap pr-4">Date</th>
             <th className="py-4 font-normal pr-4">Topic</th>
@@ -69,7 +69,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
                   </td>
                   <td className="py-4 pr-4 font-medium">{session.title}</td>
                   <td className="py-4 pr-4 whitespace-nowrap">
-                    <span className={clsx("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono tracking-wide border uppercase", statusColor)}>
+                    <span className={clsx("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-body border", statusColor)}>
                       {session.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />}
                       {statusLabel}
                     </span>
@@ -113,9 +113,9 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
     return (
       <div className="space-y-8">
         {[...completedSessions].reverse().map((session) => (
-          <div key={session.id} className="bg-bg-secondary border border-border rounded-lg overflow-hidden">
+          <div key={session.id} className="bg-bg-secondary border border-border rounded-xl overflow-hidden">
             <div className="p-4 border-b border-border flex items-center justify-between">
-              <h3 className="font-display font-semibold text-text-primary text-lg">{session.title}</h3>
+              <h3 className="font-display font-semibold text-text-primary text-base">{session.title}</h3>
               <span className="font-body text-text-secondary text-sm">
                 {formatDate(session.start_time)}
               </span>
@@ -157,9 +157,9 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
     return (
       <div className="space-y-4">
         {sortedWeeks.map(week => (
-          <details key={week} className="group bg-bg-secondary border border-border rounded-lg [&_summary::-webkit-details-marker]:hidden" open>
+          <details key={week} className="group bg-bg-secondary border border-border rounded-xl [&_summary::-webkit-details-marker]:hidden" open>
             <summary className="flex items-center justify-between p-4 cursor-pointer select-none">
-              <span className="font-mono text-accent text-sm uppercase tracking-widest">Week {week}</span>
+              <span className="font-body text-accent text-sm">Week {week}</span>
               <span className="text-text-secondary transition group-open:rotate-180">
                 <svg fill="none" height="24" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
               </span>
@@ -205,7 +205,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
     return (
       <div className="space-y-6">
         {announcements.map((post) => (
-          <div key={post.id} className="bg-bg-secondary border border-border rounded-lg p-5">
+          <div key={post.id} className="bg-bg-secondary border border-border rounded-xl p-5">
             <div className="font-body text-text-secondary text-xs mb-2">
               {formatDateTime(post.created_at)}
             </div>
@@ -226,7 +226,7 @@ export default function CourseTabs({ sessions, materials, announcements }: Cours
             onClick={() => setActiveTab(tab)}
             aria-pressed={activeTab === tab}
             className={clsx(
-              "px-6 py-4 font-mono text-sm tracking-widest uppercase whitespace-nowrap transition-colors border-b-2",
+              "px-6 py-4 font-body text-sm whitespace-nowrap transition-colors border-b-2",
               activeTab === tab
                 ? "border-accent text-accent"
                 : "border-transparent text-text-secondary hover:text-text-primary"

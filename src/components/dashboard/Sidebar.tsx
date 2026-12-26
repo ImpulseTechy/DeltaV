@@ -55,8 +55,8 @@ export default function Sidebar({ role }: SidebarProps) {
       <div className="h-16 flex items-center px-6 border-b border-border">
         <Link href="/" className="flex items-center gap-3 group" onClick={() => setIsOpen(false)}>
           <Logo className="h-6" />
-          <span className="font-display text-text-primary text-lg tracking-[0.15em] font-semibold transition-colors group-hover:text-accent">
-            DELTA V
+          <span className="font-display text-text-primary text-base font-semibold transition-colors group-hover:text-accent">
+            Delta V
           </span>
         </Link>
       </div>
@@ -104,7 +104,7 @@ export default function Sidebar({ role }: SidebarProps) {
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-bg-deep border-b border-border flex items-center justify-between px-4 z-40">
         <Link href="/dashboard" className="flex items-center gap-2">
           <span className="text-accent text-xl font-bold">Δ</span>
-          <span className="text-text-primary font-display font-semibold tracking-wider text-lg">DELTA V</span>
+          <span className="text-text-primary font-display font-semibold text-base">Delta V</span>
         </Link>
         <button
           onClick={() => setIsOpen(!isOpen)}

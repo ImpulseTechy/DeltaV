@@ -57,12 +57,13 @@ test('a course is only advertised as open while a batch is open', async () => {
 
 test('courses without confirmed content do not borrow made-up content', async () => {
   for (const slug of ['cubesat-design-build', 'tinyml-edge-ai', 'embedded-systems-rtos']) {
-    assert.doesNotMatch(await text(`/courses/${slug}`), /SYLLABUS|Core concepts and environment setup|6 yrs industry|Hands-on Projects/, slug)
+    assert.doesNotMatch(await text(`/courses/${slug}`), /\bsyllabus\b|Core concepts and environment setup|6 yrs industry|Hands-on Projects/i, slug)
   }
-  assert.match(await text('/courses/esp32-iot-fundamentals'), /SYLLABUS/)
+  assert.match(await text('/courses/esp32-iot-fundamentals'), /\bsyllabus\b/i)
   const workshop = await text('/workshops/robotics-embedded')
   assert.match(workshop, /MicroPython & Hardware Control|MicroPython &amp; Hardware Control/)
-  assert.doesNotMatch(workshop, /15\+ workshops|4\.7\/5|DAY AGENDA/)
+  assert.doesNotMatch(workshop, /15\+ workshops|4\.7\/5|day agenda/i)
+  assert.match(await text('/workshops/iot-esp32'), /day agenda/i)
 })
 
 test('courses made in the admin panel appear once published', async () => {

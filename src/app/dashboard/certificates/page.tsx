@@ -32,7 +32,7 @@ export default async function CertificatesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl tracking-wide mb-2">
+        <h1 className="font-display font-bold text-text-primary text-2xl sm:text-3xl mb-2">
           My Certificates
         </h1>
         <p className="font-body text-text-secondary text-[15px]">
@@ -41,7 +41,7 @@ export default async function CertificatesPage() {
       </div>
 
       {!certificates || certificates.length === 0 ? (
-        <div className="bg-bg-secondary border border-border rounded-lg p-10 text-center flex flex-col items-center">
+        <div className="bg-bg-secondary border border-border rounded-xl p-10 text-center flex flex-col items-center">
           <AwardIcon className="w-12 h-12 text-border mb-4" />
           <p className="font-body text-text-primary text-lg mb-2">No certificates yet</p>
           <p className="font-body text-text-secondary max-w-md mx-auto">
@@ -55,15 +55,15 @@ export default async function CertificatesPage() {
             const courseName = cert.cohorts?.courses?.title || titleFromSlug(courseId)
             
             return (
-              <div key={cert.id} className="bg-bg-secondary border border-border rounded-lg p-6 relative flex flex-col">
+              <div key={cert.id} className="bg-bg-secondary border border-border rounded-xl p-6 relative flex flex-col">
                 <div className="absolute top-6 right-6 opacity-10 text-accent font-bold text-4xl">Δ</div>
                 
                 <div className="flex items-center gap-2 mb-4">
                   <span className="text-accent text-lg font-bold">Δ</span>
-                  <span className="font-mono text-[11px] text-accent tracking-widest uppercase">Certificate of Completion</span>
+                  <span className="font-body text-xs text-accent">Certificate of Completion</span>
                 </div>
                 
-                <h2 className="font-display font-semibold text-text-primary text-xl sm:text-2xl mb-1 pr-12 line-clamp-2">
+                <h2 className="font-display font-semibold text-text-primary text-lg sm:text-xl mb-1 pr-12 line-clamp-2">
                   {courseName}
                 </h2>
                 
@@ -71,7 +71,7 @@ export default async function CertificatesPage() {
                   Issued on {formatDate(cert.issue_date, { day: 'numeric', month: 'long', year: 'numeric' })}
                 </p>
                 
-                <div className="font-mono text-[11px] text-text-muted tracking-wider mb-6">
+                <div className="font-body text-xs text-text-muted tracking-wider mb-6">
                   ID: {cert.cert_id}
                 </div>
                 

@@ -109,7 +109,7 @@ export default function BookingForm() {
     return (
       <div className="flex flex-col items-center justify-center text-center py-16 px-4 bg-bg-secondary rounded-lg border border-border h-full min-h-[500px]">
         <CheckCircle2 className="w-16 h-16 text-ok mb-6" />
-        <h2 className="font-display font-bold text-text-primary text-4xl mb-4">Request Received!</h2>
+        <h2 className="font-display font-bold text-text-primary text-3xl mb-4">Request Received!</h2>
         <p className="font-body text-text-secondary text-lg max-w-md mx-auto mb-8 leading-relaxed">
           {emailSent ? (
             <>We&apos;ve emailed you a confirmation. </>
@@ -296,7 +296,7 @@ export default function BookingForm() {
                   type="radio" 
                   value="On-Campus" 
                   {...register('venue')} 
-                  className="w-4 h-4 text-accent bg-bg-tertiary border-border focus:ring-accent/50 focus:ring-2"
+                  className="w-4 h-4 text-accent bg-bg-field border-border-light focus:ring-accent/50 focus:ring-2"
                 />
                 <span className="text-text-primary font-body text-sm">On-Campus</span>
               </label>
@@ -305,7 +305,7 @@ export default function BookingForm() {
                   type="radio" 
                   value="Online" 
                   {...register('venue')} 
-                  className="w-4 h-4 text-accent bg-bg-tertiary border-border focus:ring-accent/50 focus:ring-2"
+                  className="w-4 h-4 text-accent bg-bg-field border-border-light focus:ring-accent/50 focus:ring-2"
                 />
                 <span className="text-text-primary font-body text-sm">Online</span>
               </label>

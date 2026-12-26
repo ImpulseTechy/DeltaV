@@ -169,7 +169,7 @@ export default function CourseManagerPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-display font-semibold text-3xl text-text-primary">Course Manager</h1>
+          <h1 className="font-display font-bold text-2xl text-text-primary">Course Manager</h1>
           <p className="font-body text-text-secondary mt-1">
             Manage courses and cohorts. Batch dates, prices and seats here drive the public course pages and checkout.
           </p>
@@ -330,7 +330,7 @@ export default function CourseManagerPage() {
       {courseForm && (
         <Modal label={editingId ? 'Edit course' : 'New course'} drawer onClose={() => setCourseForm(null)} dismissible={!saving}>
             <div className="p-6 border-b border-border flex justify-between items-center sticky top-0 bg-bg-primary z-10">
-              <h2 className="font-display font-semibold text-xl text-text-primary">{editingId ? 'Edit Course' : 'New Course'}</h2>
+              <h2 className="font-display font-semibold text-lg text-text-primary">{editingId ? 'Edit Course' : 'New Course'}</h2>
               <button onClick={() => setCourseForm(null)} className="text-text-secondary hover:text-text-primary" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
@@ -399,7 +399,7 @@ export default function CourseManagerPage() {
       {cohortForm && (
         <Modal label="Schedule cohort" drawer onClose={() => setCohortForm(null)} dismissible={!saving}>
             <div className="p-6 border-b border-border flex justify-between items-center sticky top-0 bg-bg-primary z-10">
-              <h2 className="font-display font-semibold text-xl text-text-primary">Schedule Cohort</h2>
+              <h2 className="font-display font-semibold text-lg text-text-primary">Schedule Cohort</h2>
               <button onClick={() => setCohortForm(null)} className="text-text-secondary hover:text-text-primary" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>

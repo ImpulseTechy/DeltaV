@@ -18,7 +18,7 @@ export default async function AdminOverviewPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display font-semibold text-3xl text-text-primary">Overview</h1>
+        <h1 className="font-display font-bold text-2xl text-text-primary">Overview</h1>
         <p className="font-body text-text-secondary mt-1">Delta V Platform Analytics</p>
       </div>
 
@@ -62,7 +62,7 @@ export default async function AdminOverviewPage() {
       {/* Recent Enrollments Table */}
       <div className="bg-bg-secondary border border-border rounded-xl overflow-hidden">
         <div className="px-6 py-5 border-b border-border">
-          <h2 className="font-display font-semibold text-xl text-text-primary">Recent Enrollments</h2>
+          <h2 className="font-display font-semibold text-lg text-text-primary">Recent Enrollments</h2>
         </div>
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Recent enrollments table">
           <table className="w-full text-left font-body text-sm">
@@ -102,8 +102,8 @@ export default async function AdminOverviewPage() {
 
 function MetricCard({ label, value }: { label: string, value: string }) {
   return (
-    <div className="bg-bg-secondary border border-border rounded-lg p-5 flex flex-col justify-center">
-      <div className="font-display font-semibold text-[2.5rem] leading-none text-text-primary tracking-wide">
+    <div className="bg-bg-secondary border border-border rounded-xl p-5 flex flex-col justify-center">
+      <div className="font-display font-semibold text-[2.5rem] leading-none text-text-primary">
         {value}
       </div>
       <div className="font-body text-[13px] text-text-secondary mt-2 font-medium uppercase tracking-wider">

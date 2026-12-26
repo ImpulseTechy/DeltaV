@@ -8,6 +8,7 @@ import { ArrowRight, Check, ChevronDown, ChevronRight, Flag } from 'lucide-react
 import { clsx } from 'clsx'
 
 import SkillPanel from './SkillPanel'
+import RoadmapArt from '@/components/art/RoadmapArt'
 import Modal from '@/components/ui/Modal'
 import { useToast } from '@/components/ui/Toast'
 import type { CareerPath, RoadmapStage, Skill } from '@/types/skills'
@@ -146,8 +147,8 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
       <li
         key={id}
         className={clsx(
-          'flex items-stretch rounded-lg border bg-bg-secondary transition-colors',
-          isNext ? 'border-accent' : 'border-border hover:border-text-faint',
+          'flex items-stretch rounded-xl border bg-bg-secondary transition-colors',
+          isNext ? 'border-accent' : 'border-border hover:border-border-light',
         )}
       >
         <button
@@ -179,7 +180,7 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
         >
           <span className="flex-1 min-w-0">
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className={clsx('font-display text-lg font-semibold leading-snug', done ? 'text-text-secondary' : 'text-text-primary')}>
+              <span className={clsx('font-display text-base font-semibold leading-snug', done ? 'text-text-secondary' : 'text-text-primary')}>
                 {skill.title}
               </span>
               {isNext && (
@@ -199,40 +200,44 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
 
   return (
     <div className="min-h-screen bg-bg-primary">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-24">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-24">
         {breadcrumbs}
 
-        <header className="mt-4">
-          <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight text-text-primary">{roadmap.title} Roadmap</h1>
-          <p className="mt-4 font-body text-lg leading-relaxed text-text-body">{roadmap.description}</p>
-          <p className="mt-3 font-body text-sm text-text-secondary">
-            {roadmap.stages.length} stages · {steps.total} steps · about {hours} hours of study and practice
-            {' '}({months} months at 10 hours a week)
-          </p>
-        </header>
-
-        <section aria-label="Your progress" className="mt-8 rounded-xl border border-border bg-bg-secondary p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
-          <div className="flex-1 min-w-0">
-            <p className="font-body text-sm text-text-body">
-              {started && `${steps.done} of ${steps.total} steps done`}
-              {started && !userLoggedIn && '. '}
-              {!userLoggedIn && 'Sign in free to open the topics and save your progress.'}
-              {!started && userLoggedIn && 'Open a topic, learn it, then tick it off. Already know it? Just tick it.'}
-            </p>
-            <div className="mt-3 h-2 rounded-full bg-border overflow-hidden">
-              <div className="h-full rounded-full bg-success-fill transition-all duration-500" style={{ width: `${(steps.done / steps.total) * 100}%` }} />
+        <header className="mt-3 rounded-2xl bg-hero p-5 sm:p-8">
+          <div className="flex items-start gap-6">
+            <div className="min-w-0 flex-1">
+              <h1 className="font-display text-[1.75rem] font-bold leading-tight text-white sm:text-4xl">{roadmap.title} Roadmap</h1>
+              <p className="mt-3 font-body text-base leading-relaxed text-white/80">{roadmap.description}</p>
+              <p className="mt-3 font-body text-sm text-white/70">
+                {roadmap.stages.length} stages · {steps.total} steps · about {hours} hours of study and practice
+                {' '}({months} months at 10 hours a week)
+              </p>
             </div>
+            <RoadmapArt id={roadmap.id} className="hidden w-44 sm:block" />
           </div>
-          {next && (
-            <button
-              type="button"
-              onClick={() => (userLoggedIn ? goTo(next) : signInFor(next[0]))}
-              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-orange hover:bg-orange-light px-5 py-3 font-body text-[15px] font-bold text-black transition-colors"
-            >
-              {userLoggedIn ? `${started ? 'Continue' : 'Start'}: ${nextName}` : `Sign in to ${started ? 'continue' : 'start'}`} <ArrowRight className="shrink-0 w-4 h-4" />
-            </button>
-          )}
-        </section>
+          <section aria-label="Your progress" className="mt-6 flex flex-col gap-5 border-t border-white/15 pt-5 sm:flex-row sm:items-center">
+            <div className="min-w-0 flex-1">
+              <p className="font-body text-sm text-white/85">
+                {started && `${steps.done} of ${steps.total} steps done`}
+                {started && !userLoggedIn && '. '}
+                {!userLoggedIn && 'Sign in free to open the topics and save your progress.'}
+                {!started && userLoggedIn && 'Open a topic, learn it, then tick it off. Already know it? Just tick it.'}
+              </p>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15">
+                <div className="h-full rounded-full bg-success-fill transition-all duration-500" style={{ width: `${(steps.done / steps.total) * 100}%` }} />
+              </div>
+            </div>
+            {next && (
+              <button
+                type="button"
+                onClick={() => (userLoggedIn ? goTo(next) : signInFor(next[0]))}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-orange px-5 py-3 font-body text-[15px] font-bold text-ink transition-colors hover:bg-orange-light focus-visible:outline-white"
+              >
+                {userLoggedIn ? `${started ? 'Continue' : 'Start'}: ${nextName}` : `Sign in to ${started ? 'continue' : 'start'}`} <ArrowRight className="h-4 w-4 shrink-0" />
+              </button>
+            )}
+          </section>
+        </header>
 
         {intro}
 
@@ -255,13 +260,13 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
                 >
                   <summary className="flex cursor-pointer list-none items-start gap-4 [&::-webkit-details-marker]:hidden">
                     <span aria-hidden="true" className={clsx(
-                      'shrink-0 sm:absolute sm:left-0 sm:top-0 w-10 h-10 rounded-full border-2 flex items-center justify-center font-display text-lg font-semibold',
+                      'shrink-0 sm:absolute sm:left-0 sm:top-0 w-10 h-10 rounded-full border-2 flex items-center justify-center font-display text-base font-semibold',
                       finished ? 'border-success-fill bg-success-fill text-black' : current ? 'border-accent bg-orange text-black' : 'border-border-light bg-bg-primary text-text-primary',
                     )}>
                       {finished ? <Check className="w-5 h-5" strokeWidth={3} /> : i + 1}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <h2 className="font-display text-2xl font-semibold leading-10 text-text-primary"><span className="sr-only">Stage {i + 1}: </span>{stage.title}</h2>
+                      <h2 className="font-display text-xl font-semibold leading-10 text-text-primary"><span className="sr-only">Stage {i + 1}: </span>{stage.title}</h2>
                       <span className="block font-body text-[15px] leading-relaxed text-text-body">{stage.goal}</span>
                       <span className="mt-1 block font-body text-[13px] text-text-muted">
                         {done} of {total} done · about {studyHours([stage], (id) => skillOf(id).hours)} hours
@@ -295,7 +300,7 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
               <Flag className="w-5 h-5" />
             </span>
             <div>
-              <h2 className="font-display text-2xl font-semibold leading-10 text-text-primary">{next ? 'Finish line' : 'You finished this roadmap!'}</h2>
+              <h2 className="font-display text-xl font-semibold leading-10 text-text-primary">{next ? 'Finish line' : 'You finished this roadmap!'}</h2>
               <p className="font-body text-[15px] leading-relaxed text-text-body">
                 Choose your best project from the topics above, put it on GitHub and on your resume, and practise the{' '}
                 <Link href={interviewHref} className="text-accent underline">interview questions</Link>.

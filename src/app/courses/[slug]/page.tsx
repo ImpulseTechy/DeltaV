@@ -108,7 +108,7 @@ export default async function CoursePage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
         
         {/* Breadcrumb */}
         <div className="mb-6">
@@ -124,10 +124,10 @@ export default async function CoursePage({ params }: Props) {
             
             {/* Header Area */}
             <div>
-              <div className="inline-block border border-accent text-accent font-mono text-[11px] px-2 py-1 uppercase tracking-wider mb-4 rounded-sm">
-                [{course.badge}]
+              <div className="inline-block border border-accent text-accent font-body text-xs px-2 py-1 mb-4 rounded-sm">
+                {course.badge}
               </div>
-              <h1 className="font-display font-semibold text-text-primary text-4xl sm:text-5xl leading-tight mb-4">
+              <h1 className="font-display font-bold text-text-primary text-3xl sm:text-4xl leading-tight mb-4">
                 {course.title}
               </h1>
               <p className="font-body text-text-secondary text-lg sm:text-xl leading-relaxed">
@@ -139,7 +139,7 @@ export default async function CoursePage({ params }: Props) {
             {course.instructor && (
               <div className="flex items-center gap-3 mt-6">
                 <div className="w-10 h-10 rounded-full bg-bg-tertiary flex items-center justify-center border border-border">
-                  <span className="text-accent font-display font-bold text-lg tracking-wider">DV</span>
+                  <span className="text-accent font-display font-bold text-base">DV</span>
                 </div>
                 <div className="flex flex-col">
                   <span className="font-body font-medium text-text-primary text-[14px]">{course.instructor}</span>
@@ -156,7 +156,7 @@ export default async function CoursePage({ params }: Props) {
                     {idx > 0 && <div className="w-[1px] h-8 bg-border hidden sm:block"></div>}
                     <div className="flex flex-col">
                       <span className="text-text-primary font-medium font-body text-lg">{value}</span>
-                      <span className="text-text-muted font-body text-[13px] uppercase tracking-wide">{label}</span>
+                      <span className="text-text-muted font-body text-[13px]">{label}</span>
                     </div>
                   </div>
                 ))}
@@ -165,7 +165,7 @@ export default async function CoursePage({ params }: Props) {
 
             {/* What You'll Learn */}
             {course.learnItems && (<div className="mt-12">
-              <h2 className="font-mono text-accent text-sm mb-6 tracking-widest uppercase">WHAT YOU&apos;LL LEARN</h2>
+              <h2 className="font-display text-xl font-bold text-text-primary mb-6">What you&apos;ll learn</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {course.learnItems.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3">
@@ -179,7 +179,7 @@ export default async function CoursePage({ params }: Props) {
             {/* Syllabus */}
             {course.syllabus ? (
               <div className="mt-12">
-                <h2 className="font-mono text-accent text-sm mb-6 tracking-widest uppercase">{cohort ? 'SYLLABUS' : 'PLANNED SYLLABUS'}</h2>
+                <h2 className="font-display text-xl font-bold text-text-primary mb-6">{cohort ? 'Syllabus' : 'Planned syllabus'}</h2>
                 <Accordion items={course.syllabus} />
               </div>
             ) : (
@@ -191,7 +191,7 @@ export default async function CoursePage({ params }: Props) {
             {/* On phones the enroll box is hidden, so the waitlist goes here */}
             {!cohort && (
               <div id="notify" className="lg:hidden mt-12">
-                <h2 className="font-mono text-accent text-sm mb-4 tracking-widest uppercase">Upcoming course</h2>
+                <h2 className="font-display text-xl font-bold text-text-primary mb-4">Upcoming course</h2>
                 <p className="font-body text-text-secondary text-[15px] mb-4">This course is not open yet. Leave your email and we will tell you when it opens.</p>
                 <NotifyForm courseId={slug} />
               </div>
@@ -208,7 +208,7 @@ export default async function CoursePage({ params }: Props) {
               {/* Course Image Placeholder */}
               <div className="w-full aspect-video bg-bg-tertiary rounded-lg border border-border mb-6 flex items-center justify-center relative overflow-hidden">
                 <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CiAgPHBhdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0wIDEwaDQwTTAgMjBoNDBNMCAzMGg0ME0xMCAwaDJwdjQwSDEweiBNMjAgMGgycHY0MEgyMHogTTMwIDBoMnB2NDBIMzB6IiBzdHJva2U9IiMzZjNmNDYiIHN0cm9rZS1vcGFjaXR5PSIwLjE1IiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+')] opacity-50"></div>
-                <span className="relative font-mono text-accent text-sm uppercase tracking-widest">{course.badge}</span>
+                <span className="relative font-body text-accent text-sm">{course.badge}</span>
               </div>
 
               {/* Status Row */}
@@ -232,7 +232,7 @@ export default async function CoursePage({ params }: Props) {
               {cohort ? (
                 <>
                   <div className="flex items-baseline gap-3 mb-6">
-                    <span className="font-display font-semibold text-text-primary text-3xl">{formatInr(cohort.price)}</span>
+                    <span className="font-display font-semibold text-text-primary text-2xl">{formatInr(cohort.price)}</span>
                     {originalPrice && (
                       <span className="font-body text-text-muted text-sm line-through">{originalPrice}</span>
                     )}

@@ -1,7 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { cookies } from 'next/headers'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { clsx } from 'clsx'
 import { createClient } from '@/lib/supabase/server'
 import { getSkill } from '@/data/skills/registry'
@@ -13,7 +13,7 @@ import { YEAR_TIPS, picksFor } from '@/lib/roadmaps/picks'
 import type { CareerPath } from '@/types/skills'
 import BranchLink from '@/components/roadmaps/BranchLink'
 import SuggestRoadmapForm from '@/components/roadmaps/SuggestRoadmapForm'
-import LinkArrow from '@/components/ui/LinkArrow'
+import RoadmapCard from '@/components/roadmaps/RoadmapCard'
 
 export const metadata = pageMetadata({
   title: 'Engineering Roadmaps for ECE and EEE Students',
@@ -63,36 +63,31 @@ export default async function RoadmapsPage({ searchParams }: Props) {
     const hours = studyHours(roadmap.stages, (id) => getSkill(id)?.hours ?? 0)
     return (
       <li key={roadmap.id}>
-        <Link href={`/roadmaps/${roadmap.id}`} className="group flex items-center gap-4 rounded-lg border border-border bg-bg-secondary px-5 py-4 transition-colors hover:border-accent/60">
-          <span className="min-w-0 flex-1">
-            <span className="block font-display text-xl font-semibold leading-snug text-text-primary">{roadmap.title}</span>
-            <span className="mt-0.5 block font-body text-[15px] leading-relaxed text-text-secondary">{roadmap.summary}</span>
-            <span className={clsx('mt-1 block font-body text-[13px]', done > 0 ? 'text-success' : 'text-text-muted')}>
-              {done > 0 ? `${done} of ${total} steps done` : `${total} steps · about ${hours} hours`}
-            </span>
-          </span>
-          <LinkArrow>
-            <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-text-faint transition-colors group-hover:text-accent" />
-          </LinkArrow>
-        </Link>
+        <RoadmapCard
+          id={roadmap.id}
+          title={roadmap.title}
+          summary={roadmap.summary}
+          started={done > 0}
+          note={done > 0 ? `${done} of ${total} steps done` : `${total} steps · about ${hours} hours`}
+        />
       </li>
     )
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 sm:px-6 pt-12 pb-24">
-      <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight text-text-primary">Choose your roadmap</h1>
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-10 pb-24">
+      <h1 className="font-display text-3xl md:text-4xl font-bold leading-tight text-text-primary">Choose your roadmap</h1>
       <p className="mt-3 font-body text-lg leading-relaxed text-text-body">Free step-by-step paths for ECE and EEE students. What are you studying?</p>
 
-      <nav aria-label="Your branch" className="mt-6 grid max-w-sm grid-cols-3 gap-1 rounded-lg border border-border p-1">
+      <nav aria-label="Your branch" className="mt-6 grid max-w-sm grid-cols-3 gap-1 rounded-xl border border-border bg-bg-secondary p-1">
         {[...BRANCHES, { id: 'all' as const, name: 'All' }].map(({ id, name }) => (
           <BranchLink
             key={id}
             branch={id}
             current={branch === id}
             className={clsx(
-              'rounded-md py-2.5 text-center font-body text-[15px] font-semibold transition-colors',
-              branch === id ? 'bg-orange text-black' : 'text-text-body hover:bg-bg-secondary hover:text-text-primary',
+              'rounded-lg py-2.5 text-center font-body text-[15px] font-semibold transition-colors',
+              branch === id ? 'bg-orange text-black' : 'text-text-body hover:bg-bg-tertiary hover:text-text-primary',
             )}
           >
             {name}
@@ -125,13 +120,13 @@ export default async function RoadmapsPage({ searchParams }: Props) {
 
       {sections.map(({ title, text, roadmaps }) => (
         <section key={title} className="mt-12">
-          <h2 className="font-display text-2xl font-semibold text-text-primary">{title}</h2>
+          <h2 className="font-display text-xl font-semibold text-text-primary">{title}</h2>
           <p className="mt-1 mb-5 font-body text-[15px] text-text-secondary">{text}</p>
-          <ul className="space-y-3">{roadmaps.map(row)}</ul>
+          <ul className="grid gap-3 md:grid-cols-2">{roadmaps.map(row)}</ul>
         </section>
       ))}
 
-      <details className="group mt-12 rounded-lg border border-border">
+      <details className="group mt-12 rounded-xl border border-border bg-bg-secondary">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-body text-[15px] font-semibold text-text-primary [&::-webkit-details-marker]:hidden">
           Can&apos;t find your roadmap?
           <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-text-faint transition-transform group-open:rotate-180" />

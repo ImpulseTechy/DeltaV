@@ -12,13 +12,13 @@ export const metadata = pageMetadata({
 export default function BookWorkshopPage() {
   return (
     <div className="min-h-screen bg-bg-primary pt-24 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-12">
           
           {/* LEFT SIDE: Info Panel */}
           <div className="bg-bg-secondary rounded-lg p-8 border border-border h-fit lg:sticky lg:top-24 shadow-2xl">
-            <h1 className="font-display font-semibold text-text-primary text-3xl sm:text-4xl leading-tight mb-4">
+            <h1 className="font-display font-bold text-text-primary text-2xl sm:text-3xl leading-tight mb-4">
               Bring Delta V to Your College
             </h1>
             <p className="font-body text-text-secondary text-base leading-relaxed mb-8">
@@ -35,7 +35,7 @@ export default function BookWorkshopPage() {
             </div>
 
             <div className="border-t border-border pt-8">
-              <h2 className="font-mono text-accent text-[11px] mb-6 tracking-widest uppercase">WHAT HAPPENS NEXT?</h2>
+              <h2 className="font-display text-xl font-bold text-text-primary mb-6">What happens next?</h2>
               <div className="relative border-l-2 border-border ml-2 space-y-6 pb-2">
                 
                 <div className="relative pl-6">
