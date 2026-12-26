@@ -160,6 +160,7 @@ function AuthContent() {
       } else {
          router.push(nextUrl)
       }
+      router.refresh() // Pages loaded before sign-in were made for a guest.
     }
   }
 

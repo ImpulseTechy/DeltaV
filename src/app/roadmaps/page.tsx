@@ -13,6 +13,7 @@ import { YEAR_TIPS, picksFor } from '@/lib/roadmaps/picks'
 import type { CareerPath } from '@/types/skills'
 import BranchLink from '@/components/roadmaps/BranchLink'
 import SuggestRoadmapForm from '@/components/roadmaps/SuggestRoadmapForm'
+import LinkArrow from '@/components/ui/LinkArrow'
 
 export const metadata = pageMetadata({
   title: 'Engineering Roadmaps for ECE and EEE Students',
@@ -24,11 +25,12 @@ export const metadata = pageMetadata({
 async function getStudent() {
   try {
     const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return null
+    const { data } = await supabase.auth.getClaims()
+    const userId = data?.claims.sub
+    if (!userId) return null
     const [{ data: profile }, { data: rows }] = await Promise.all([
-      supabase.from('profiles').select('branch, year').eq('id', user.id).maybeSingle(),
-      supabase.from('roadmap_progress').select('node_id').eq('user_id', user.id).eq('status', 'done'),
+      supabase.from('profiles').select('branch, year').eq('id', userId).maybeSingle(),
+      supabase.from('roadmap_progress').select('node_id').eq('user_id', userId).eq('status', 'done'),
     ])
     return { branch: profile?.branch as string | null, year: profile?.year as string | null, finished: new Set(rows?.map((r) => r.node_id)) }
   } catch (err) {
@@ -69,7 +71,9 @@ export default async function RoadmapsPage({ searchParams }: Props) {
               {done > 0 ? `${done} of ${total} steps done` : `${total} steps · about ${hours} hours`}
             </span>
           </span>
-          <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-text-faint transition-colors group-hover:text-accent" />
+          <LinkArrow>
+            <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-text-faint transition-colors group-hover:text-accent" />
+          </LinkArrow>
         </Link>
       </li>
     )

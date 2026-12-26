@@ -32,11 +32,12 @@ export async function proxy(request: NextRequest) {
     }
   )
 
-  // Retrieve user session with error handling for network/fetch failures
-  let user = null
+  // Runs before every page, so it checks the session here instead of asking Supabase each time.
+  // An expired session is still renewed. The dashboard and admin layouts ask Supabase themselves.
+  let userId: string | undefined
   try {
-    const { data } = await supabase.auth.getUser()
-    user = data.user
+    const { data } = await supabase.auth.getClaims()
+    userId = data?.claims.sub
   } catch (err) {
     console.warn('[Proxy] Failed to fetch user session (network or Supabase error):', err)
   }
@@ -47,19 +48,19 @@ export async function proxy(request: NextRequest) {
   const isAdminRoute = path.startsWith('/admin')
 
   // 1. Redirect to /auth if accessing dashboard or admin and not authenticated
-  if ((isDashboardRoute || isAdminRoute) && !user) {
+  if ((isDashboardRoute || isAdminRoute) && !userId) {
     const authUrl = new URL('/auth', request.url)
     authUrl.searchParams.set('next', path + request.nextUrl.search)
     return NextResponse.redirect(authUrl)
   }
 
   // 2. Redirect to /dashboard if accessing admin and role is not admin in profiles table
-  if (isAdminRoute && user) {
+  if (isAdminRoute && userId) {
     try {
       const { data: profile, error } = await supabase
         .from('profiles')
         .select('role')
-        .eq('id', user.id)
+        .eq('id', userId)
         .single()
 
       if (error) {

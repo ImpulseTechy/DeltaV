@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -53,6 +53,10 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
   const skillOf = (id: string) => skills.find((s) => s.id === id)!
   const isDone = (id: string) => progress[id] === 'completed'
 
+  // Pages loaded ahead of a click still show the old step counts, so load them again on the way out.
+  const savedSomething = useRef(false)
+  useEffect(() => () => { if (savedSomething.current) router.refresh() }, [router])
+
   // Progress made in this browser before roadmaps needed an account. Finished topics win over the saved copy.
   useEffect(() => {
     const guest = readGuestTopics(roadmap.skills)
@@ -66,7 +70,11 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
       }
       return merged
     })
-    if (userLoggedIn) importGuestProgress().catch((e) => console.error('Could not sync roadmap progress:', e))
+    if (userLoggedIn) {
+      importGuestProgress()
+        .then((moved) => { if (moved) savedSomething.current = true })
+        .catch((e) => console.error('Could not sync roadmap progress:', e))
+    }
   }, [roadmap.skills, userLoggedIn])
 
   // A shared link such as ?skill=mqtt opens that topic.
@@ -110,6 +118,7 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
     unfoldStageOf(id) // Finishing a stage must not fold it under the student's finger.
     setProgress((current) => ({ ...current, [id]: status }))
 
+    savedSomething.current = true
     const saved = await fetch('/api/roadmaps/progress', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
