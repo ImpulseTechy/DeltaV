@@ -190,7 +190,8 @@ export const automation: Topics = {
       ['The output LED is on but the valve does not move. What next?', 'Measure voltage at the output, then at the valve. Check fuse, output supply, common, wire and coil resistance.'],
     ],
     lab: ['p2', 'p3', 'p4', 'p48'],
-    links: ['labPlcQuestions', 'plcSymbols', 'relayCircuits'],
+    links: ['plcHindiSinking', 'labPlcQuestions', 'plcSymbols', 'relayCircuits'],
+    bolton: 'chapters 2 and 4',
   },
   'analog-inputs-outputs': {
     title: 'Analog Inputs & Outputs', icon: 'activity', level: 'Intermediate', hours: 8,
@@ -211,7 +212,8 @@ export const automation: Topics = {
       ['12 bits or 16 bits: what changes?', 'Resolution. For 0–10 bar, 12 bits gives steps of about 0.0024 bar, 16 bits about 0.00015 bar. The sensor’s accuracy is usually the real limit.'],
     ],
     lab: ['p16', 'p17', 'p18'],
-    links: ['automationNptel', 'instTools', 'labPlcQuestions'],
+    links: ['plcHindiScaling', 'automationNptel', 'instTools', 'labPlcQuestions'],
+    bolton: 'chapter 4',
   },
   'plc-programming': {
     title: 'PLC Hardware & Basics', icon: 'cpu', level: 'Beginner', hours: 16,
@@ -232,7 +234,8 @@ export const automation: Topics = {
       ['Relay or transistor output?', 'Relay for AC loads, mixed voltages and few operations. Transistor for fast or frequent DC switching.'],
     ],
     lab: ['p28', 'p29', 'p2', 'p31'],
-    links: ['siemensSce', 'labPlcNoHardware', 'codesysDocs', 'openplc'],
+    links: ['plcHindiBasics', 'tiaTrial', 'siemensSce', 'labPlcNoHardware', 'codesysDocs', 'openplc'],
+    bolton: 'chapters 1 and 4',
   },
   'ladder-logic': {
     title: 'Ladder Logic', icon: 'code', level: 'Beginner', hours: 20,
@@ -253,7 +256,8 @@ export const automation: Topics = {
       ['Self-hold or SET/RESET?', 'Self-hold shows all conditions in one rung and drops out safely. SET/RESET suits memory across several places but must be handled carefully at restart.'],
     ],
     lab: ['p5', 'p32', 'p6', 'p8', 'p57', 'p20'],
-    links: ['schneiderMachineExpert', 'ladderTutorial', 'plcSymbols', 'labPlcQuestions'],
+    links: ['plcHindiLadder', 'schneiderMachineExpert', 'ladderTutorial', 'plcSymbols', 'labPlcQuestions'],
+    bolton: 'chapters 5 and 7',
   },
   'timers-counters': {
     title: 'Timers & Counters', icon: 'gauge', level: 'Beginner', hours: 8,
@@ -274,7 +278,8 @@ export const automation: Topics = {
       ['The counter counts two for each part. Why?', 'The sensor sees the part twice (gap, edge or vibration), or the logic counts on more than one event. Filter the signal or adjust the sensor.'],
     ],
     lab: ['p10', 'p11', 'p13', 'p34', 'p38'],
-    links: ['schneiderPlcVideos', 'ladderTutorial', 'plcopen', 'labPlcQuestions'],
+    links: ['plcHindiTimers', 'schneiderPlcVideos', 'ladderTutorial', 'plcopen', 'labPlcQuestions'],
+    bolton: 'chapters 9 and 10',
   },
   'structured-text': {
     title: 'Structured Text', icon: 'code', level: 'Intermediate', hours: 12,
@@ -296,6 +301,7 @@ export const automation: Topics = {
     ],
     lab: ['p59', 'p60', 'p37'],
     links: ['abbAutomationBuilder', 'stTutorial', 'codesysDocs', 'plcopen'],
+    bolton: 'chapter 6',
   },
   'pid-control': {
     title: 'PID Control', icon: 'activity', level: 'Intermediate', hours: 14,
@@ -318,6 +324,7 @@ export const automation: Topics = {
     ],
     lab: ['p22', 'v21'],
     links: ['siemensPid', 'pidVideo', 'automationNptel', 'feedbackBook'],
+    bolton: 'chapter 12',
   },
   'machine-safety': {
     title: 'Machine Safety', icon: 'shield', level: 'Advanced', hours: 14,
@@ -340,6 +347,7 @@ export const automation: Topics = {
     ],
     lab: ['p9', 'p47'],
     links: ['plcopen', 'loto', 'hseElectrical'],
+    bolton: 'chapter 13',
   },
 
   // HMI and SCADA

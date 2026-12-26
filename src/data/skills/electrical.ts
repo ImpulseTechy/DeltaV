@@ -570,5 +570,6 @@ export const electrical: Topics = {
     ],
     lab: ['p48', 'e17', 'm21', 'p49', 'v18'],
     links: ['labElectricalQuestions', 'labAutomationQuestions', 'loto'],
+    bolton: 'chapter 13',
   },
 }

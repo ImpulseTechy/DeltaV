@@ -63,6 +63,8 @@ export interface CareerPath {
   replacedBy?: string
   /** Topics a student should know before starting, when the roadmap does not teach them. */
   learnFirst?: string[]
+  /** One course, book or tool to use for the whole roadmap, by its name in src/data/skills/links.ts. */
+  learnWith?: { label: string; link: string; note: string }[]
   stages: RoadmapStage[]
   /** Every topic, in the order of the stages. */
   skills: string[]

@@ -39,6 +39,9 @@ test('skills and jobs point at each other', () => {
     for (const job of jobsUsing(id)) assert.ok(job.skills.some((topic) => skills.includes(topic)), `${job.id} and ${id}`)
     for (const topic of learnFirst ?? []) assert.ok(getSkill(topic) && !skills.includes(topic), `${id}: ${topic}`)
   }
+  for (const { id, learnWith } of Object.values(ROADMAPS)) {
+    for (const { link } of learnWith ?? []) assert.ok(Object.hasOwn(LINKS, link), `${id}: ${link}`)
+  }
   for (const [slug, job] of Object.entries(JOBS)) {
     assert.equal(getRoadmap(slug)?.kind, 'job', slug)
     assert.ok(job.source.url.startsWith('https://') && job.source.checked, slug)
