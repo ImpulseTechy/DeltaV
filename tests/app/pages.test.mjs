@@ -90,7 +90,7 @@ test('unknown pages are 404 and retired roadmaps redirect', async () => {
 
 test('a roadmap can be read from top to bottom without JavaScript', async () => {
   const page = await text('/roadmaps/iot-engineer')
-  const found = ['Start: Electronics', 'Make a small board', 'Connect with Wi-Fi first', 'Pick one.', 'Learn the idea, then one platform', 'Finish line'].map((part) => page.indexOf(part))
+  const found = ['Sign in to start', 'Make a small board', 'Connect with Wi-Fi first', 'Pick one.', 'Learn the idea, then one platform', 'Finish line'].map((part) => page.indexOf(part))
   assert.ok(found.every((at, i) => at > (found[i - 1] ?? -1)), String(found))
 })
 

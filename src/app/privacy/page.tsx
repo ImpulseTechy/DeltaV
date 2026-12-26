@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         </ul>
       </TextSection>
       <TextSection title="Why we use it">
-        <p>To run your account and courses, take payments, issue and verify certificates, answer workshop requests, send the emails you need or asked for, and keep the site secure.</p>
+        <p>To run your account and courses, suggest roadmaps for your branch and year, take payments, issue and verify certificates, answer workshop requests, send the emails you need or asked for, and keep the site secure.</p>
       </TextSection>
       <TextSection title="What is public">
         <p>Anyone who has a certificate ID can see the name, course and dates on that certificate. Your profile, email and phone number are not public.</p>
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
         </ul>
       </TextSection>
       <TextSection title="Cookies and browser storage">
-        <p>We use cookies to keep you signed in. If you use a roadmap without signing in, your progress is stored in your browser until you sign in. If you choose ECE or EEE, your browser remembers that too, and it remembers light or dark mode.</p>
+        <p>We use cookies to keep you signed in. Roadmap progress you made here before you had an account stays in your browser until you sign in. If you choose ECE or EEE, your browser remembers that too, and it remembers light or dark mode.</p>
       </TextSection>
       <TextSection title="Your choices">
         <p>

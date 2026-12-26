@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { ArrowRight, Check, ChevronDown, ChevronRight, Flag } from 'lucide-react'
 import { clsx } from 'clsx'
 
@@ -12,7 +13,7 @@ import { useToast } from '@/components/ui/Toast'
 import type { CareerPath, RoadmapStage, Skill } from '@/types/skills'
 import { nextStep, roadmapSteps, stageSteps, studyHours } from '@/lib/roadmaps/steps'
 import {
-  importGuestProgress, readGuestTopics, saveGuestTopic, toDbStatus,
+  importGuestProgress, readGuestTopics, toDbStatus,
   type Progress, type SavedStatus,
 } from '@/lib/roadmaps/progress'
 
@@ -32,8 +33,12 @@ interface RoadmapPathProps {
 const rowId = (topicId: string) => `topic-${topicId}`
 const has = (stage: RoadmapStage, id: string) => stage.topics.includes(id) || !!stage.pickOne?.includes(id)
 
-/** A roadmap as one path from top to bottom: numbered stages, each with its topics in order. */
+/**
+ * A roadmap as one path from top to bottom: numbered stages, each with its topics in order.
+ * Anyone, search engines included, sees the path. Opening or ticking a topic needs an account.
+ */
 export default function RoadmapPath({ roadmap, skills, savedProgress, userLoggedIn, breadcrumbs, intro, interviewHref }: RoadmapPathProps) {
+  const router = useRouter()
   const { toast } = useToast()
   const [progress, setProgress] = useState<Progress>(savedProgress)
   const [openId, setOpenId] = useState<string | null>(null)
@@ -48,7 +53,7 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
   const skillOf = (id: string) => skills.find((s) => s.id === id)!
   const isDone = (id: string) => progress[id] === 'completed'
 
-  // Progress made in this browser before signing in. Finished topics win over the saved copy.
+  // Progress made in this browser before roadmaps needed an account. Finished topics win over the saved copy.
   useEffect(() => {
     const guest = readGuestTopics(roadmap.skills)
     if (Object.keys(guest).length === 0) return
@@ -67,14 +72,18 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
   // A shared link such as ?skill=mqtt opens that topic.
   useEffect(() => {
     const linked = new URLSearchParams(window.location.search).get('skill')
-    if (!linked || !roadmap.skills.includes(linked)) return
+    if (!userLoggedIn || !linked || !roadmap.skills.includes(linked)) return
     // The panel is drawn into document.body, which does not exist during SSR.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpenId(linked)
     setUnfolded((current) => ({ ...current, [roadmap.stages.findIndex((s) => has(s, linked))]: true }))
-  }, [roadmap.skills, roadmap.stages])
+  }, [roadmap.skills, roadmap.stages, userLoggedIn])
+
+  /** Signs in first, then comes back to the topic. */
+  const signInFor = (id: string) => router.push(`/auth?next=${encodeURIComponent(`/roadmaps/${roadmap.id}?skill=${id}`)}`)
 
   const openTopic = (id: string) => {
+    if (!userLoggedIn) return signInFor(id)
     setOpenId(id)
     window.history.replaceState(null, '', `?skill=${id}`)
   }
@@ -95,15 +104,11 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
   const goTo = (ids: string[]) => (ids.length === 1 ? openTopic(ids[0]) : closeAt(ids[0]))
 
   const setDone = async (id: string, done: boolean) => {
+    if (!userLoggedIn) return signInFor(id)
     const status: SavedStatus = done ? 'completed' : 'in_progress'
     const previous = progress[id]
     unfoldStageOf(id) // Finishing a stage must not fold it under the student's finger.
     setProgress((current) => ({ ...current, [id]: status }))
-
-    if (!userLoggedIn) {
-      saveGuestTopic(roadmap.id, id, status)
-      return
-    }
 
     const saved = await fetch('/api/roadmaps/progress', {
       method: 'POST',
@@ -200,7 +205,10 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
         <section aria-label="Your progress" className="mt-8 rounded-xl border border-border bg-bg-secondary p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
           <div className="flex-1 min-w-0">
             <p className="font-body text-sm text-text-body">
-              {started ? `${steps.done} of ${steps.total} steps done` : 'Open a topic, learn it, then tick it off. Already know it? Just tick it.'}
+              {started && `${steps.done} of ${steps.total} steps done`}
+              {started && !userLoggedIn && '. '}
+              {!userLoggedIn && 'Sign in free to open the topics and save your progress.'}
+              {!started && userLoggedIn && 'Open a topic, learn it, then tick it off. Already know it? Just tick it.'}
             </p>
             <div className="mt-3 h-2 rounded-full bg-border overflow-hidden">
               <div className="h-full rounded-full bg-success-fill transition-all duration-500" style={{ width: `${(steps.done / steps.total) * 100}%` }} />
@@ -209,10 +217,10 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
           {next && (
             <button
               type="button"
-              onClick={() => goTo(next)}
+              onClick={() => (userLoggedIn ? goTo(next) : signInFor(next[0]))}
               className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-orange hover:bg-orange-light px-5 py-3 font-body text-[15px] font-bold text-black transition-colors"
             >
-              {started ? 'Continue' : 'Start'}: {nextName} <ArrowRight className="shrink-0 w-4 h-4" />
+              {userLoggedIn ? `${started ? 'Continue' : 'Start'}: ${nextName}` : `Sign in to ${started ? 'continue' : 'start'}`} <ArrowRight className="shrink-0 w-4 h-4" />
             </button>
           )}
         </section>
@@ -300,7 +308,6 @@ export default function RoadmapPath({ roadmap, skills, savedProgress, userLogged
               id: source, title: skillOf(source).title, done: isDone(source),
             }))}
             next={next && nextName ? { name: nextName, open: () => goTo(next) } : null}
-            signInHref={userLoggedIn ? undefined : `/auth?next=${encodeURIComponent(`/roadmaps/${roadmap.id}`)}`}
           />
         </Modal>
       )}

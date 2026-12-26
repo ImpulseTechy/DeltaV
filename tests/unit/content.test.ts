@@ -7,7 +7,8 @@ import { TOPIC_FILES, TOPIC_IDS, getSkill } from '@/data/skills/registry'
 import { CATALOG } from '@/lib/data/catalog'
 import { ROADMAPS, getRoadmap, jobsUsing, roadmapSkills, roadmapsOf } from '@/lib/roadmaps/data'
 import { chosenBranch } from '@/lib/roadmaps/branch'
-import { BRANCHES as PROFILE_BRANCHES } from '@/lib/profile'
+import { BRANCHES as PROFILE_BRANCHES, YEARS } from '@/lib/profile'
+import { YEAR_TIPS, picksFor } from '@/lib/roadmaps/picks'
 import { INTERVIEW_PAGES, TOPIC_FIELDS, interviewPage } from '@/lib/roadmaps/topicPages'
 import { nextStep, roadmapSteps, studyHours } from '@/lib/roadmaps/steps'
 import { SITE_URL, pageMetadata, shorten } from '@/lib/site'
@@ -132,6 +133,18 @@ test('every topic has its own complete content', () => {
 test('every outside link is used once in the library', () => {
   const urls = Object.values(LINKS).map((l) => l.url)
   assert.equal(new Set(urls).size, urls.length)
+})
+
+test('every branch and year in the welcome form gets a real suggestion', () => {
+  for (const year of YEARS) assert.ok(YEAR_TIPS[year], year)
+  for (const branch of PROFILE_BRANCHES) {
+    const { jobs, skills } = picksFor(branch)
+    assert.ok(jobs.length >= 3 && skills.length === 3, branch)
+    for (const { id } of skills) {
+      assert.equal(getSkill(id)!.difficulty, 'Beginner', id)
+      assert.ok(jobs.some((job) => getRoadmap(job.id)!.skills.includes(id)), `${id} is not in a roadmap for ${branch}`)
+    }
+  }
 })
 
 test('getRoadmap ignores made-up names', () => {

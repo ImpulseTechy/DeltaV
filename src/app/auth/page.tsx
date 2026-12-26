@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useRef, Suspense } from 'react'
+import React, { useState, useEffect, useRef, useSyncExternalStore, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Button from '@/components/ui/Button'
 import { createClient } from '@/lib/supabase/client'
@@ -9,12 +9,18 @@ import { safeNextPath } from '@/lib/auth/redirect'
 
 type AuthStep = 'EMAIL' | 'OTP'
 
+// Google refuses to sign people in inside other apps' built-in browsers (error disallowed_useragent).
+const isInAppBrowser = () => /Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent)
+const noChanges = () => () => {}
+
 function AuthContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const rawNext = searchParams.get('next')
   const nextParam = rawNext ? safeNextPath(rawNext) : null
   const urlError = searchParams.get('error')
+  const forRoadmap = !!nextParam?.startsWith('/roadmaps')
+  const inApp = useSyncExternalStore(noChanges, isInAppBrowser, () => false)
 
   const [step, setStep] = useState<AuthStep>('EMAIL')
   const [email, setEmail] = useState('')
@@ -65,7 +71,9 @@ function AuthContent() {
     setIsLoading(false)
 
     if (error) {
-      setError(error.message)
+      setError(error.code === 'over_email_send_rate_limit'
+        ? 'Too many people are signing in by email right now. Please use Google, or try again later.'
+        : error.message)
     } else {
       setStep('OTP')
       setTimer(45)
@@ -200,10 +208,12 @@ function AuthContent() {
             <span className="text-4xl">Δ</span> DELTA V
           </div>
           <h1 className="text-text-primary text-2xl font-display font-semibold mb-2">
-            Sign in to Delta V
+            {forRoadmap ? 'Sign in to open your roadmap' : 'Sign in to Delta V'}
           </h1>
           <p className="text-text-secondary text-[13px] text-center max-w-[280px]">
-            New to Delta V? An account is created automatically on your first sign in.
+            {forRoadmap
+              ? 'It is free. We save your progress and suggest the best jobs and skills for your branch and year.'
+              : 'New to Delta V? An account is created automatically on your first sign in.'}
           </p>
         </div>
 
@@ -242,7 +252,11 @@ function AuthContent() {
               </div>
             </div>
 
-            <Button
+            {inApp ? (
+              <p className="text-center text-sm leading-relaxed text-text-secondary">
+                Want to use Google? It does not work inside this app. Open this page in Chrome or Safari from the app&apos;s menu, or use the email code above.
+              </p>
+            ) : <Button
               type="button"
               variant="ghost"
               className="w-full !bg-white hover:!bg-gray-100 !text-[#121212] !border-[#3F3F46]"
@@ -268,7 +282,7 @@ function AuthContent() {
                 />
               </svg>
               Continue with Google
-            </Button>
+            </Button>}
           </form>
         )}
 

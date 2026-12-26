@@ -1,3 +1,4 @@
+import React from 'react'
 import Link from 'next/link'
 import { cookies } from 'next/headers'
 import { ChevronDown, ChevronRight } from 'lucide-react'
@@ -8,6 +9,7 @@ import { roadmapsOf } from '@/lib/roadmaps/data'
 import { BRANCHES, BRANCH_COOKIE, chosenBranch } from '@/lib/roadmaps/branch'
 import { roadmapSteps, studyHours } from '@/lib/roadmaps/steps'
 import { pageMetadata } from '@/lib/site'
+import { YEAR_TIPS, picksFor } from '@/lib/roadmaps/picks'
 import type { CareerPath } from '@/types/skills'
 import BranchLink from '@/components/roadmaps/BranchLink'
 import SuggestRoadmapForm from '@/components/roadmaps/SuggestRoadmapForm'
@@ -18,17 +20,17 @@ export const metadata = pageMetadata({
   path: '/roadmaps',
 })
 
-/** The student's profile branch and finished topics. Empty for guests, or when the database cannot be reached. */
+/** The student's branch, year and finished topics. Empty for guests, or when the database cannot be reached. */
 async function getStudent() {
   try {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return null
     const [{ data: profile }, { data: rows }] = await Promise.all([
-      supabase.from('profiles').select('branch').eq('id', user.id).maybeSingle(),
+      supabase.from('profiles').select('branch, year').eq('id', user.id).maybeSingle(),
       supabase.from('roadmap_progress').select('node_id').eq('user_id', user.id).eq('status', 'done'),
     ])
-    return { branch: profile?.branch, finished: new Set(rows?.map((r) => r.node_id)) }
+    return { branch: profile?.branch as string | null, year: profile?.year as string | null, finished: new Set(rows?.map((r) => r.node_id)) }
   } catch (err) {
     console.warn('[RoadmapsPage] Could not fetch the student:', err)
     return null
@@ -93,6 +95,29 @@ export default async function RoadmapsPage({ searchParams }: Props) {
           </BranchLink>
         ))}
       </nav>
+
+      {student && (
+        <aside aria-label="Picked for you" className="mt-8 rounded-xl border border-border bg-bg-secondary p-5 font-body text-[15px] leading-relaxed text-text-body">
+          {student.branch || student.year ? (
+            <>
+              <p className="font-semibold text-text-primary">Picked for you: {[student.branch, student.year].filter(Boolean).join(', ')}</p>
+              {student.year && YEAR_TIPS[student.year] && <p className="mt-1">{YEAR_TIPS[student.year]}</p>}
+              {student.branch && (
+                <p className="mt-1">
+                  Good first skills: {picksFor(student.branch).skills.map(({ id, title }, i) => (
+                    <React.Fragment key={id}>{i > 0 && ', '}<Link href={`/topics/${id}`} className="text-accent underline">{title}</Link></React.Fragment>
+                  ))}.
+                </p>
+              )}
+              <Link href="/onboarding?next=/roadmaps" className="mt-2 inline-block text-sm text-text-secondary underline hover:text-text-primary">Change</Link>
+            </>
+          ) : (
+            <p>
+              Not sure which one to choose? <Link href="/onboarding?next=/roadmaps" className="text-accent underline">Tell us your branch and year</Link>, and we suggest the best jobs and first skills for you.
+            </p>
+          )}
+        </aside>
+      )}
 
       {sections.map(({ title, text, roadmaps }) => (
         <section key={title} className="mt-12">
