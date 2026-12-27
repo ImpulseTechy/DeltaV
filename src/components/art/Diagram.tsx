@@ -53,6 +53,30 @@ const DIAGRAMS = {
       <T x={52} y={50}>+</T><T x={52} y={112}>−</T><T x={154} y={122} mid>4–20 mA, the same everywhere</T>
     </>
   ),
+  'single-line': (
+    <>
+      <W d="M20 28H34M58 28H80M112 28H138M162 28H176V58M60 58H300M85 58V68M85 92V102M145 58V68M145 92V108M205 58V68M205 92V108M268 58V68M268 92V108" />
+      <rect x="34" y="18" width="24" height="20" /><W d="M38 34L54 22" /><circle cx="90" cy="28" r="10" /><circle cx="102" cy="28" r="10" /><rect x="138" y="18" width="24" height="20" /><W d="M142 34L158 22" />
+      {[85, 145, 205, 268].map((x) => <g key={x}><rect x={x - 9} y="68" width="18" height="24" /><path d={`M${x - 6} 88L${x + 6} 72`} /></g>)}
+      <circle cx="85" cy="113" r="11" /><T x={85} y={117} mid>M</T><T x={145} y={119} mid small>lights</T><T x={205} y={119} mid small>capacitors</T><T x={268} y={119} mid small>sub-panel</T>
+      <T x={20} y={13}>11 kV</T><T x={96} y={13} mid small>transformer</T><T x={168} y={13} small>main breaker</T><T x={300} y={52} end>415 V busbar</T><Dot x={176} y={58} />
+    </>
+  ),
+  'megger-test': (
+    <>
+      <Box x={14} y={42} w={86} h={56} lines={['Insulation', 'tester', '500 V DC']} /><rect x="180" y="26" width="122" height="84" rx="4" />
+      <W d="M100 54H205M100 86H180M205 48V66M205 54H215M245 54H258M205 66H215M245 66H258M205 48V42H215M245 42H258M258 42V66M180 86V122M172 122H188M175 125H185M178 128H182" />
+      <L x={215} y={42} /><L x={215} y={54} /><L x={215} y={66} /><Dot x={205} y={54} /><Dot x={180} y={86} />
+      <T x={140} y={49} mid>line</T><T x={140} y={81} mid>earth</T><T x={241} y={86} mid small>windings, joined</T><T x={241} y={102} mid small>frame</T><T x={241} y={20} mid small>motor, supply cables off</T>
+    </>
+  ),
+  changeover: (
+    <>
+      <W d="M80 22V38M240 22V38M80 68V92M240 68V92M80 92H240M160 92V104" /><T x={80} y={16} mid>Mains</T><T x={240} y={16} mid>Generator</T>
+      <Open x={80} y={38} /><Open x={240} y={38} label="KM2" /><T x={64} y={57} end>KM1</T>
+      <path d="M86 54H226" strokeDasharray="5 3" /><path d="M147 61h26l-13-15z" className="fill-bg-secondary" /><T x={160} y={76} mid small>never both</T><Box x={125} y={104} w={70} h={26} lines={['Load']} /><Dot x={160} y={92} />
+    </>
+  ),
   'pnp-input': (
     <>
       <Box x={12} y={25} w={70} h={92} lines={['PNP', 'sensor']} /><Box x={205} y={55} w={66} h={32} lines={['PLC input']} />

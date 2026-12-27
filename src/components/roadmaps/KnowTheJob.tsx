@@ -44,7 +44,7 @@ export default function KnowTheJob({ job }: { job: JobFacts }) {
           {job.sources.map(({ name, url }, i) => (
             <span key={url}>{i > 0 && (i === job.sources.length - 1 ? ' and ' : ', ')}<a href={url} target="_blank" rel="noopener noreferrer" className="underline hover:text-text-primary">{name}</a></span>
           ))}
-          , checked on {JOBS_CHECKED}. Adverts change, and some of them are for sales or service work. Ask about pay, travel and site work in your interview.
+          , checked on {job.checked ?? JOBS_CHECKED}. Adverts change, and some of them are for sales or service work. Ask about pay, travel and site work in your interview.
         </p>
       </div>
     </details>

@@ -53,6 +53,24 @@ test('automation: the valve follows the motor after 5 seconds', () => {
   scan(20, { OverloadOK: true }); assert.equal(state('Motor'), false, 'it does not restart alone')
 })
 
+test('electrical maintenance: mains and generator are never joined', () => {
+  const vars: Record<string, boolean | number> = { MainsOK: true, GenOK: false, MainsClosed: false, GenClosed: false, KM1: false, KM2: false, GenRun: false }
+  const { scan, state } = machine(code('electrical-maintenance-engineer'), vars)
+  // The contactors follow their coils one scan later.
+  const run = (ms: number, inputs: Record<string, boolean> = {}) => {
+    for (let t = 0; t < ms; t += 20) {
+      scan(20, { ...inputs, MainsClosed: state('KM1') as boolean, GenClosed: state('KM2') as boolean })
+      assert.ok(!(state('KM1') && state('KM2')) && !(state('MainsClosed') && state('KM2')) && !(state('GenClosed') && state('KM1')))
+    }
+    return [state('KM1'), state('KM2'), state('GenRun')]
+  }
+  assert.deepEqual(run(1000), [true, false, false])
+  assert.deepEqual(run(2900, { MainsOK: false }), [true, false, false])
+  assert.deepEqual(run(200), [false, false, true])
+  assert.deepEqual(run(200, { GenOK: true }), [false, true, true])
+  assert.deepEqual(run(200, { MainsOK: true }), [true, false, false])
+})
+
 test('embedded: the ring buffer keeps the order and refuses a byte when it is full', () => cpp('ring', `${code('embedded-systems-engineer')}
 int main() {
   uint8_t b;

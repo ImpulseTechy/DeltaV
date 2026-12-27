@@ -8,7 +8,7 @@ const TYPES: Record<string, string> = { course: 'Course', workshop: 'Workshop', 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
-    const title = searchParams.get('title')?.slice(0, 100) ?? 'Stop studying theory. Start building systems.'
+    const title = searchParams.get('title')?.slice(0, 100) ?? 'Don’t stop at theory. Start building systems.'
     const asked = searchParams.get('type') ?? ''
     const type = Object.hasOwn(TYPES, asked) ? TYPES[asked] : null
     const logo = `data:image/png;base64,${await readFile(join(process.cwd(), 'public/logo-cropped.png'), 'base64')}`

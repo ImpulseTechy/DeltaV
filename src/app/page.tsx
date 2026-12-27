@@ -54,7 +54,7 @@ export default function Home() {
         <section className="grid items-center gap-8 rounded-2xl bg-hero p-5 pt-8 sm:rounded-3xl sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
           <div>
             <h1 className="font-display text-[clamp(1.5rem,7vw,2.5rem)] font-bold leading-[1.15] tracking-tight text-white">
-              Stop studying theory. <span className="block text-orange">Start building systems.</span>
+              Don’t stop at theory. <span className="block text-orange">Start building systems.</span>
             </h1>
             <p className="mt-4 max-w-lg font-body text-base leading-relaxed text-white/75 sm:text-lg">
               Free roadmaps that show what to learn, in what order, with practice and interview questions.
@@ -108,6 +108,7 @@ export default function Home() {
           </p>
           <ul className="mt-5 grid gap-3 md:grid-cols-2">
             {roadmapsOf('job').map(({ id, title, summary }) => <li key={id}><RoadmapCard id={id} title={title} summary={summary} /></li>)}
+            {roadmapsOf('skill').map(({ id, title, summary }) => <li key={id}><RoadmapCard id={id} title={title} summary={summary} note="One skill, used in several jobs" /></li>)}
           </ul>
         </section>
 
@@ -116,7 +117,10 @@ export default function Home() {
           <div className="flex-1">
             <h2 className="font-display text-xl font-bold text-text-primary sm:text-2xl">Practise in DeltaV Lab</h2>
             <p className="mt-2 font-body text-[15px] leading-relaxed text-text-secondary">
-              Wire motor starters, switchgear, drives and PLC panels in your browser, then press Simulate to see if they work. It is free.
+              Wire motor starters, switchgear, drives and PLC panels in your browser, then press Simulate to see if they work.
+            </p>
+            <p className="mt-2 font-body text-[15px] leading-relaxed text-text-secondary">
+              All 7 labs are free. Open the Motor Control Lab without signing in; the others ask for a free Google sign-in.
             </p>
           </div>
           <Button size="lg" href={LAB_URL} className="shrink-0">Open DeltaV Lab →</Button>

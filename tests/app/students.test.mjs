@@ -159,7 +159,7 @@ test('the waitlist keeps one row per person and reports failures', async () => {
 })
 
 test('night-before sheets and template downloads need an account', async () => {
-  for (const slug of ['automation-engineer', 'embedded-systems-engineer', 'iot-engineer', 'electronics-engineer', 'pcb-design-engineer', 'vlsi-engineer', 'robotics-engineer', 'computer-vision-engineer']) {
+  for (const slug of ['automation-engineer', 'electrical-maintenance-engineer', 'embedded-systems-engineer', 'iot-engineer', 'electronics-engineer', 'pcb-design-engineer', 'vlsi-engineer', 'robotics-engineer', 'computer-vision-engineer']) {
     const guest = (await get(`/night-before/${slug}`)).html
     assert.match(guest, new RegExp(`href="/auth\\?next=%2Fnight-before%2F${slug}"`))
     assert.doesNotMatch(guest, /Print or save/)

@@ -1,3 +1,4 @@
+import { ELECTRICAL_PROJECTS } from '@/data/projects/electrical'
 import { ELECTRONICS_PROJECTS } from '@/data/projects/electronics'
 import { EMBEDDED_PROJECTS } from '@/data/projects/embedded'
 import { IOT_PROJECTS } from '@/data/projects/iot'
@@ -12,7 +13,7 @@ export { isPlc } from '@/data/projects/types'
 export type { IoPoint, MakerProject, PlcProject, Project, Table } from '@/data/projects/types'
 
 export const PROJECTS: Record<string, Project> = {
-  ...PLC_PROJECTS, ...EMBEDDED_PROJECTS, ...IOT_PROJECTS, ...ELECTRONICS_PROJECTS,
+  ...PLC_PROJECTS, ...ELECTRICAL_PROJECTS, ...EMBEDDED_PROJECTS, ...IOT_PROJECTS, ...ELECTRONICS_PROJECTS,
   ...PCB_PROJECTS, ...VLSI_PROJECTS, ...ROBOTICS_PROJECTS, ...VISION_PROJECTS,
 }
 

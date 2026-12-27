@@ -23,6 +23,7 @@ test('the quiz knows every job, and each one can come first', () => {
 test('clear wishes lead to the right job', () => {
   const answer = (...texts: string[]) => quizResult(QUIZ.map(({ choices }, i) => choices.findIndex(({ text }) => text.startsWith(texts[i])))).map(({ id }) => id)
   assert.equal(answer('Making a factory', 'Some', 'In factories', 'Only', 'Seeing')[0], 'automation-engineer')
+  assert.equal(answer('Keeping the motors', 'As little', 'In factories', 'My college', 'Finding')[0], 'electrical-maintenance-engineer')
   assert.equal(answer('Building the inside', 'Most', 'At a computer', 'Only', 'Making')[0], 'vlsi-engineer')
   assert.deepEqual(answer('Designing', 'As little', 'In a lab', 'My college', 'Finding')[0], 'electronics-engineer')
   assert.equal(answer('Designing', 'As little', 'At a computer', 'Only', 'Making')[0], 'pcb-design-engineer')

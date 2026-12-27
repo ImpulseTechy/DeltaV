@@ -57,6 +57,50 @@ Valve := Delay.Q;`,
     },
   },
 
+  'electrical-maintenance-engineer': {
+    facts: 'electrical-safety:1 electrical-safety:2 three-phase-systems:2 ac-dc-machines:1 motor-starters:1 motor-protection:1 motor-maintenance:0 motor-maintenance:3 switchgear-maintenance:1 power-quality:0',
+    draw: [
+      ['Power supply of a plant', 'single-line', 'Power comes in at 11 kV. The transformer makes 415 V, and the main breaker feeds the busbar and every load.'],
+      ['Insulation test of a motor', 'megger-test', 'Cables off, one lead on the winding, one on the frame. 500 V DC, at least 1 MΩ, then discharge.'],
+      ['Mains and generator changeover', 'changeover', 'KM1 and KM2 are interlocked by a mechanical link and by contacts, so they never close together.'],
+    ],
+    write: {
+      title: 'Mains and generator changeover',
+      task: 'If mains is missing for 3 seconds, start the generator. Close KM2 only when the generator is ready and KM1 is open. Never close both.',
+      source: String.raw`VAR
+  FailTimer : TON;
+END_VAR
+
+FailTimer(IN := NOT MainsOK, PT := T#3s);
+GenRun := FailTimer.Q;
+KM1 := NOT GenRun AND NOT GenClosed;
+KM2 := GenRun AND GenOK AND NOT MainsClosed;`,
+    },
+    questions: 'electrical-safety:1 three-phase-systems:0 motor-starters:1 contactors:0 mcbs-mccbs:0 maintenance-planning:0 motor-maintenance:0 motor-maintenance:1 switchgear-maintenance:0 backup-power:0',
+    fault: {
+      problem: 'A pump motor hums and does not turn.',
+      steps: [
+        'Switch it off at once. A motor that stands still under voltage burns in a short time.',
+        'Ask what changed: new work on the pump, a power cut, a blown fuse.',
+        'Isolate, lock and prove dead. Turn the shaft by hand. If it is stuck, the pump or a bearing is the problem.',
+        'Shaft is free: suspect a lost phase. Check the three fuses, the contactor contacts and every terminal.',
+        'Measure the resistance of the three windings. They must be nearly equal. Then test the insulation at 500 V.',
+        'Repair the cause, and check that the phase-loss protection works. It should have tripped.',
+        'Start it under watch, measure the three currents, and write the fault in the motor’s record.',
+      ],
+    },
+    talk: {
+      project: 'motor-health-check',
+      lines: [
+        'What: I tested a three-phase motor in our lab and wrote a health report.',
+        'How: insulation at 500 V, winding resistance, then voltage and current of all three phases, with our lab supervisor.',
+        'Hard part: the currents were not equal. The voltages showed the same pattern, so the supply was the reason, not the motor.',
+        'Proof: my report has every reading with its limit, and a friend could repeat it.',
+        'Next: I would do it for all motors in the workshop and follow the values over a year.',
+      ],
+    },
+  },
+
   'embedded-systems-engineer': {
     facts: 'c-programming:0 embedded-c:0 embedded-c:1 timers:2 interrupts:0 adc-pwm:0 uart:1 spi:1 i2c:2 freertos:0',
     draw: [
