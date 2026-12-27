@@ -19,12 +19,13 @@ export default function PrivacyPage() {
           <li><strong className="text-text-primary">Your learning:</strong> enrollments, certificates and roadmap progress.</li>
           <li><strong className="text-text-primary">Payments:</strong> the course, amount, status and Razorpay reference. We never see or store your card or bank details.</li>
           <li><strong className="text-text-primary">Workshop requests:</strong> the contact, college and event details you enter in the form.</li>
+          <li><strong className="text-text-primary">Mentor calls:</strong> your name, email and question, and a phone number or link if you add one when you book.</li>
           <li><strong className="text-text-primary">Notifications:</strong> your email, if you ask us to tell you when a course or roadmap opens.</li>
           <li><strong className="text-text-primary">Your IP address:</strong> when you send a form, to block spam and abuse.</li>
         </ul>
       </TextSection>
       <TextSection title="Why we use it">
-        <p>To run your account and courses, suggest roadmaps for your branch and year, take payments, issue and verify certificates, answer workshop requests, send the emails you need or asked for, and keep the site secure.</p>
+        <p>To run your account and courses, suggest roadmaps for your branch and year, take payments, issue and verify certificates, answer workshop requests, hold mentor calls, send the emails you need or asked for, and keep the site secure.</p>
       </TextSection>
       <TextSection title="What is public">
         <p>Anyone who has a certificate ID can see the name, course and dates on that certificate. Your profile, email and phone number are not public.</p>
@@ -35,6 +36,7 @@ export default function PrivacyPage() {
           <li>Vercel: website hosting</li>
           <li>Razorpay: payments</li>
           <li>Resend: email</li>
+          <li>Calendly and Google Meet: booking and holding mentor calls. The Calendly calendar on our Mentors page sets its own cookies.</li>
           <li>Google: sign-in if you choose it, and spreadsheets for workshop requests</li>
           <li>Google Analytics and Meta Pixel, where enabled: how the site and our adverts are used. These set cookies.</li>
         </ul>

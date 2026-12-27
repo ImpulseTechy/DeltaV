@@ -12,6 +12,9 @@ export const CONTACT_EMAIL = 'deltav.admin@gmail.com'
 /** The free virtual electrical lab. */
 export const LAB_URL = 'https://lab.deltav.in'
 
+/** The Calendly page for mentor calls, such as https://calendly.com/name/event. Leave it empty to pause booking: /mentors then says that it opens soon. */
+export const MENTOR_BOOKING_URL: string = 'https://calendly.com/deltav-admin/free-1-1-career-call-for-ece-eee-delta-v'
+
 export const SOCIAL_URLS = {
   instagram: 'https://www.instagram.com/deltav_club/',
   linkedin: 'https://www.linkedin.com/company/126704104',

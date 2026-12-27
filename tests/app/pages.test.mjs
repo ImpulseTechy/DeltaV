@@ -212,6 +212,19 @@ test('each job ends with what to do before applying, and every link works', asyn
   }
 })
 
+test('the mentors page explains the call, and either shows the calendar or says that booking opens soon', async () => {
+  const { html } = await get('/mentors')
+  const page = visibleText(html)
+  for (const words of ['free 20-minute call', 'Free for the first 16 students', 'Not covered: GATE', 'not a job guarantee', 'English, Hindi and Marathi', 'you get another slot']) assert.ok(page.includes(words), words)
+  const calendar = html.match(/<iframe[^>]*src="(.*?)"/)?.[1]
+  if (calendar) assert.match(calendar, /^https:\/\/calendly\.com\/[\w-]+(\/[\w-]+)?\?/)
+  assert.equal(page.includes('Booking opens soon'), !calendar)
+  assert.equal(html.includes('href="#pick-a-time"'), !!calendar, 'the button needs a calendar to go to')
+  assert.match((await get('/')).html, /href="\/mentors"/)
+  assert.match(html, /alt="Yogesh Bawane soldering/)
+  assert.equal((await get('/mentors/yogesh-bawane.webp')).status, 200)
+})
+
 test('short notes are free to read and to save as PDF', async () => {
   const { html } = await get('/notes')
   const slugs = [...new Set([...html.matchAll(/href="\/notes\/([\w-]+)"/g)].map((m) => m[1]))]
