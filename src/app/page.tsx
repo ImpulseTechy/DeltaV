@@ -127,7 +127,7 @@ export default function Home() {
         </section>
 
         <p className="mt-8 font-body text-[15px] leading-relaxed text-text-secondary">
-          Teaching at a college? <Link href="/workshops" className={link}>See our workshops</Link>. Want to learn live? <Link href="/courses" className={link}>Courses are coming</Link>.
+          Feeling stuck? <Link href="/mentors" className={link}>Talk to an engineer</Link>. Teaching at a college? <Link href="/workshops" className={link}>See our workshops</Link>. Want to learn live? <Link href="/courses" className={link}>Courses are coming</Link>.
         </p>
       </div>
     </div>

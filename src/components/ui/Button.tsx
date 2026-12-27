@@ -68,6 +68,11 @@ export default function Button({
     </svg>
   )
 
+  // A place on the same page: a plain link jumps there every time, <Link> only when the address changes.
+  if (href?.startsWith('#') && !isButtonDisabled) {
+    return <a href={href} className={classes} onClick={onClick} id={id}>{children}</a>
+  }
+
   if (href && !isButtonDisabled) {
     return (
       <Link href={href} className={classes} onClick={onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>} id={id}>

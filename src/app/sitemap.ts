@@ -12,7 +12,7 @@ import { TOPICS } from '@/lib/validations/booking'
 // Courses are published from the admin panel, so refresh every hour.
 export const revalidate = 3600
 
-const PAGES = ['', '/courses', '/workshops', '/book-workshop', '/roadmaps', '/topics', '/find-your-roadmap', '/projects', '/notes', '/interview-questions', '/night-before', '/templates', '/about', '/contact', '/verify', '/privacy', '/terms', '/refunds']
+const PAGES = ['', '/courses', '/workshops', '/book-workshop', '/roadmaps', '/topics', '/find-your-roadmap', '/projects', '/notes', '/interview-questions', '/night-before', '/templates', '/mentors', '/about', '/contact', '/verify', '/privacy', '/terms', '/refunds']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const courses = await getCourseCards()

@@ -124,6 +124,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/mentors" className="hover:text-text-primary transition-colors">
+                  Mentors
+                </Link>
+              </li>
+              <li>
                 <Link href={LAB_URL} className="hover:text-text-primary transition-colors">
                   DeltaV Lab
                 </Link>
