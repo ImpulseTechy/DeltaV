@@ -1,0 +1,77 @@
+{
+  "id": "electrical-maintenance-engineer",
+  "title": "Electrical Maintenance Engineer",
+  "description": "The path to electrical maintenance work in a plant: safe isolation, motors and starters, panels, transformers, backup power and fault finding.",
+  "summary": "Keep a plant’s motors, panels and power supply running.",
+  "bestFor": ["eee"],
+  "learnWith": [
+    { "label": "Drawing videos", "link": "drawingHindi", "note": "68 free lessons. Start them in stage 3." },
+    { "label": "Motor videos", "link": "motorCareHindi", "note": "22 free videos for stage 4." },
+    { "label": "Free guide", "link": "schneiderGuide", "note": "Look things up here instead of buying a book." }
+  ],
+  "stages": [
+    {
+      "title": "Electrical basics",
+      "goal": "Understand single- and three-phase supply, measure it, and work safely around it.",
+      "topics": ["basic-electrical-engineering", "electrical-safety", "electrical-measurements", "three-phase-systems"]
+    },
+    {
+      "title": "Motors and starters",
+      "goal": "Know how a motor behaves, and start, stop and protect it.",
+      "topics": ["ac-dc-machines", "relays", "contactors", "overload-relays", "motor-starters"]
+    },
+    {
+      "title": "Wiring, protection and panels",
+      "goal": "Read a panel drawing, check its wiring, and know why a breaker trips.",
+      "topics": ["industrial-wiring", "mcbs-mccbs", "earthing", "control-panels"]
+    },
+    {
+      "title": "Keep motors healthy",
+      "goal": "Test motors, plan their care, and find faults step by step.",
+      "topics": ["motor-protection", "maintenance-planning", "motor-maintenance", "commissioning"],
+      "projects": ["motor-health-check"]
+    },
+    {
+      "title": "Power supply of the plant",
+      "goal": "Look after the transformer, the main breakers and the power factor.",
+      "topics": ["transformers", "switchgear-maintenance", "power-quality"],
+      "projects": ["power-factor-panel"]
+    },
+    {
+      "title": "Backup power and automation",
+      "goal": "Keep the supply alive in a power cut, and work with drives and PLCs.",
+      "topics": ["vfd", "plc-programming", "ladder-logic", "timers-counters", "backup-power"],
+      "projects": ["mains-generator-changeover"],
+      "skill": "plc"
+    }
+  ],
+  "connections": [
+    { "source": "basic-electrical-engineering", "target": "electrical-safety" },
+    { "source": "basic-electrical-engineering", "target": "three-phase-systems" },
+    { "source": "electrical-safety", "target": "electrical-measurements" },
+    { "source": "three-phase-systems", "target": "ac-dc-machines" },
+    { "source": "relays", "target": "contactors" },
+    { "source": "contactors", "target": "motor-starters" },
+    { "source": "overload-relays", "target": "motor-starters" },
+    { "source": "ac-dc-machines", "target": "motor-starters" },
+    { "source": "electrical-safety", "target": "industrial-wiring" },
+    { "source": "industrial-wiring", "target": "mcbs-mccbs" },
+    { "source": "motor-starters", "target": "control-panels" },
+    { "source": "mcbs-mccbs", "target": "control-panels" },
+    { "source": "overload-relays", "target": "motor-protection" },
+    { "source": "electrical-measurements", "target": "motor-maintenance" },
+    { "source": "ac-dc-machines", "target": "motor-maintenance" },
+    { "source": "maintenance-planning", "target": "motor-maintenance" },
+    { "source": "control-panels", "target": "commissioning" },
+    { "source": "three-phase-systems", "target": "transformers" },
+    { "source": "transformers", "target": "switchgear-maintenance" },
+    { "source": "maintenance-planning", "target": "switchgear-maintenance" },
+    { "source": "transformers", "target": "power-quality" },
+    { "source": "ac-dc-machines", "target": "vfd" },
+    { "source": "motor-starters", "target": "plc-programming" },
+    { "source": "plc-programming", "target": "ladder-logic" },
+    { "source": "ladder-logic", "target": "timers-counters" },
+    { "source": "switchgear-maintenance", "target": "backup-power" },
+    { "source": "contactors", "target": "backup-power" }
+  ]
+}

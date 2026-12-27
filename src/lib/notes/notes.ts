@@ -2,7 +2,8 @@ import { getSkill } from '@/data/skills/registry'
 import { ROADMAPS } from '@/lib/roadmaps/data'
 
 /** When the points in the notes were last checked. Printed on every PDF, so students can tell an old copy. */
-export const NOTES_DATE = '26 December 2026'
+const CHECKED = '26 December 2026'
+const CHECKED_LATER: Record<string, string> = { 'electrical-maintenance-engineer': '27 December 2026' }
 
 /** Every current roadmap has notes: the points worth remembering from each of its topics. */
 export const NOTES_IDS = Object.keys(ROADMAPS).filter((id) => !ROADMAPS[id].replacedBy)
@@ -12,6 +13,7 @@ export function getNotes(slug: string) {
   const { title, stages } = ROADMAPS[slug]
   return {
     title,
+    date: CHECKED_LATER[slug] ?? CHECKED,
     parts: stages.map((stage) => ({
       title: stage.title,
       topics: [...stage.topics, ...(stage.pickOne ?? [])].map((id) => {

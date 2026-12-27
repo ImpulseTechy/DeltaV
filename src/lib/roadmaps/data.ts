@@ -3,6 +3,7 @@ import { getSkill } from '@/data/skills/registry'
 import automation from '@/data/roadmaps/automation-engineer.json'
 import computerVision from '@/data/roadmaps/computer-vision-engineer.json'
 import eee from '@/data/roadmaps/eee-automation.json'
+import electricalMaintenance from '@/data/roadmaps/electrical-maintenance-engineer.json'
 import electronics from '@/data/roadmaps/electronics-engineer.json'
 import embedded from '@/data/roadmaps/embedded-systems-engineer.json'
 import iot from '@/data/roadmaps/iot-engineer.json'
@@ -19,7 +20,7 @@ const load = (kind: CareerPath['kind'], files: RoadmapFile[]): CareerPath[] => f
 
 /** Every roadmap that is live, by URL slug. */
 export const ROADMAPS: Record<string, CareerPath> = Object.fromEntries([
-  ...load('job', [automation, embedded, iot, electronics, pcb, vlsi, robotics, computerVision, eee]),
+  ...load('job', [automation, electricalMaintenance, embedded, iot, electronics, pcb, vlsi, robotics, computerVision, eee]),
   ...load('skill', [plc]),
 ].map((roadmap) => [roadmap.id, roadmap]))
 

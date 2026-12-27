@@ -26,6 +26,7 @@ function plc(id: string) {
       for (let t = 0; t < ms; t += SCAN) scan(SCAN)
       return machine
     },
+    get(tag: string) { return !!known(tag) },
     push(tag: string, ms = 50) { return machine.set({ [tag]: !known(tag) }, ms).set({ [tag]: !vars[tag] }) },
     is(expected: Record<string, boolean | number>, note = '') {
       for (const [tag, value] of Object.entries(expected)) assert.equal(known(tag), value, `${note} ${tag}`.trim())
@@ -35,6 +36,18 @@ function plc(id: string) {
   return machine.wait(50)
 }
 type Plc = ReturnType<typeof plc>
+
+/** Runs the changeover with contactors that follow their coils, and checks all the time that they are never closed together. */
+const supply = (m: Plc, ms: number, inputs: Record<string, boolean> = {}, welded = false) => {
+  m.set(inputs, SCAN)
+  for (let t = SCAN; t < ms; t += SCAN) {
+    assert.ok(!(m.get('KM1') && m.get('KM2')) && !(m.get('MainsClosed') && m.get('KM2')) && !(m.get('GenClosed') && m.get('KM1')), 'both supplies joined')
+    m.set({ MainsClosed: welded || m.get('KM1'), GenClosed: m.get('KM2') }, SCAN)
+  }
+  return m
+}
+const onMains = () => supply(plc('mains-generator-changeover').set({ GenOK: false }, SCAN), 1500, { AutoOn: true }).is({ KM1: true, KM2: false, GenRun: false, AlarmLamp: false })
+const onGenerator = () => supply(supply(onMains(), 8000, { MainsOK: false }), 500, { GenOK: true }).is({ KM1: false, KM2: true, GenRun: true, AlarmLamp: false })
 
 /** The contactor follows its coil, as the feedback wire would show. */
 const starter = () => plc('motor-starter').push('StartPB').is({ KM1: true, RunLamp: false }).set({ MotorOn: true }).is({ KM1: true, RunLamp: true })
@@ -54,6 +67,37 @@ const manual = () => plc('filling-station')
 
 /** One check for each line of each test sheet, in the same order. */
 const CHECKS: Record<string, (() => void)[]> = {
+  'mains-generator-changeover': [
+    () => { supply(plc('mains-generator-changeover').set({ GenOK: false }, SCAN), 800, { AutoOn: true }).is({ KM1: false }); onMains() },
+    () => { supply(supply(onMains(), 2000, { MainsOK: false }).is({ KM1: true, GenRun: false }), 40000, { MainsOK: true }).is({ KM1: true, KM2: false, GenRun: false }) },
+    () => {
+      const m = supply(onMains(), 2900, { MainsOK: false }).is({ KM1: true, GenRun: false })
+      supply(supply(m, 200).is({ KM1: false, KM2: false, GenRun: true }), 4900).is({ KM2: false })
+      supply(m, 100, { GenOK: true }).is({ KM1: false, KM2: true, GenRun: true, AlarmLamp: false })
+    },
+    () => { supply(supply(onGenerator(), 20000, { MainsOK: true }).is({ KM2: true }), 60000, { MainsOK: false }).is({ KM1: false, KM2: true, GenRun: true }) },
+    () => {
+      const m = supply(onGenerator(), 29900, { MainsOK: true }).is({ KM2: true })
+      supply(m, 200).is({ KM1: false, KM2: false, GenRun: true })
+      supply(supply(m, 700).is({ KM1: false }), 400).is({ KM1: true, KM2: false, GenRun: true })
+      supply(supply(m, 58400).is({ GenRun: true }), 800).is({ GenRun: false, KM1: true, AlarmLamp: false })
+    },
+    () => {
+      const m = supply(onMains(), 17900, { MainsOK: false }).is({ GenRun: true, AlarmLamp: false })
+      supply(supply(m, 300).is({ GenRun: false, AlarmLamp: true, KM2: false }), 60000).is({ GenRun: false, AlarmLamp: true })
+      supply(supply(m, 100, { ResetPB: true }), 500, { ResetPB: false }).is({ GenRun: true, AlarmLamp: false })
+    },
+    () => {
+      const m = supply(onMains(), 4900, { MainsOK: false }, true).is({ KM1: false, AlarmLamp: false })
+      supply(m, 30000, { GenOK: true }, true).is({ KM2: false, AlarmLamp: true })
+    },
+    () => {
+      const m = supply(supply(onGenerator(), 500, { EStopOK: false }).is({ KM1: false, KM2: false, GenRun: false, AlarmLamp: true }), 20000, { EStopOK: true })
+      supply(m.is({ KM1: false, KM2: false, GenRun: false }), 100, { ResetPB: true })
+      supply(m, 2000, { ResetPB: false }).is({ KM2: true, GenRun: true, AlarmLamp: false })
+    },
+    () => { supply(onMains().set({ AutoOn: false }, SCAN), 60000, { MainsOK: false }).is({ GenRun: false, KM2: false }) },
+  ],
   'motor-starter': [
     () => { starter().wait(5000).is({ KM1: true, RunLamp: true, TripLamp: false }) },
     () => { starterStopped(starter().push('StopOK')) },
@@ -164,6 +208,24 @@ test('VLSI: each testbench passes, and finds a mistake that we put in', () => {
   broken('alu', 'alu_tb', 'minus ? ~b : b', 'minus ? b : b')
   broken('uart-core', 'uart_tb', 'CLKS_PER_BIT / 2;', '1;')
   broken('async-fifo', 'fifo_tb', '{~rgray_w2[ADDR:ADDR-1], rgray_w2[ADDR-2:0]}', '{~rgray_w2[ADDR], rgray_w2[ADDR-1:0]}')
+})
+
+test('the power factor table is what the printed program calculates', async () => {
+  const { execFile } = await import('node:child_process')
+  const { promisify } = await import('node:util')
+  const python = async (code: string) => (await promisify(execFile)('python3', ['-c', code])).stdout.trim().split('\n')
+  const project = PROJECTS['power-factor-panel']
+  assert.ok(!isPlc(project))
+  const rows = project.tables[1].rows.map(([load, need, on, pf]) => `${load}: need ${need}, switch on ${on}, power factor ${pf}`)
+  assert.deepEqual(await python(source('power-factor-panel')), rows)
+  // The test sheet: never leading and at least 0.91 at any load, and fewer kvar at 440 V.
+  await python(`${source('power-factor-panel')}
+for kw in range(30, 121):
+    on = best(kw)
+    assert kw * tan(acos(PF_NOW)) >= on * real and 0.91 <= power_factor(kw, on) <= 0.95, kw
+at_415 = best(120)
+real = 1
+assert best(120) < at_415`)
 })
 
 test('every project is complete and used in a roadmap', () => {

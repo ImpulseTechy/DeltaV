@@ -25,7 +25,7 @@ ${link('All roadmaps', '/roadmaps', 'choose a job or a skill and see what to lea
 ${link('Find your roadmap', '/find-your-roadmap', 'five questions for students who do not know which job they want')}
 ${link('All topics', '/topics', 'every topic, grouped by field')}
 - [DeltaV Lab](${LAB_URL}/): free virtual electrical lab for motor control, switchgear, drives and PLC panels
-${link('Night-before interview sheets', '/night-before', 'two pages for each of 8 jobs to read the evening before an interview')}
+${link('Night-before interview sheets', '/night-before', 'two pages for each job to read the evening before an interview')}
 ${link('Templates', '/templates', 'resume, project report and GitHub README templates')}
 ${link('College workshops', '/workshops', 'hands-on workshops at engineering colleges, and how to book one')}
 ${link('Upcoming courses', '/courses', 'live online courses that are planned')}

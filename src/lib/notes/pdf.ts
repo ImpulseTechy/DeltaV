@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import fontkit from '@pdf-lib/fontkit'
 import { PDFDocument, PDFName, PDFString, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
 import { SITE_URL } from '@/lib/site'
-import { NOTES_DATE, type Notes } from '@/lib/notes/notes'
+import type { Notes } from '@/lib/notes/notes'
 
 const WIDTH = 595.28 // A4
 const HEIGHT = 841.89
@@ -16,7 +16,7 @@ const ORANGE = rgb(0.66, 0.26, 0)
 type Style = { font: PDFFont; size: number; color: typeof INK }
 
 /** The notes of one roadmap as an A4 PDF: small enough to share, sharp enough to print. */
-export async function notesPdf(slug: string, { title, parts }: Notes): Promise<Uint8Array> {
+export async function notesPdf(slug: string, { title, date, parts }: Notes): Promise<Uint8Array> {
   // Written out in full, so that the build knows exactly which files to ship.
   const [regularFile, boldFile, symbolFile, logoFile] = await Promise.all([
     readFile(join(process.cwd(), 'src/lib/notes/fonts/Inter-Regular.ttf')),
@@ -84,7 +84,7 @@ export async function notesPdf(slug: string, { title, parts }: Notes): Promise<U
   newPage()
   page!.drawImage(logo, { x: WIDTH - MARGIN - 50, y: y - 22, width: 50, height: (50 * logo.height) / logo.width })
   write(title, MARGIN, y - 12, { font: bold, size: 19, color: INK })
-  write(`Short notes for revision. ${NOTES_DATE}.`, MARGIN, y - 28, { font: regular, size: 10, color: GREY })
+  write(`Short notes for revision. ${date}.`, MARGIN, y - 28, { font: regular, size: 10, color: GREY })
   y -= 46
 
   for (const [i, part] of parts.entries()) {

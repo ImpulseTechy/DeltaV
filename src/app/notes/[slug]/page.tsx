@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Download } from 'lucide-react'
 import Breadcrumbs from '@/components/seo/Breadcrumbs'
-import { NOTES_DATE, NOTES_IDS, getNotes } from '@/lib/notes/notes'
+import { NOTES_IDS, getNotes } from '@/lib/notes/notes'
 import { pageMetadata } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -40,7 +40,7 @@ export default async function NotePage({ params }: Props) {
         <a href={`/notes/${slug}/pdf`} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-xl bg-orange px-5 py-3 font-body text-base font-semibold text-on-orange transition-colors hover:bg-orange-light">
           <Download aria-hidden="true" className="h-5 w-5" /> Get the PDF
         </a>
-        <span className="font-body text-sm text-text-secondary">Free. Checked {NOTES_DATE}.</span>
+        <span className="font-body text-sm text-text-secondary">Free. Checked {notes.date}.</span>
       </p>
       {notes.parts.map(({ title, topics }, i) => (
         <section key={title} className="mt-12">

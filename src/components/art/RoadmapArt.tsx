@@ -73,6 +73,34 @@ const ART: Record<string, React.ReactNode> = {
       <rect x="66" y="42" width="16" height="10" rx="2" fill="#F2C230" /><circle cx="70.5" cy="47" r="2.6" fill="#16A34A" /><circle cx="77.5" cy="47" r="2.6" fill="#DC2626" />
     </>
   ),
+  'electrical-maintenance-engineer': (
+    <>
+      <rect x="8" y="7" width="38" height="50" rx="2" fill="#C7D0DC" stroke="#94A3B8" strokeWidth=".8" /><rect x="12" y="11" width="30" height="42" rx="1" fill="#F6F8FA" stroke="#A9B4C2" strokeWidth=".6" />
+      {[16, 24, 32].map((x) => <g key={x}><rect x={x} y="15" width="6" height="12" rx=".8" fill="#5B6B80" /><rect x={x + 1.8} y="18" width="2.4" height="5" rx=".6" fill="#F2C230" /></g>)}
+      <path d="M19 27v5M27 27v5M35 27v5" stroke="#DC2626" strokeWidth="1.2" /><rect x="16" y="32" width="22" height="10" rx="1" fill="#2F3B4C" /><circle cx="20" cy="48" r="2" fill="#22C55E" /><circle cx="27" cy="48" r="2" fill="#EF4444" /><circle cx="34" cy="48" r="2" fill="#F2C230" />
+      <path d="M57 15c-4 5-4 14 3 18M81 15c4 5 4 14-3 18" fill="none" stroke="#DC2626" strokeWidth="3.4" strokeLinecap="round" /><rect x="59" y="28" width="20" height="29" rx="3" fill="#F2C230" /><rect x="62" y="32" width="14" height="8" rx="1" fill="#18212D" /><path d="M65 38v-4M68 38v-4h3v4h-3M73.500 38v-4" fill="none" stroke="#4ADE80" strokeWidth="1" /><circle cx="69" cy="48.500" r="4.500" fill="#2F3B4C" /><path d="M69 48.500l2-3" stroke="#fff" strokeWidth="1.200" />
+    </>
+  ),
+  'motor-health-check': (
+    <>
+      <rect x="10" y="22" width="34" height="24" rx="4" fill="#3E7CB8" /><path d="M14 27.500h26M14 32h26M14 36.500h26M14 41h26" stroke="#1D4E89" strokeWidth="1.300" /><rect x="18" y="16" width="14" height="7" rx="1" fill="#1D4E89" /><rect x="44" y="31" width="8" height="5" fill="#C7D0DC" stroke="#8795A8" strokeWidth=".5" /><path d="M13 46h7v5h-9zM34 46h7l2 5h-9z" fill="#1D4E89" /><path d="M7 52.500h42" stroke="#64748B" strokeWidth="3" />
+      <rect x="59" y="8" width="28" height="48" rx="2" fill="#fff" stroke="#A9B4C2" strokeWidth=".8" /><rect x="67" y="5" width="12" height="6" rx="1.500" fill="#5B6B80" />
+      {[19, 29, 39].map((y, i) => <g key={y}><path d={`M64 ${y}l2 2.200 3.500-4.500`} fill="none" stroke={i === 2 ? '#FF7A1A' : '#1E9E5A'} strokeWidth="1.800" /><path d={`M73 ${y}h10`} stroke="#8C9AAD" strokeWidth="1.600" /></g>)}<path d="M64 49h19" stroke="#FF7A1A" strokeWidth="2.400" />
+    </>
+  ),
+  'power-factor-panel': (
+    <>
+      {[10, 26, 42].map((x, i) => <g key={x}><rect x={x} y="28" width="12" height="26" rx="2" fill={i === 2 ? '#A9B4C2' : '#D9DEE6'} stroke="#8795A8" strokeWidth=".8" /><path d={`M${x + 3} 28v-5M${x + 6} 28v-5M${x + 9} 28v-5`} stroke="#5B6B80" strokeWidth="1.300" /><circle cx={x + 6} cy="40" r="2.200" fill={i === 2 ? '#64748B' : '#22C55E'} /></g>)}
+      <path d="M8 13h50M8 17h50M8 21h50" stroke="#C2703D" strokeWidth="1.800" /><rect x="62" y="12" width="27" height="40" rx="2.500" fill="#1C2736" /><path d="M66 32a9.500 9.500 0 0 1 19 0" fill="none" stroke="#C7D0DC" strokeWidth="1.600" /><path d="M75.500 32l4-7" stroke="#FF7A1A" strokeWidth="1.800" /><path d="M67 40h5v6h-5zM74.700 46h1.400M83.500 43.200h-5V40h5v6h-5" fill="none" stroke="#4ADE80" strokeWidth="1.300" />
+    </>
+  ),
+  'mains-generator-changeover': (
+    <>
+      <path d="M12 54L20 10l8 44M14.500 41h11M16.500 30h7M10 18h20M12 24h16" fill="none" stroke="#5B6B80" strokeWidth="1.600" /><path d="M10 18v3M30 18v3" stroke="#C2703D" strokeWidth="2" />
+      <path d="M30 19h10v9M60 19H50v9M45 41v9" fill="none" stroke="#DC2626" strokeWidth="1.800" /><circle cx="40" cy="29" r="2" fill="#18212D" /><circle cx="50" cy="29" r="2" fill="#18212D" /><circle cx="45" cy="41" r="2" fill="#18212D" /><path d="M45 41l5-11" stroke="#18212D" strokeWidth="2" /><path d="M38 50h14v6H38z" fill="#F2C230" stroke="#A16207" strokeWidth=".6" />
+      <rect x="59" y="22" width="30" height="22" rx="2" fill="#1E9E5A" /><rect x="62" y="26" width="9" height="13" rx="1" fill="#14683F" /><path d="M75 27v11M79 27v11M83 27v11" stroke="#14683F" strokeWidth="1.800" /><path d="M82 22v-9h4" fill="none" stroke="#5B6B80" strokeWidth="2.400" /><rect x="57" y="44" width="34" height="4" fill="#2F3B4C" /><circle cx="64" cy="51" r="3.500" fill="#18212D" /><circle cx="84" cy="51" r="3.500" fill="#18212D" />
+    </>
+  ),
   'eee-automation': <Plc x={12} />,
   plc: (
     <>

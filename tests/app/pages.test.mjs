@@ -169,7 +169,7 @@ test('projects are linked from their roadmaps, and each has its test sheet and p
   }
   assert.match((await get('/roadmaps/iot-engineer')).html, /href="\/projects\/secure-node"/)
   const ids = [...new Set([...(await get('/projects')).html.matchAll(/href="\/projects\/([\w-]+)"/g)].map((m) => m[1]))]
-  assert.equal(ids.length, 25)
+  assert.equal(ids.length, 28)
   for (const id of ids) {
     const { status, html } = await get(`/projects/${id}`)
     assert.equal(status, 200, id)
@@ -215,7 +215,7 @@ test('each job ends with what to do before applying, and every link works', asyn
 test('short notes are free to read and to save as PDF', async () => {
   const { html } = await get('/notes')
   const slugs = [...new Set([...html.matchAll(/href="\/notes\/([\w-]+)"/g)].map((m) => m[1]))]
-  assert.equal(slugs.length, 9)
+  assert.equal(slugs.length, 10)
   assert.match(await text('/notes/embedded-systems-engineer'), /115,?200 baud/)
   for (const slug of slugs) {
     const { status, headers, html: file } = await get(`/notes/${slug}/pdf`)

@@ -12,6 +12,8 @@ export type JobFacts = {
   where: string
   apply: string
   sources: { name: string; url: string }[]
+  /** When these adverts were read, if not on the date above. */
+  checked?: string
 }
 
 export const JOBS: Record<string, JobFacts> = {
@@ -35,6 +37,28 @@ export const JOBS: Record<string, JobFacts> = {
     where: 'At a desk, in the panel workshop and at customers’ plants. Expect travel: one advert said 80% site, 20% office. Ahmedabad and Pune had the most adverts.',
     apply: 'B.E./B.Tech or diploma, usually Electrical, Electronics or Instrumentation. Most ask for 0–2 years of experience.',
     sources: [{ name: 'PlacementIndia', url: 'https://www.placementindia.com/job-search/industrial-automation-fresher-jobs.htm' }],
+  },
+  'electrical-maintenance-engineer': {
+    alsoCalled: ['Maintenance Engineer', 'Electrical Shift Engineer', 'Electrical Service Engineer', 'Electrical & Instrumentation Engineer'],
+    work: [
+      'Do planned and breakdown maintenance of motors, pumps, panels and starters.',
+      'Find faults in machines and control panels, and get them running again.',
+      'Test with a multimeter, clamp meter and insulation tester.',
+      'Look after the generator, UPS and batteries.',
+      'Keep maintenance records, and follow work permits and safety rules.',
+    ],
+    asks: [
+      'Reading electrical drawings',
+      'Motors, starters, relays, breakers and panels',
+      'Step-by-step fault finding',
+      'Safety rules and protective equipment',
+      'Some knowledge of PLCs, VFDs and generator sets',
+    ],
+    pay: 'Of 223 fresher adverts, 130 were in the ₹2–5 lakh a year group and 45 in the ₹1–2 lakh group.',
+    where: 'On site, close to motors, pumps and panels. Be ready for shifts or travel: several adverts ask for it. Chennai had the most adverts, then Pune and Delhi NCR.',
+    apply: 'B.E./B.Tech in Electrical or EEE, or a diploma. Some adverts also take ITI.',
+    sources: [{ name: 'PlacementIndia', url: 'https://www.placementindia.com/job-search/electrical-maintenance-engineer-fresher-jobs.htm' }],
+    checked: '27 December 2026',
   },
   'embedded-systems-engineer': {
     alsoCalled: ['Firmware Engineer', 'Embedded Software Engineer', 'Embedded Developer', 'Embedded Test Engineer'],
