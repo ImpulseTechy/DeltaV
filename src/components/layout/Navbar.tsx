@@ -55,6 +55,7 @@ export default function Navbar() {
     { name: 'Lab', href: LAB_URL },
     { name: 'Topics', href: '/topics' },
     { name: 'Interview', href: '/interview-questions' },
+    { name: 'Mentors', href: '/mentors' },
   ]
 
   const isActive = (href: string) => {

@@ -220,7 +220,9 @@ test('the mentors page explains the call, and either shows the calendar or says 
   if (calendar) assert.match(calendar, /^https:\/\/calendly\.com\/[\w-]+(\/[\w-]+)?\?/)
   assert.equal(page.includes('Booking opens soon'), !calendar)
   assert.equal(html.includes('href="#pick-a-time"'), !!calendar, 'the button needs a calendar to go to')
-  assert.match((await get('/')).html, /href="\/mentors"/)
+  const home = (await get('/')).html
+  assert.match(home, /<a[^>]*href="\/mentors"[^>]*>Book a free call</, 'the home page has a clear button to the call')
+  assert.match(home.match(/<header[\s\S]*?<\/header>/)[0], /href="\/mentors"/, 'the top menu links to the mentors page')
   assert.match(html, /alt="Yogesh Bawane soldering/)
   assert.equal((await get('/mentors/yogesh-bawane.webp')).status, 200)
 })

@@ -1,5 +1,6 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Clock, Languages, Video } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import LinkArrow from '@/components/ui/LinkArrow'
 import RoadmapArt from '@/components/art/RoadmapArt'
@@ -31,6 +32,12 @@ const HOW = [
   ['Learn in order', 'One topic at a time, basics first.'],
   ['Build and test', 'Projects with parts, steps and a test sheet.'],
   ['Get interview ready', 'Notes, questions and a resume template.'],
+]
+
+const CALL = [
+  { Icon: Clock, text: '20 minutes' },
+  { Icon: Video, text: 'Google Meet' },
+  { Icon: Languages, text: 'English, Hindi, Marathi' },
 ]
 
 export default function Home() {
@@ -101,6 +108,29 @@ export default function Home() {
           </ol>
         </section>
 
+        <section aria-labelledby="mentor" className="mt-12 grid overflow-hidden rounded-2xl border border-border bg-bg-secondary sm:grid-cols-[13rem_1fr] lg:grid-cols-[17rem_1fr]">
+          <div className="relative aspect-[4/3] sm:aspect-auto">
+            <Image src="/mentors/yogesh-bawane.webp" alt="Yogesh Bawane, robotics engineer, soldering a circuit" fill sizes="(min-width: 1024px) 17rem, (min-width: 640px) 13rem, 100vw" className="object-cover object-[60%_32%]" />
+          </div>
+          <div className="flex flex-col gap-6 p-5 sm:p-7 lg:flex-row lg:items-center lg:gap-8">
+            <div className="flex-1">
+              <h2 id="mentor" className="font-display text-xl font-bold text-text-primary sm:text-2xl">Feeling stuck? Talk to an engineer</h2>
+              <p className="mt-2 font-body text-[15px] leading-relaxed text-text-secondary">
+                Book a free 1:1 call with Yogesh Bawane, a robotics engineer who studied electrical engineering. Ask about jobs, projects or your resume, and leave with three clear next steps.
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-body text-sm font-medium text-text-primary">
+                {CALL.map(({ Icon, text }) => (
+                  <li key={text} className="flex items-center gap-2"><Icon aria-hidden="true" className="h-4 w-4 text-accent" />{text}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="shrink-0 lg:text-center">
+              <Button size="lg" href="/mentors" className="w-full sm:w-auto">Book a free call</Button>
+              <p className="mt-2 text-center font-body text-[13px] text-text-secondary sm:text-left lg:text-center">Free for the first 16 students</p>
+            </div>
+          </div>
+        </section>
+
         <section className="mt-14">
           <h2 className="font-display text-xl font-bold text-text-primary sm:text-2xl">Already know the job you want?</h2>
           <p className="mt-1 font-body text-[15px] text-text-secondary">
@@ -127,7 +157,7 @@ export default function Home() {
         </section>
 
         <p className="mt-8 font-body text-[15px] leading-relaxed text-text-secondary">
-          Feeling stuck? <Link href="/mentors" className={link}>Talk to an engineer</Link>. Teaching at a college? <Link href="/workshops" className={link}>See our workshops</Link>. Want to learn live? <Link href="/courses" className={link}>Courses are coming</Link>.
+          Teaching at a college? <Link href="/workshops" className={link}>See our workshops</Link>. Want to learn live? <Link href="/courses" className={link}>Courses are coming</Link>.
         </p>
       </div>
     </div>
